@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>인공지능과 수학의 관계 수업지도안</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap');
+:root{--navy:#16213e;--blue:#2563eb;--mint:#10b981;--purple:#7c3aed;--orange:#f97316;--sky:#0ea5e9;--text:#1f2937;--line:#dbe4f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Noto Sans KR',sans-serif;background:radial-gradient(circle at 10% 0%,rgba(37,99,235,.18),transparent 28%),radial-gradient(circle at 92% 8%,rgba(124,58,237,.16),transparent 25%),linear-gradient(180deg,#f8fbff,#eef4ff);color:var(--text);line-height:1.75}
+header{padding:64px 24px 48px;background:linear-gradient(135deg,#0f172a,#1e3a8a 52%,#581c87);color:white;text-align:center;position:relative;overflow:hidden}header:before{content:"";position:absolute;inset:-90px;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:38px 38px;transform:rotate(-6deg)}header:after{content:"AI × MATH";position:absolute;right:-56px;bottom:-70px;font-size:126px;font-weight:900;color:rgba(255,255,255,.06);letter-spacing:-8px}header .inner{position:relative;z-index:2}.badge{display:inline-block;padding:8px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;margin-bottom:16px}h1{margin:0;font-size:42px;font-weight:900;letter-spacing:-1.5px;line-height:1.25}header p{max-width:990px;margin:18px auto 0;color:#dbeafe;font-size:18px}
+.container{width:min(1180px,calc(100% - 32px));margin:28px auto 80px}.toc,section{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 35px rgba(15,23,42,.07)}.toc{padding:24px;margin-bottom:28px}.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.toc a{display:block;text-decoration:none;color:#0f172a;padding:12px 14px;border-radius:14px;background:#f1f5f9;border:1px solid #e2e8f0;font-weight:800}section{margin:24px 0;padding:28px}h2{font-size:28px;color:var(--navy);margin:0 0 18px}h3{font-size:21px;color:#1d4ed8;margin-top:24px}.kicker{color:var(--blue);font-weight:900;font-size:14px;text-transform:uppercase}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:18px}.goal{border-left:6px solid var(--blue);background:#eff6ff}.concept{border-left:6px solid var(--mint);background:#ecfdf5}.finish{border-left:6px solid var(--purple);background:#f5f3ff}.warning{border-left:6px solid var(--orange);background:#fff7ed}.deep{border-left:6px solid var(--sky);background:#f0f9ff}.codebox{background:#0f172a;color:#e5e7eb;border-radius:18px;padding:18px;overflow:auto;font-size:14px;line-height:1.6;border:1px solid #1e293b}.codebox code{font-family:Consolas,Monaco,monospace}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0;background:white}th,td{border:1px solid #dbe4f0;padding:12px 14px;vertical-align:top}th{background:#eaf2ff;color:#173b7a}.q{border:1px solid #e2e8f0;border-radius:18px;padding:18px;background:#fff;margin:16px 0}.q-title{font-weight:900;color:#111827}.choice{margin:8px 0 0;padding-left:0;list-style:none}.choice li{padding:4px 0}.answer{margin-top:10px;padding:12px 14px;border-radius:14px;background:#f0fdf4;border:1px solid #bbf7d0;font-weight:800}.explain{margin-top:8px;color:#334155}.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:12px;margin-right:6px}.ment{font-size:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #bfdbfe}.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.flow span{padding:10px 14px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:900;border:1px solid #c7d2fe}.arrow{color:#64748b;font-weight:900}.footer{text-align:center;color:#64748b;padding:40px 0}mjx-container[jax="SVG"]:not([display="true"]){font-size:.92em!important}
+</style></head>
+<body>
+<header><div class="inner"><div class="badge">과학고등학교 인공지능 수학 · Ⅰ. 인공지능 수학의 기초</div><h1>1. 인공지능과 수학의 관계</h1><p>인공지능을 함수, 벡터, 행렬, 확률, 통계, 미분, 최적화의 관점에서 이해하고 파이썬으로 AI 계산 원리를 탐구하는 수업자료</p></div></header>
+<div class="container">
+<nav class="toc"><h2>차례</h2><div class="toc-grid"><a href="#plan">1. 수업지도안</a><a href="#opening">2. 수업을 여는 멘트</a><a href="#concepts">3. 핵심 개념 상세 설명</a><a href="#codes">4. 개념별 파이썬 코드</a><a href="#diagnosis">5. 진단평가 OX</a><a href="#formative">6. 형성평가</a><a href="#life">7. 실생활 코드 예제</a><a href="#closing">8. 수업 마무리</a></div></nav>
+<section id="plan"><div class="kicker">Lesson Design</div><h2>1. 개념기반 목표지향 수업지도안</h2><div class="table-wrap"><table><tr><th>영역</th><td>과학고등학교 인공지능 수학 → Ⅰ. 인공지능 수학의 기초 → 1. 인공지능과 수학의 관계</td></tr><tr><th>핵심 개념</th><td>인공지능, 머신러닝, 데이터, 모델, 함수, 벡터, 행렬, 확률, 통계, 미분, 최적화, 손실함수, 학습, 예측, 알고리즘</td></tr><tr><th>수업 목표</th><td>① 인공지능이 데이터를 이용해 예측과 판단을 수행하는 과정을 설명할 수 있다.<br>② 함수, 벡터, 행렬, 확률, 통계, 미분, 최적화가 인공지능과 어떻게 연결되는지 설명할 수 있다.<br>③ 간단한 파이썬 코드로 AI 계산의 수학적 원리를 확인할 수 있다.<br>④ 인공지능 모델을 수학적 함수로 해석할 수 있다.<br>⑤ 인공지능 활용에서 수학적 사고와 윤리적 태도의 중요성을 이해한다.</td></tr><tr><th>핵심 질문</th><td>“인공지능은 정말 생각하는 것일까, 아니면 수학적으로 계산하는 것일까?”<br>“데이터는 어떻게 숫자로 표현되고, 모델은 어떻게 예측을 만들까?”<br>“왜 인공지능을 이해하려면 함수, 벡터, 확률, 미분이 필요할까?”</td></tr><tr><th>성취 기준</th><td>인공지능의 기본 작동 과정을 수학적 개념과 연결하여 설명하고, 데이터의 수치화·모델링·학습·예측 과정에서 함수, 벡터, 행렬, 확률, 통계, 최적화의 역할을 이해한다.</td></tr><tr><th>수업 흐름</th><td>도입: 추천 알고리즘과 얼굴 인식 사례 → 전개: AI와 수학 개념 연결 → 실습: 파이썬으로 함수·벡터·확률·손실 계산 → 적용: 간단한 예측 모델 이해 → 정리: 컴퓨터과학·수학·과학의 융합</td></tr><tr><th>평가 방법</th><td>진단평가 OX, 형성평가 5지선다, 개념 연결 활동, 코드 실행 결과 해석, 간단한 AI 수학 구조 설명 보고서</td></tr></table></div><div class="grid"><div class="card goal"><h3>지식 목표</h3><p>인공지능의 작동 과정을 함수, 벡터, 행렬, 확률, 통계, 미분, 최적화와 연결해 이해한다.</p></div><div class="card concept"><h3>기능 목표</h3><p>파이썬으로 간단한 벡터 계산, 확률 계산, 손실함수 계산, 예측 모델 계산을 수행한다.</p></div><div class="card finish"><h3>태도 목표</h3><p>인공지능 결과를 맹신하지 않고, 수학적 근거와 데이터의 한계, 사회적 영향을 함께 고려한다.</p></div></div><div class="flow"><span>현실 문제</span><span class="arrow">→</span><span>데이터 수치화</span><span class="arrow">→</span><span>수학적 모델</span><span class="arrow">→</span><span>학습</span><span class="arrow">→</span><span>예측</span><span class="arrow">→</span><span>평가·개선</span></div></section>
+<section id="opening"><div class="kicker">Opening Talk</div><h2>2. 수업을 여는 멘트</h2><div class="ment">여러분이 유튜브에서 영상을 추천받거나, 스마트폰이 얼굴을 인식하거나, 번역기가 문장을 번역하는 장면을 떠올려 봅시다. 겉으로는 인공지능이 사람처럼 판단하는 것처럼 보이지만, 내부에서는 데이터를 숫자로 바꾸고, 수학적 모델을 계산하고, 오차를 줄이는 과정이 반복됩니다. 오늘 수업의 핵심은 “인공지능은 수학 위에서 작동한다”는 사실을 이해하는 것입니다.</div></section>
+<section id="concepts"><div class="kicker">Core Concepts</div><h2>3. 각각의 개념에 대한 상세 설명</h2><div class="card"><h3>개념 1. 인공지능</h3><p>인공지능은 컴퓨터가 데이터를 바탕으로 인식, 예측, 분류, 추천, 의사결정과 같은 지능적 작업을 수행하도록 만드는 기술입니다.</p></div><div class="card"><h3>개념 2. 머신러닝</h3><p>머신러닝은 사람이 모든 규칙을 직접 입력하지 않고 데이터로부터 규칙과 패턴을 학습하게 하는 방법입니다.</p></div><div class="card"><h3>개념 3. 데이터의 수치화</h3><p>인공지능은 문자, 이미지, 소리도 결국 숫자로 바꾸어 처리합니다. 이미지의 픽셀값, 문장의 단어 벡터, 음성의 주파수 정보가 모두 수학적 데이터로 표현됩니다.</p></div><div class="card"><h3>개념 4. 함수와 모델</h3><p>인공지능 모델은 입력을 받아 출력을 만드는 함수로 볼 수 있습니다.</p><p>\[ \hat{y}=f(x) \]</p></div><div class="card"><h3>개념 5. 벡터</h3><p>벡터는 여러 숫자를 순서대로 모은 대상입니다. 학생의 특성, 이미지의 픽셀, 문장의 의미를 벡터로 표현할 수 있습니다.</p><p>\[ \mathbf{x}=(x_1,x_2,\dots,x_n) \]</p></div><div class="card"><h3>개념 6. 행렬</h3><p>행렬은 숫자를 직사각형 형태로 배열한 것입니다. 여러 데이터의 묶음, 이미지 데이터, 신경망의 가중치 계산에서 핵심적으로 사용됩니다.</p></div><div class="card"><h3>개념 7. 확률</h3><p>확률은 불확실성을 수치로 표현하는 도구입니다. AI는 “고양이일 확률 0.92”처럼 여러 가능성 중 가장 그럴듯한 결과를 계산합니다.</p></div><div class="card"><h3>개념 8. 통계</h3><p>통계는 데이터의 경향과 패턴을 요약하고 해석하는 도구입니다. 평균, 분산, 상관관계, 회귀분석은 머신러닝 모델을 이해하고 평가하는 데 중요합니다.</p></div><div class="card"><h3>개념 9. 손실함수와 최적화</h3><p>손실함수는 모델의 예측값과 실제값 사이의 차이를 수치화한 함수입니다. 학습은 손실함수를 작게 만드는 최적화 과정입니다.</p><p>\[ L=(y-\hat{y})^2 \]</p></div><div class="card warning"><h3>개념 10. 인공지능과 수학적 한계</h3><p>인공지능은 수학적으로 계산된 결과를 제시하지만, 데이터가 편향되어 있거나 모델이 잘못 설계되면 잘못된 판단을 할 수 있습니다.</p></div></section>
+<section id="codes"><div class="kicker">Python Codes</div><h2>4. 각각의 개념과 상세 설명 관련 파이썬 코드</h2><h3>코드 1. 인공지능 모델을 함수로 보기</h3><pre class="codebox"><code>def model(x):
+    return 2 * x + 3
+
+study_hour = 4
+prediction = model(study_hour)
+
+print("공부 시간:", study_hour)
+print("예상 점수:", prediction)</code></pre><p><strong>설명:</strong> 입력 \(x\)를 받아 출력 \(\hat{y}\)를 만드는 함수는 AI 모델의 단순한 형태입니다.</p><h3>코드 2. 벡터로 학생 데이터 표현하기</h3><pre class="codebox"><code>student = [3, 85, 2]  # 공부시간, 이전 점수, 복습 횟수
+print("학생 특성 벡터:", student)</code></pre><p><strong>설명:</strong> 여러 특성을 하나의 벡터로 표현하면 컴퓨터가 계산할 수 있는 데이터가 됩니다.</p><h3>코드 3. 벡터 내적 계산</h3><pre class="codebox"><code>x = [3, 85, 2]
+w = [5, 0.6, 2]
+score = sum(a * b for a, b in zip(x, w))
+print("가중합:", score)</code></pre><p><strong>설명:</strong> 벡터 내적은 입력 특성과 가중치를 곱해 더하는 계산이며, 신경망과 선형모델의 기본 계산입니다.</p><h3>코드 4. 행렬로 여러 학생 데이터 표현하기</h3><pre class="codebox"><code>students = [[3, 85, 2], [5, 90, 4], [2, 70, 1]]
+for s in students:
+    print("학생 데이터:", s)</code></pre><p><strong>설명:</strong> 여러 학생의 벡터를 모으면 행렬처럼 표현할 수 있습니다.</p><h3>코드 5. 확률로 분류 결과 표현하기</h3><pre class="codebox"><code>prob_cat = 0.92
+prob_dog = 0.08
+if prob_cat > prob_dog:
+    print("예측 결과: 고양이")
+else:
+    print("예측 결과: 강아지")</code></pre><p><strong>설명:</strong> 분류 모델은 각 범주일 가능성을 확률로 계산합니다.</p><h3>코드 6. 손실함수 계산하기</h3><pre class="codebox"><code>real = 90
+pred = 84
+loss = (real - pred) ** 2
+print("제곱오차:", loss)</code></pre><p><strong>설명:</strong> 예측값과 실제값의 차이를 제곱하여 모델이 얼마나 틀렸는지 나타냅니다.</p><h3>코드 7. 간단한 최적화 감각 이해하기</h3><pre class="codebox"><code>real = 10
+for pred in [6, 8, 9, 10, 11, 12]:
+    loss = (real - pred) ** 2
+    print("예측값:", pred, "손실:", loss)</code></pre><p><strong>설명:</strong> 예측값이 실제값에 가까워질수록 손실이 작아집니다.</p></section>
+<section id="diagnosis"><div class="kicker">Diagnostic Assessment</div><h2>5. 진단평가 OX 예제 10개 + 상세풀이</h2>
+<div class="q"><p class="q-title">1. 인공지능은 데이터를 바탕으로 예측이나 판단을 수행할 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">인공지능은 데이터에서 패턴을 찾고 인식, 예측, 분류 등을 수행합니다.</div></div>
+<div class="q"><p class="q-title">2. 머신러닝은 사람이 모든 규칙을 직접 입력해야만 작동한다. (O/X)</p><div class="answer">정답: X</div><div class="explain">머신러닝은 데이터로부터 규칙과 패턴을 학습합니다.</div></div>
+<div class="q"><p class="q-title">3. 인공지능은 이미지와 소리도 숫자로 바꾸어 처리한다. (O/X)</p><div class="answer">정답: O</div><div class="explain">이미지는 픽셀값, 소리는 파형이나 주파수 정보로 수치화됩니다.</div></div>
+<div class="q"><p class="q-title">4. 인공지능 모델은 입력을 출력으로 바꾸는 함수로 볼 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">모델은 \(\hat{y}=f(x)\)처럼 해석할 수 있습니다.</div></div>
+<div class="q"><p class="q-title">5. 벡터는 여러 숫자를 순서대로 모은 대상이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">AI에서는 데이터 특성을 벡터로 표현합니다.</div></div>
+<div class="q"><p class="q-title">6. 행렬은 인공지능 계산에서 전혀 사용되지 않는다. (O/X)</p><div class="answer">정답: X</div><div class="explain">행렬은 이미지, 데이터 묶음, 신경망 가중치 계산에 사용됩니다.</div></div>
+<div class="q"><p class="q-title">7. 확률은 인공지능에서 불확실성을 표현하는 데 사용된다. (O/X)</p><div class="answer">정답: O</div><div class="explain">분류 모델은 각 범주에 속할 확률을 계산할 수 있습니다.</div></div>
+<div class="q"><p class="q-title">8. 손실함수는 예측이 실제값과 얼마나 다른지 나타낸다. (O/X)</p><div class="answer">정답: O</div><div class="explain">손실함수는 모델의 오차를 수치화합니다.</div></div>
+<div class="q"><p class="q-title">9. 인공지능 학습은 손실을 줄이는 방향으로 모델을 조정하는 과정으로 볼 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">최적화는 손실함수를 작게 만드는 파라미터를 찾는 과정입니다.</div></div>
+<div class="q"><p class="q-title">10. 인공지능 결과는 항상 절대적으로 옳으므로 검증할 필요가 없다. (O/X)</p><div class="answer">정답: X</div><div class="explain">데이터 편향, 모델 한계, 오류 가능성이 있으므로 검증이 필요합니다.</div></div></section>
+<section id="formative"><div class="kicker">Formative Assessment</div><h2>6. 형성평가 5지선다형 10문항 + 상세풀이</h2>
+<div class="q"><p class="q-title">1. 인공지능의 설명으로 가장 적절한 것은?</p><ul class="choice"><li>① 데이터를 바탕으로 인식·예측·판단을 수행하는 기술</li><li>② 계산을 전혀 하지 않는 장치</li><li>③ 숫자를 사용할 수 없는 프로그램</li><li>④ 반드시 감정을 느끼는 존재</li><li>⑤ 데이터를 모두 삭제하는 기술</li></ul><div class="answer">정답: ①</div><div class="explain">AI는 데이터와 알고리즘을 이용해 지능적 작업을 수행합니다.</div></div>
+<div class="q"><p class="q-title">2. 머신러닝의 핵심은?</p><ul class="choice"><li>① 데이터로부터 패턴을 학습한다.</li><li>② 사람이 모든 규칙을 입력한다.</li><li>③ 데이터를 사용하지 않는다.</li><li>④ 수학과 관계가 없다.</li><li>⑤ 결과를 검증하지 않는다.</li></ul><div class="answer">정답: ①</div><div class="explain">머신러닝은 데이터에서 규칙을 찾는 방법입니다.</div></div>
+<div class="q"><p class="q-title">3. 인공지능 모델을 수학적으로 볼 때 가장 가까운 개념은?</p><ul class="choice"><li>① 함수</li><li>② 책상</li><li>③ 색연필</li><li>④ 파일명</li><li>⑤ 종이</li></ul><div class="answer">정답: ①</div><div class="explain">모델은 입력을 출력으로 바꾸는 함수입니다.</div></div>
+<div class="q"><p class="q-title">4. 여러 숫자를 순서대로 모아 데이터 특성을 표현하는 것은?</p><ul class="choice"><li>① 벡터</li><li>② 폴더명</li><li>③ 그래프 제목</li><li>④ 메모장</li><li>⑤ 문장 부호</li></ul><div class="answer">정답: ①</div><div class="explain">벡터는 여러 특성을 숫자 목록으로 표현합니다.</div></div>
+<div class="q"><p class="q-title">5. 행렬이 AI에서 사용되는 예로 적절한 것은?</p><ul class="choice"><li>① 여러 데이터와 가중치 계산</li><li>② 칠판 지우기</li><li>③ 종이 접기</li><li>④ 파일명 바꾸기만</li><li>⑤ 데이터 삭제만</li></ul><div class="answer">정답: ①</div><div class="explain">행렬은 데이터 묶음과 신경망 계산에 사용됩니다.</div></div>
+<div class="q"><p class="q-title">6. “고양이일 확률 0.92”는 어떤 수학 개념과 관련 깊은가?</p><ul class="choice"><li>① 확률</li><li>② 소인수분해만</li><li>③ 도형의 넓이만</li><li>④ 유클리드 호제법만</li><li>⑤ 파일 압축만</li></ul><div class="answer">정답: ①</div><div class="explain">확률은 불확실성을 수치로 나타냅니다.</div></div>
+<div class="q"><p class="q-title">7. 손실함수의 역할은?</p><ul class="choice"><li>① 예측값과 실제값의 차이를 수치화한다.</li><li>② 데이터를 숨긴다.</li><li>③ 그래프 색만 바꾼다.</li><li>④ 전원을 끈다.</li><li>⑤ 숫자를 금지한다.</li></ul><div class="answer">정답: ①</div><div class="explain">손실함수는 모델이 얼마나 틀렸는지 나타냅니다.</div></div>
+<div class="q"><p class="q-title">8. AI 학습에서 최적화의 목표는?</p><ul class="choice"><li>① 손실을 줄이는 방향으로 모델을 조정한다.</li><li>② 손실을 일부러 크게 만든다.</li><li>③ 데이터 없이 예측한다.</li><li>④ 모델을 절대 바꾸지 않는다.</li><li>⑤ 모든 입력을 무시한다.</li></ul><div class="answer">정답: ①</div><div class="explain">최적화는 손실함수가 작아지도록 파라미터를 조정합니다.</div></div>
+<div class="q"><p class="q-title">9. 인공지능과 수학의 관계로 옳지 않은 것은?</p><ul class="choice"><li>① 인공지능은 수학과 전혀 무관하다.</li><li>② 벡터는 데이터를 표현하는 데 쓰인다.</li><li>③ 확률은 불확실성을 표현한다.</li><li>④ 미분은 최적화와 관련된다.</li><li>⑤ 함수는 모델을 표현하는 데 쓰인다.</li></ul><div class="answer">정답: ①</div><div class="explain">AI는 수학적 계산과 모델링 위에서 작동합니다.</div></div>
+<div class="q"><p class="q-title">10. 인공지능 결과를 대하는 바람직한 태도는?</p><ul class="choice"><li>① 데이터와 모델의 한계를 함께 검토한다.</li><li>② 무조건 절대적으로 믿는다.</li><li>③ 결과가 틀려도 확인하지 않는다.</li><li>④ 수학적 근거를 보지 않는다.</li><li>⑤ 편향 가능성을 무시한다.</li></ul><div class="answer">정답: ①</div><div class="explain">AI 결과는 데이터와 모델의 한계를 고려해 해석해야 합니다.</div></div></section>
+<section id="life"><div class="kicker">Real Life Coding</div><h2>7. 실생활 관련 코드 예제 5개 + 상세설명</h2><h3>예제 1. 추천 점수 계산</h3><pre class="codebox"><code>user_interest = [5, 3, 1]
+movie_feature = [4, 2, 1]
+score = sum(a * b for a, b in zip(user_interest, movie_feature))
+print("추천 점수:", score)</code></pre><p><span class="tag">추천 시스템</span>사용자 선호 벡터와 콘텐츠 특성 벡터의 내적으로 추천 점수를 계산할 수 있습니다.</p><h3>예제 2. 이미지 픽셀을 숫자로 표현</h3><pre class="codebox"><code>image = [[0, 255, 0], [255, 255, 255], [0, 255, 0]]
+for row in image:
+    print(row)</code></pre><p><span class="tag">이미지 인식</span>이미지는 픽셀값으로 구성된 행렬로 표현될 수 있습니다.</p><h3>예제 3. 간단한 합격 가능성 예측</h3><pre class="codebox"><code>study_hour = 5
+previous_score = 80
+prediction = 0.6 * previous_score + 5 * study_hour
+print("예상 점수:", prediction)</code></pre><p><span class="tag">교육 예측</span>공부 시간과 이전 점수를 수치화해 간단한 선형 모델로 예상 점수를 계산합니다.</p><h3>예제 4. 확률이 가장 큰 분류 선택</h3><pre class="codebox"><code>classes = ["고양이", "강아지", "토끼"]
+probs = [0.72, 0.20, 0.08]
+max_index = probs.index(max(probs))
+print("예측 결과:", classes[max_index])
+print("확률:", probs[max_index])</code></pre><p><span class="tag">분류 모델</span>AI 분류 모델은 여러 범주의 확률 중 가장 큰 값을 선택합니다.</p><h3>예제 5. 손실이 가장 작은 예측 찾기</h3><pre class="codebox"><code>real = 100
+predictions = [80, 90, 95, 102, 110]
+best_pred = None
+best_loss = 10**9
+for p in predictions:
+    loss = (real - p) ** 2
+    if loss < best_loss:
+        best_loss = loss
+        best_pred = p
+print("가장 좋은 예측:", best_pred)
+print("가장 작은 손실:", best_loss)</code></pre><p><span class="tag">최적화</span>AI 학습은 여러 가능성 중 손실이 더 작은 방향을 찾아가는 최적화 과정입니다.</p></section>
+<section id="closing"><div class="kicker">Closing Talk</div><h2>8. 수업을 마무리하는 멘트</h2><div class="ment">오늘 우리는 인공지능이 단순한 마법 같은 기술이 아니라 수학적 계산 위에서 작동한다는 것을 배웠습니다. 함수는 모델을 표현하고, 벡터와 행렬은 데이터를 숫자로 다루게 하며, 확률과 통계는 불확실성과 데이터의 경향을 설명합니다. 미분과 최적화는 손실을 줄이는 학습 과정을 가능하게 합니다. 컴퓨터과학은 이러한 수학적 아이디어를 알고리즘과 코드로 구현하고, 과학은 데이터를 관찰하고 검증하는 태도를 제공합니다. 인공지능을 깊이 이해하려면 수학을 계산 도구가 아니라 사고의 언어로 바라보아야 합니다.</div><div class="grid" style="margin-top:18px;"><div class="card"><h3>컴퓨터과학과의 연결</h3><p>수학적 모델은 알고리즘과 파이썬 코드로 구현되어 실제 AI 시스템으로 작동합니다.</p></div><div class="card"><h3>수학과의 연결</h3><p>함수, 벡터, 행렬, 확률, 통계, 미분, 최적화는 인공지능 모델의 핵심 언어입니다.</p></div><div class="card"><h3>과학과의 연결</h3><p>AI는 관찰 데이터를 바탕으로 가설을 만들고 예측하며, 결과는 실험과 검증을 통해 평가됩니다.</p></div><div class="card"><h3>미래 학습과의 연결</h3><p>이 단원은 신경망, 딥러닝, 분류, 회귀, 최적화 알고리즘을 배우기 위한 기초가 됩니다.</p></div></div></section><div class="footer">과학고등학교 인공지능 수학 · 인공지능 수학의 기초 · 인공지능과 수학의 관계 수업자료</div></div></body></html>

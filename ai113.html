@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>함수와 모델링의 기본 개념 - 과학고 인공지능 수학</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap');
+:root{--navy:#16213e;--blue:#2563eb;--mint:#10b981;--purple:#7c3aed;--orange:#f97316;--red:#ef4444;--text:#1f2937;--line:#dbe4f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Noto Sans KR',sans-serif;background:linear-gradient(180deg,#f8fbff,#eef4ff);color:var(--text);line-height:1.75}
+header{padding:64px 24px 48px;background:linear-gradient(135deg,#0f172a,#1e3a8a 52%,#581c87);color:white;text-align:center;position:relative;overflow:hidden}
+header:after{content:"FUNCTION MODEL";position:absolute;right:-90px;bottom:-58px;font-size:100px;font-weight:900;color:rgba(255,255,255,.06);letter-spacing:-7px}
+header .inner{position:relative;z-index:2}.badge{display:inline-block;padding:8px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;margin-bottom:16px}
+h1{margin:0;font-size:42px;font-weight:900;letter-spacing:-1.5px;line-height:1.25}header p{max-width:990px;margin:18px auto 0;color:#dbeafe;font-size:18px}
+.container{width:min(1180px,calc(100% - 32px));margin:28px auto 80px}.toc,section{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 35px rgba(15,23,42,.07)}
+.toc{padding:24px;margin-bottom:28px}.toc h2{margin-top:0}.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.toc a{display:block;text-decoration:none;color:#0f172a;padding:12px 14px;border-radius:14px;background:#f1f5f9;border:1px solid #e2e8f0;font-weight:800}
+section{margin:24px 0;padding:28px}h2{font-size:28px;color:var(--navy);margin:0 0 18px}h3{font-size:21px;color:#1d4ed8;margin-top:24px}.kicker{color:var(--blue);font-weight:900;font-size:14px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:18px}.goal{border-left:6px solid var(--blue);background:#eff6ff}.concept{border-left:6px solid var(--mint);background:#ecfdf5}.finish{border-left:6px solid var(--purple);background:#f5f3ff}.warning{border-left:6px solid var(--orange);background:#fff7ed}.deep{border-left:6px solid #0ea5e9;background:#f0f9ff}
+.codebox{background:#0f172a;color:#e5e7eb;border-radius:18px;padding:18px;overflow:auto;font-size:14px;line-height:1.6;border:1px solid #1e293b}.codebox code{font-family:Consolas,Monaco,monospace}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0;background:white}th,td{border:1px solid #dbe4f0;padding:12px 14px;vertical-align:top}th{background:#eaf2ff;color:#173b7a}
+.q{border:1px solid #e2e8f0;border-radius:18px;padding:18px;background:#fff;margin:16px 0}.q-title{font-weight:900;color:#111827}.choice{margin:8px 0 0;padding-left:0;list-style:none}.choice li{padding:4px 0}.answer{margin-top:10px;padding:12px 14px;border-radius:14px;background:#f0fdf4;border:1px solid #bbf7d0;font-weight:800}.explain{margin-top:8px;color:#334155}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:12px;margin-right:6px}.ment{font-size:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #bfdbfe}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.flow span{padding:10px 14px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:900;border:1px solid #c7d2fe}.arrow{color:#64748b;font-weight:900}.footer{text-align:center;color:#64748b;padding:40px 0}
+mjx-container[jax="SVG"]:not([display="true"]){font-size:.92em!important}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="badge">과학고등학교 인공지능 수학 · Ⅰ. 인공지능 수학의 기초</div><h1>3. 함수와 모델링의 기본 개념</h1><p>입력과 출력의 관계를 함수로 표현하고, 현실 문제를 수학적 모델로 단순화하여 예측·분류·최적화로 연결하는 인공지능 수학 수업자료</p></div></header>
+<div class="container">
+<nav class="toc"><h2>차례</h2><div class="toc-grid">
+<a href="#plan">1. 수업지도안</a><a href="#opening">2. 수업을 여는 멘트</a><a href="#concepts">3. 핵심 개념 상세 설명</a><a href="#codes">4. 개념별 파이썬 코드</a><a href="#diagnosis">5. 진단평가 OX 10문항</a><a href="#formative">6. 형성평가 5지선다 10문항</a><a href="#life">7. 실생활 코드 예제 5개</a><a href="#closing">8. 수업 마무리 멘트</a>
+</div></nav>
+
+<section id="plan"><div class="kicker">LESSON DESIGN</div><h2>1. 개념기반 목표지향 수업지도안</h2>
+<div class="table-wrap"><table>
+<tr><th>영역</th><td>과학고등학교 인공지능 수학 → Ⅰ. 인공지능 수학의 기초 → 3. 함수와 모델링의 기본 개념</td></tr>
+<tr><th>핵심 개념</th><td>함수, 입력, 출력, 정의역, 공역, 치역, 모델, 수학적 모델링, 독립변수, 종속변수, 매개변수, 선형모델, 비선형모델, 예측값, 실제값, 오차, 손실함수, 최적화</td></tr>
+<tr><th>수업 목표</th><td>① 함수의 입력·출력 구조를 인공지능 모델과 연결하여 설명할 수 있다.<br>② 현실 문제를 변수와 함수 관계로 단순화하는 모델링의 의미를 이해할 수 있다.<br>③ 선형모델과 비선형모델의 차이를 설명할 수 있다.<br>④ 파이썬으로 간단한 함수 모델을 만들고 예측값과 오차를 계산할 수 있다.<br>⑤ 모델은 현실의 완전한 복사가 아니라 목적에 맞는 수학적 표현임을 이해한다.</td></tr>
+<tr><th>핵심 질문</th><td>“현실 세계의 복잡한 현상을 하나의 함수로 표현할 수 있을까?”<br>“인공지능 모델은 함수와 어떤 점에서 닮아 있을까?”<br>“좋은 모델은 모든 것을 설명하는 모델일까, 목적에 맞게 잘 예측하는 모델일까?”</td></tr>
+<tr><th>성취 기준</th><td>현실 문제를 입력과 출력의 관계로 해석하고, 함수와 매개변수를 이용해 수학적 모델을 구성하며, 예측값·오차·손실을 통해 모델의 적합성을 판단한다.</td></tr>
+<tr><th>수업 흐름</th><td>도입: 택시 요금, 날씨 예측, 추천 시스템 사례 제시 → 전개: 함수와 모델링 개념 학습 → 실습: 파이썬 함수 모델 구현 → 적용: 오차와 손실 계산으로 모델 비교 → 정리: AI 모델링의 의미와 한계</td></tr>
+<tr><th>평가 방법</th><td>진단평가 OX, 형성평가 5지선다, 함수 모델 해석, 코드 실행 결과 예측, 실생활 모델링 설계 활동</td></tr>
+</table></div>
+<div class="grid"><div class="card goal"><h3>지식 목표</h3><p>함수, 입력, 출력, 모델, 매개변수, 오차, 손실함수, 모델링 절차의 의미를 이해한다.</p></div><div class="card concept"><h3>기능 목표</h3><p>파이썬으로 선형 함수 모델을 구현하고, 실제값과 예측값의 차이를 계산하여 모델을 비교한다.</p></div><div class="card finish"><h3>태도 목표</h3><p>모델의 예측 결과를 맹신하지 않고, 모델이 단순화한 가정과 적용 가능한 범위를 비판적으로 검토한다.</p></div></div>
+<div class="flow"><span>현실 문제</span><span class="arrow">→</span><span>변수 선택</span><span class="arrow">→</span><span>함수 설정</span><span class="arrow">→</span><span>예측</span><span class="arrow">→</span><span>오차 확인</span><span class="arrow">→</span><span>모델 개선</span></div>
+</section>
+
+<section id="opening"><div class="kicker">OPENING</div><h2>2. 수업을 여는 멘트</h2>
+<div class="ment">택시 요금은 이동 거리에 따라 변하고, 시험 점수는 공부 시간과 복습량에 영향을 받을 수 있으며, 날씨 앱은 기온·습도·기압 데이터를 이용해 내일의 날씨를 예측합니다. 이처럼 현실 세계의 많은 문제는 “입력값이 주어졌을 때 출력값을 예측하는 문제”로 바꿀 수 있습니다. 오늘은 이 입력과 출력의 관계를 함수로 표현하고, 현실 문제를 수학적 모델로 만드는 방법을 배웁니다.</div></section>
+
+<section id="concepts"><div class="kicker">CORE CONCEPTS</div><h2>3. 각각의 개념에 대한 상세 설명</h2>
+<div class="card"><h3>개념 1. 함수</h3><p>함수는 입력값을 받아 정해진 규칙에 따라 출력값을 만드는 대응 관계입니다. 인공지능 모델도 입력 데이터를 받아 예측값을 출력한다는 점에서 함수로 볼 수 있습니다.</p><p>\[ y=f(x) \]</p></div>
+<div class="card"><h3>개념 2. 입력과 출력</h3><p>입력은 모델에 넣는 정보이고, 출력은 모델이 만들어 내는 결과입니다. 공부 시간을 입력하면 예상 점수가 출력될 수 있습니다.</p></div>
+<div class="card"><h3>개념 3. 정의역, 공역, 치역</h3><p>정의역은 입력 가능한 값의 범위, 공역은 출력이 속할 수 있는 전체 범위, 치역은 실제로 출력되는 값들의 모음입니다.</p></div>
+<div class="card"><h3>개념 4. 수학적 모델</h3><p>수학적 모델은 현실 세계의 복잡한 현상을 수학 기호, 함수, 방정식, 그래프 등으로 단순화한 표현입니다.</p></div>
+<div class="card"><h3>개념 5. 모델링</h3><p>모델링은 현실 문제를 변수로 표현하고, 변수 사이의 관계를 함수나 식으로 만드는 과정입니다.</p></div>
+<div class="card"><h3>개념 6. 독립변수와 종속변수</h3><p>독립변수는 입력 또는 원인 후보가 되는 변수이고, 종속변수는 예측하려는 출력입니다.</p></div>
+<div class="card"><h3>개념 7. 매개변수</h3><p>매개변수는 모델의 모양이나 예측 결과를 결정하는 값입니다. 선형모델 \( \hat{y}=wx+b \)에서 \(w\)는 기울기, \(b\)는 절편입니다.</p></div>
+<div class="card"><h3>개념 8. 선형모델과 비선형모델</h3><p>선형모델은 직선 또는 평면으로 관계를 표현합니다. 비선형모델은 곡선, 지수함수, 신경망처럼 더 복잡한 관계를 표현합니다.</p></div>
+<div class="card"><h3>개념 9. 오차와 손실함수</h3><p>오차는 실제값과 예측값의 차이입니다. 손실함수는 오차를 하나의 수치로 정리하여 모델이 얼마나 틀렸는지 나타냅니다.</p><p>\[ \text{오차}=y-\hat{y},\qquad L=(y-\hat{y})^2 \]</p></div>
+<div class="card warning"><h3>개념 10. 모델의 한계</h3><p>모델은 현실을 단순화한 것이므로 항상 한계를 가집니다. 좋은 모델은 모든 것을 설명하는 모델이 아니라 목적에 맞게 충분히 잘 설명하고 예측하며 한계를 명확히 아는 모델입니다.</p></div>
+</section>
+
+<section id="codes"><div class="kicker">PYTHON CODES</div><h2>4. 각각의 개념과 상세 설명 관련 파이썬 코드</h2>
+<h3>코드 1. 함수로 입력과 출력 표현하기</h3><pre class="codebox"><code>def f(x):
+    return 2 * x + 3
+
+print(f(1))
+print(f(5))
+print(f(10))</code></pre><p><strong>설명:</strong> 입력 \(x\)가 함수 규칙을 지나 출력 \(y\)로 변환됩니다.</p>
+<h3>코드 2. 공부 시간과 예상 점수 모델</h3><pre class="codebox"><code>def score_model(study_hour):
+    return 8 * study_hour + 40
+
+study_hour = 5
+predicted_score = score_model(study_hour)
+
+print("공부 시간:", study_hour)
+print("예상 점수:", predicted_score)</code></pre><p><strong>설명:</strong> 공부 시간을 입력하면 예상 점수를 출력하는 간단한 선형모델입니다.</p>
+<h3>코드 3. 매개변수 w, b가 있는 모델</h3><pre class="codebox"><code>def linear_model(x, w, b):
+    return w * x + b
+
+x = 4
+w = 7
+b = 45
+
+print("예측값:", linear_model(x, w, b))</code></pre><p><strong>설명:</strong> \(w\)와 \(b\)는 모델의 매개변수이며 값에 따라 예측 결과가 달라집니다.</p>
+<h3>코드 4. 여러 입력에 대한 예측값 계산</h3><pre class="codebox"><code>def model(x):
+    return 10 * x + 35
+
+inputs = [1, 2, 3, 4, 5]
+
+for x in inputs:
+    print("입력:", x, "예측:", model(x))</code></pre><p><strong>설명:</strong> 함수 모델은 여러 입력값에 대해 반복적으로 예측값을 만들 수 있습니다.</p>
+<h3>코드 5. 실제값과 예측값의 오차</h3><pre class="codebox"><code>real = 90
+pred = 85
+
+error = real - pred
+
+print("실제값:", real)
+print("예측값:", pred)
+print("오차:", error)</code></pre><p><strong>설명:</strong> 오차는 실제값과 예측값이 얼마나 차이 나는지를 보여 줍니다.</p>
+<h3>코드 6. 손실함수 계산</h3><pre class="codebox"><code>real = 90
+pred = 85
+
+loss = (real - pred) ** 2
+
+print("제곱 손실:", loss)</code></pre><p><strong>설명:</strong> 오차를 제곱하면 큰 오차를 더 크게 반영합니다.</p>
+<h3>코드 7. 여러 모델 비교하기</h3><pre class="codebox"><code>real = 90
+x = 5
+
+models = [
+    (7, 45),
+    (8, 40),
+    (9, 35)
+]
+
+for w, b in models:
+    pred = w * x + b
+    loss = (real - pred) ** 2
+    print("w:", w, "b:", b, "예측:", pred, "손실:", loss)</code></pre><p><strong>설명:</strong> 같은 입력에 대해 여러 모델의 예측값과 손실을 비교하여 더 적절한 모델을 선택할 수 있습니다.</p>
+</section>
+
+<section id="diagnosis"><div class="kicker">DIAGNOSTIC</div><h2>5. 진단평가 OX 예제 10개 + 상세풀이</h2>
+<div class="q"><p class="q-title">1. 함수는 입력값을 받아 규칙에 따라 출력값을 만드는 대응 관계이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">함수의 기본 개념은 입력과 출력의 대응입니다.</div></div><div class="q"><p class="q-title">2. 인공지능 모델도 입력을 받아 예측값을 출력한다는 점에서 함수로 볼 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">AI 모델은 수학적으로 \(\hat{y}=f(x)\) 형태로 해석할 수 있습니다.</div></div><div class="q"><p class="q-title">3. 모델링은 현실 문제를 수학적으로 표현하는 과정이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">모델링은 변수와 관계식을 통해 현실 문제를 단순화합니다.</div></div><div class="q"><p class="q-title">4. 모델은 현실을 완벽하게 복사해야만 의미가 있다. (O/X)</p><div class="answer">정답: X</div><div class="explain">모델은 목적에 맞게 현실을 단순화한 표현입니다.</div></div><div class="q"><p class="q-title">5. 독립변수는 입력으로 사용되는 변수로 볼 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">독립변수는 종속변수를 설명하거나 예측하기 위해 사용됩니다.</div></div><div class="q"><p class="q-title">6. 종속변수는 예측하려는 출력값이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">시험 점수 예측에서 점수는 종속변수입니다.</div></div><div class="q"><p class="q-title">7. 선형모델 \(\hat{y}=wx+b\)에서 \(w\)와 \(b\)는 매개변수이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">기울기와 절편은 모델의 예측을 결정하는 매개변수입니다.</div></div><div class="q"><p class="q-title">8. 오차는 실제값과 예측값의 차이이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">오차를 통해 모델이 얼마나 틀렸는지 확인할 수 있습니다.</div></div><div class="q"><p class="q-title">9. 손실함수는 모델의 틀림 정도를 수치화한다. (O/X)</p><div class="answer">정답: O</div><div class="explain">손실함수는 모델 개선과 최적화의 기준이 됩니다.</div></div><div class="q"><p class="q-title">10. 모델의 예측 결과는 항상 적용 범위와 한계를 함께 고려해야 한다. (O/X)</p><div class="answer">정답: O</div><div class="explain">모델은 단순화된 표현이므로 데이터 범위와 가정을 확인해야 합니다.</div></div>
+</section>
+
+<section id="formative"><div class="kicker">FORMATIVE</div><h2>6. 형성평가 5지선다형 10문항 + 상세풀이</h2>
+<div class="q"><p class="q-title">1. 함수의 설명으로 가장 적절한 것은?</p><ul class="choice"><li>① 입력값을 받아 출력값을 만드는 대응 관계</li><li>② 데이터를 무조건 삭제하는 명령</li><li>③ 파일 이름만 의미함</li><li>④ 그래프 색상</li><li>⑤ 컴퓨터 전원</li></ul><div class="answer">정답: ①</div><div class="explain">함수는 입력과 출력의 규칙적 대응입니다.</div></div>
+<div class="q"><p class="q-title">2. \(\hat{y}=f(x)\)에서 \(x\)는 무엇에 해당하는가?</p><ul class="choice"><li>① 입력값</li><li>② 예측값</li><li>③ 손실값만</li><li>④ 파일명</li><li>⑤ 그래프 제목</li></ul><div class="answer">정답: ①</div><div class="explain">함수 \(f\)에 들어가는 값이 입력입니다.</div></div>
+<div class="q"><p class="q-title">3. \(\hat{y}=f(x)\)에서 \(\hat{y}\)는 무엇에 가까운가?</p><ul class="choice"><li>① 예측값</li><li>② 입력값</li><li>③ 코드 줄 수</li><li>④ 파일 크기</li><li>⑤ 변수 이름만</li></ul><div class="answer">정답: ①</div><div class="explain">\(\hat{y}\)는 모델이 만든 예측 출력입니다.</div></div>
+<div class="q"><p class="q-title">4. 수학적 모델링의 설명으로 옳은 것은?</p><ul class="choice"><li>① 현실 문제를 변수와 함수 관계로 표현한다.</li><li>② 현실을 무조건 복사한다.</li><li>③ 데이터를 보지 않는다.</li><li>④ 예측을 절대 하지 않는다.</li><li>⑤ 식을 사용할 수 없다.</li></ul><div class="answer">정답: ①</div><div class="explain">모델링은 현실을 목적에 맞게 수학적으로 표현하는 과정입니다.</div></div>
+<div class="q"><p class="q-title">5. 선형모델의 예로 적절한 것은?</p><ul class="choice"><li>① \(\hat{y}=wx+b\)</li><li>② \(\hat{y}=\sin x\)만</li><li>③ \(\hat{y}=2^x\)만</li><li>④ 파일명.txt</li><li>⑤ 그래프 색상</li></ul><div class="answer">정답: ①</div><div class="explain">\(wx+b\)는 대표적인 선형모델입니다.</div></div>
+<div class="q"><p class="q-title">6. 선형모델 \(\hat{y}=wx+b\)에서 \(w\)의 의미는?</p><ul class="choice"><li>① 기울기</li><li>② 출력 이름</li><li>③ 파일 크기</li><li>④ 데이터 개수만</li><li>⑤ 그래프 제목</li></ul><div class="answer">정답: ①</div><div class="explain">\(w\)는 입력이 1 변할 때 출력이 얼마나 변하는지를 나타냅니다.</div></div>
+<div class="q"><p class="q-title">7. 실제값이 90, 예측값이 85일 때 오차 \(y-\hat{y}\)는?</p><ul class="choice"><li>① 5</li><li>② -5</li><li>③ 175</li><li>④ 7650</li><li>⑤ 0</li></ul><div class="answer">정답: ①</div><div class="explain">오차는 \(90-85=5\)입니다.</div></div>
+<div class="q"><p class="q-title">8. 제곱 손실 \(L=(y-\hat{y})^2\)의 특징은?</p><ul class="choice"><li>① 큰 오차를 더 크게 반영한다.</li><li>② 항상 음수이다.</li><li>③ 오차를 무조건 숨긴다.</li><li>④ 입력값만 나타낸다.</li><li>⑤ 함수와 무관하다.</li></ul><div class="answer">정답: ①</div><div class="explain">오차를 제곱하므로 큰 오차의 영향이 커집니다.</div></div>
+<div class="q"><p class="q-title">9. 좋은 모델을 고를 때 고려할 점은?</p><ul class="choice"><li>① 예측 오차와 적용 범위를 함께 확인한다.</li><li>② 이름이 예쁜 모델만 고른다.</li><li>③ 손실을 절대 계산하지 않는다.</li><li>④ 데이터 없이 판단한다.</li><li>⑤ 모든 모델이 항상 완벽하다고 본다.</li></ul><div class="answer">정답: ①</div><div class="explain">모델은 예측 성능과 한계를 함께 고려해야 합니다.</div></div>
+<div class="q"><p class="q-title">10. 인공지능 모델과 함수의 공통점은?</p><ul class="choice"><li>① 입력을 받아 출력을 만든다.</li><li>② 둘 다 숫자를 절대 쓰지 않는다.</li><li>③ 둘 다 데이터를 삭제한다.</li><li>④ 둘 다 현실을 완벽히 복사한다.</li><li>⑤ 둘 다 코드로 표현할 수 없다.</li></ul><div class="answer">정답: ①</div><div class="explain">AI 모델은 함수처럼 입력 데이터를 예측값으로 변환합니다.</div></div>
+</section>
+
+<section id="life"><div class="kicker">REAL LIFE CODING</div><h2>7. 실생활 관련 코드 예제 5개 + 상세설명</h2>
+<h3>예제 1. 택시 요금 모델</h3><pre class="codebox"><code>def taxi_fee(distance):
+    base = 4800
+    per_km = 1000
+    return base + per_km * distance
+
+print("3km 예상 요금:", taxi_fee(3))</code></pre><p><span class="tag">교통 데이터</span>이동 거리를 입력하면 예상 요금을 출력하는 함수 모델입니다.</p>
+<h3>예제 2. 공부 시간과 예상 점수</h3><pre class="codebox"><code>def score_model(study_hour):
+    return 7 * study_hour + 50
+
+for h in [1, 2, 3, 4, 5]:
+    print(h, "시간 공부 예상 점수:", score_model(h))</code></pre><p><span class="tag">교육 예측</span>공부 시간과 점수의 관계를 단순 선형모델로 표현한 예입니다.</p>
+<h3>예제 3. 기온과 아이스크림 판매량</h3><pre class="codebox"><code>def icecream_sales(temp):
+    return 5 * temp - 60
+
+temperature = 30
+print("기온", temperature, "도 예상 판매량:", icecream_sales(temperature))</code></pre><p><span class="tag">판매 예측</span>기온이 높아질수록 아이스크림 판매량이 증가한다는 경향을 함수로 모델링합니다.</p>
+<h3>예제 4. 실제값과 예측값으로 모델 비교</h3><pre class="codebox"><code>real_sales = 100
+pred_a = 92
+pred_b = 98
+
+loss_a = (real_sales - pred_a) ** 2
+loss_b = (real_sales - pred_b) ** 2
+
+print("모델 A 손실:", loss_a)
+print("모델 B 손실:", loss_b)</code></pre><p><span class="tag">모델 비교</span>손실이 더 작은 모델이 해당 데이터에서는 더 좋은 예측을 했다고 볼 수 있습니다.</p>
+<h3>예제 5. 비선형 모델 예시</h3><pre class="codebox"><code>def growth_model(t):
+    return t ** 2 + 2 * t + 1
+
+for t in range(1, 6):
+    print("시간:", t, "성장량:", growth_model(t))</code></pre><p><span class="tag">비선형 현상</span>현실의 어떤 현상은 직선보다 곡선 형태의 함수가 더 잘 설명할 수 있습니다.</p>
+</section>
+
+<section id="closing"><div class="kicker">CLOSING</div><h2>8. 수업을 마무리하는 멘트</h2>
+<div class="ment">오늘 우리는 함수와 모델링이 인공지능 수학의 핵심 언어라는 것을 배웠습니다. 함수는 입력과 출력의 관계를 설명하고, 모델링은 현실 문제를 수학적으로 표현하는 과정입니다. 컴퓨터과학은 이러한 모델을 코드로 구현하고, 수학은 함수·매개변수·오차·손실함수의 원리를 제공합니다. 과학은 관찰된 현상을 단순화하고 예측한 뒤 검증하는 모델링 태도를 강조합니다. 인공지능 모델은 현실의 완벽한 복사가 아니라, 목적에 맞게 현실을 설명하고 예측하는 수학적 도구입니다.</div>
+<div class="grid" style="margin-top:18px;"><div class="card"><h3>컴퓨터과학과의 연결</h3><p>함수는 코드의 기본 구조이며, AI 모델은 함수처럼 입력을 받아 예측값을 출력합니다.</p></div><div class="card"><h3>수학과의 연결</h3><p>함수, 기울기, 절편, 오차, 손실함수는 모델링과 예측의 핵심 수학 개념입니다.</p></div><div class="card"><h3>과학과의 연결</h3><p>과학은 현상을 모델로 표현하고, 예측과 실험 결과를 비교하여 모델을 개선합니다.</p></div><div class="card"><h3>미래 학습과의 연결</h3><p>이 단원은 회귀분석, 분류 모델, 신경망, 최적화 알고리즘을 이해하는 기초가 됩니다.</p></div></div></section>
+<div class="footer">과학고등학교 인공지능 수학 · 인공지능 수학의 기초 · 함수와 모델링의 기본 개념 수업자료</div>
+</div></body></html>

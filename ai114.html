@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>인공지능 문제 해결 과정 - 과학고 인공지능 수학</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap');
+:root{--navy:#16213e;--blue:#2563eb;--mint:#10b981;--purple:#7c3aed;--orange:#f97316;--text:#1f2937;--line:#dbe4f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;background:linear-gradient(180deg,#f8fbff,#eef4ff);color:var(--text);line-height:1.75}
+header{padding:64px 24px 48px;background:linear-gradient(135deg,#0f172a,#1e3a8a 52%,#581c87);color:white;text-align:center;position:relative;overflow:hidden}
+header:after{content:"AI PROCESS";position:absolute;right:-70px;bottom:-58px;font-size:116px;font-weight:900;color:rgba(255,255,255,.06);letter-spacing:-7px}
+header .inner{position:relative;z-index:2}.badge{display:inline-block;padding:8px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;margin-bottom:16px}
+h1{margin:0;font-size:42px;font-weight:900;letter-spacing:-1.5px;line-height:1.25}header p{max-width:990px;margin:18px auto 0;color:#dbeafe;font-size:18px}
+.container{width:min(1180px,calc(100% - 32px));margin:28px auto 80px}.toc,section{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 35px rgba(15,23,42,.07)}
+.toc{padding:24px;margin-bottom:28px}.toc h2{margin-top:0}.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.toc a{display:block;text-decoration:none;color:#0f172a;padding:12px 14px;border-radius:14px;background:#f1f5f9;border:1px solid #e2e8f0;font-weight:800}
+section{margin:24px 0;padding:28px}h2{font-size:28px;color:var(--navy);margin:0 0 18px}h3{font-size:21px;color:#1d4ed8;margin-top:24px}.kicker{color:var(--blue);font-weight:900;font-size:14px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:18px}.goal{border-left:6px solid var(--blue);background:#eff6ff}.concept{border-left:6px solid var(--mint);background:#ecfdf5}.finish{border-left:6px solid var(--purple);background:#f5f3ff}.warning{border-left:6px solid var(--orange);background:#fff7ed}.deep{border-left:6px solid #0ea5e9;background:#f0f9ff}
+.codebox{background:#0f172a;color:#e5e7eb;border-radius:18px;padding:18px;overflow:auto;font-size:14px;line-height:1.6;border:1px solid #1e293b}.codebox code{font-family:Consolas,Monaco,monospace}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0;background:white}th,td{border:1px solid #dbe4f0;padding:12px 14px;vertical-align:top}th{background:#eaf2ff;color:#173b7a}
+.q{border:1px solid #e2e8f0;border-radius:18px;padding:18px;background:#fff;margin:16px 0}.q-title{font-weight:900;color:#111827}.choice{margin:8px 0 0;padding-left:0;list-style:none}.choice li{padding:4px 0}.answer{margin-top:10px;padding:12px 14px;border-radius:14px;background:#f0fdf4;border:1px solid #bbf7d0;font-weight:800}.explain{margin-top:8px;color:#334155}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:12px;margin-right:6px}.ment{font-size:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #bfdbfe}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.flow span{padding:10px 14px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:900;border:1px solid #c7d2fe}.arrow{color:#64748b;font-weight:900}.footer{text-align:center;color:#64748b;padding:40px 0}
+mjx-container[jax="SVG"]:not([display="true"]){font-size:.92em!important}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="badge">과학고등학교 인공지능 수학 · Ⅰ. 인공지능 수학의 기초</div><h1>4. 인공지능 문제 해결 과정</h1><p>현실 문제를 인공지능으로 해결하기 위해 문제 정의, 데이터 수집, 전처리, 모델링, 학습, 평가, 개선, 적용의 흐름을 이해하는 수업자료</p></div></header>
+<div class="container">
+<nav class="toc"><h2>차례</h2><div class="toc-grid">
+<a href="#plan">1. 수업지도안</a><a href="#opening">2. 수업을 여는 멘트</a><a href="#concepts">3. 핵심 개념 상세 설명</a><a href="#codes">4. 개념별 파이썬 코드</a><a href="#diagnosis">5. 진단평가 OX 10문항</a><a href="#formative">6. 형성평가 5지선다 10문항</a><a href="#life">7. 실생활 코드 예제 5개</a><a href="#closing">8. 수업 마무리 멘트</a>
+</div></nav>
+
+<section id="plan"><div class="kicker">LESSON DESIGN</div><h2>1. 개념기반 목표지향 수업지도안</h2>
+<div class="table-wrap"><table>
+<tr><th>영역</th><td>과학고등학교 인공지능 수학 → Ⅰ. 인공지능 수학의 기초 → 4. 인공지능 문제 해결 과정</td></tr>
+<tr><th>핵심 개념</th><td>문제 정의, 데이터 수집, 데이터 전처리, 특성 선택, 학습 데이터, 테스트 데이터, 모델 선택, 모델 학습, 예측, 평가, 오차, 성능 지표, 모델 개선, 일반화, 윤리적 검토</td></tr>
+<tr><th>수업 목표</th><td>① 인공지능 문제 해결의 전체 절차를 설명할 수 있다.<br>② 현실 문제를 데이터 기반 문제로 바꾸는 과정을 이해할 수 있다.<br>③ 데이터 전처리와 학습·평가 데이터 분리의 필요성을 설명할 수 있다.<br>④ 파이썬으로 간단한 AI 문제 해결 흐름을 구현할 수 있다.<br>⑤ 모델 성능뿐 아니라 데이터 편향, 오류, 사회적 영향을 함께 고려할 수 있다.</td></tr>
+<tr><th>핵심 질문</th><td>“어떤 문제가 인공지능으로 해결하기 적합한 문제일까?”<br>“좋은 모델을 만들기 전에 왜 좋은 데이터가 필요할까?”<br>“모델의 정확도가 높으면 실제 사회에 바로 적용해도 될까?”</td></tr>
+<tr><th>성취 기준</th><td>인공지능 문제 해결 과정을 문제 정의, 데이터 준비, 모델 학습, 평가, 개선, 적용 단계로 설명하고, 각 단계에서 필요한 수학적·컴퓨터과학적 사고를 적용한다.</td></tr>
+<tr><th>수업 흐름</th><td>도입: 스팸 메일 분류와 질병 예측 사례 제시 → 전개: AI 문제 해결 단계 학습 → 실습: 파이썬으로 데이터 분리·예측·평가 → 적용: 실생활 문제 설계 → 정리: 수학·컴퓨터과학·과학과 연결</td></tr>
+<tr><th>평가 방법</th><td>진단평가 OX, 형성평가 5지선다, 문제 해결 단계 배열하기, 코드 실행 결과 해석, 실생활 AI 프로젝트 설계 활동</td></tr>
+</table></div>
+<div class="grid"><div class="card goal"><h3>지식 목표</h3><p>문제 정의, 데이터 수집, 전처리, 모델 학습, 평가, 개선, 적용의 의미를 이해한다.</p></div><div class="card concept"><h3>기능 목표</h3><p>파이썬으로 데이터를 나누고, 간단한 규칙 모델을 적용하며, 예측 결과를 평가한다.</p></div><div class="card finish"><h3>태도 목표</h3><p>인공지능 결과를 맹신하지 않고 데이터 품질, 편향, 성능 한계, 윤리적 영향을 함께 고려한다.</p></div></div>
+<div class="flow"><span>문제 정의</span><span class="arrow">→</span><span>데이터 수집</span><span class="arrow">→</span><span>전처리</span><span class="arrow">→</span><span>모델 학습</span><span class="arrow">→</span><span>평가</span><span class="arrow">→</span><span>개선·적용</span></div>
+</section>
+
+<section id="opening"><div class="kicker">OPENING</div><h2>2. 수업을 여는 멘트</h2>
+<div class="ment">여러분이 학교 급식 만족도를 예측하는 AI, 스팸 메일을 걸러내는 AI, 또는 미세먼지 농도를 예측하는 AI를 만든다고 생각해 봅시다. 가장 먼저 해야 할 일은 코드를 작성하는 것이 아닙니다. 해결하려는 문제가 무엇인지 명확히 정하고, 어떤 데이터가 필요한지 판단해야 합니다. 오늘은 인공지능이 문제를 해결하는 전체 과정을 하나의 프로젝트 흐름으로 이해해 보겠습니다.</div></section>
+
+<section id="concepts"><div class="kicker">CORE CONCEPTS</div><h2>3. 각각의 개념에 대한 상세 설명</h2>
+<div class="card"><h3>개념 1. 문제 정의</h3><p>문제 정의는 해결하려는 목표를 명확히 정하는 단계입니다. 예를 들어 “학생의 공부 시간으로 시험 점수를 예측한다”처럼 입력과 출력, 목적을 분명히 해야 합니다.</p></div>
+<div class="card"><h3>개념 2. 데이터 수집</h3><p>데이터 수집은 문제 해결에 필요한 자료를 모으는 과정입니다. 데이터는 관찰, 설문, 센서, 공공데이터, 로그 기록 등 다양한 방식으로 얻을 수 있습니다.</p></div>
+<div class="card"><h3>개념 3. 데이터 전처리</h3><p>전처리는 결측값, 이상치, 중복값, 단위 차이, 문자열 표현 등을 정리하여 모델이 학습하기 쉬운 형태로 바꾸는 단계입니다. 좋은 전처리는 좋은 모델의 출발점입니다.</p></div>
+<div class="card"><h3>개념 4. 특성 선택</h3><p>특성은 모델의 입력으로 사용하는 정보입니다. 모든 데이터를 무조건 넣기보다 문제 해결에 도움이 되는 특성을 선택해야 합니다.</p></div>
+<div class="card"><h3>개념 5. 학습 데이터와 테스트 데이터</h3><p>학습 데이터는 모델이 패턴을 배우는 데 사용하고, 테스트 데이터는 모델이 처음 보는 데이터에서 잘 작동하는지 확인하는 데 사용합니다.</p></div>
+<div class="card"><h3>개념 6. 모델 선택</h3><p>모델 선택은 문제 유형에 맞는 수학적 구조를 고르는 과정입니다. 분류 문제에는 분류 모델, 숫자 예측 문제에는 회귀 모델을 사용할 수 있습니다.</p></div>
+<div class="card"><h3>개념 7. 모델 학습</h3><p>모델 학습은 데이터로부터 패턴을 찾아 모델의 파라미터를 조정하는 과정입니다. 수학적으로는 손실함수를 줄이는 최적화 과정으로 볼 수 있습니다.</p><p>\[ \text{학습 목표}:\quad \min L(y,\hat{y}) \]</p></div>
+<div class="card"><h3>개념 8. 평가</h3><p>평가는 모델의 예측값과 실제값을 비교하여 성능을 확인하는 단계입니다. 분류 문제는 정확도, 정밀도, 재현율을, 회귀 문제는 MAE, MSE 등을 사용할 수 있습니다.</p></div>
+<div class="card"><h3>개념 9. 모델 개선</h3><p>모델 개선은 데이터 추가, 특성 변경, 모델 변경, 파라미터 조정 등을 통해 성능을 높이는 과정입니다. 평가 결과를 바탕으로 반복적으로 수행됩니다.</p></div>
+<div class="card warning"><h3>개념 10. 적용과 윤리적 검토</h3><p>AI 모델을 실제 상황에 적용할 때는 성능뿐 아니라 편향, 개인정보, 안전성, 설명 가능성, 사회적 영향을 함께 검토해야 합니다.</p></div>
+</section>
+
+<section id="codes"><div class="kicker">PYTHON CODES</div><h2>4. 각각의 개념과 상세 설명 관련 파이썬 코드</h2>
+<h3>코드 1. 문제 정의를 변수로 표현하기</h3><pre class="codebox"><code>problem = "공부 시간으로 시험 점수 예측하기"
+input_variable = "공부 시간"
+output_variable = "시험 점수"
+
+print("문제:", problem)
+print("입력:", input_variable)
+print("출력:", output_variable)</code></pre><p><strong>설명:</strong> AI 문제 해결은 입력과 출력, 목표를 명확히 정하는 것에서 시작합니다.</p>
+
+<h3>코드 2. 데이터 수집 예시</h3><pre class="codebox"><code>data = [
+    [1, 55],
+    [2, 63],
+    [3, 70],
+    [4, 78],
+    [5, 86]
+]
+
+print("수집한 데이터:", data)</code></pre><p><strong>설명:</strong> 각 행은 공부 시간과 시험 점수의 한 쌍입니다.</p>
+
+<h3>코드 3. 결측값 전처리</h3><pre class="codebox"><code>scores = [80, 90, None, 70, 85]
+
+clean_scores = [x for x in scores if x is not None]
+
+print("원본:", scores)
+print("전처리 후:", clean_scores)</code></pre><p><strong>설명:</strong> 결측값은 모델 학습을 방해할 수 있으므로 삭제하거나 적절한 값으로 대체해야 합니다.</p>
+
+<h3>코드 4. 학습 데이터와 테스트 데이터 나누기</h3><pre class="codebox"><code>data = [[1,55], [2,63], [3,70], [4,78], [5,86], [6,92]]
+
+train = data[:4]
+test = data[4:]
+
+print("학습 데이터:", train)
+print("테스트 데이터:", test)</code></pre><p><strong>설명:</strong> 모델을 학습할 데이터와 평가할 데이터를 분리합니다.</p>
+
+<h3>코드 5. 간단한 예측 모델 만들기</h3><pre class="codebox"><code>def model(study_hour):
+    return 8 * study_hour + 47
+
+pred = model(6)
+
+print("6시간 공부 예상 점수:", pred)</code></pre><p><strong>설명:</strong> 입력값을 받아 예측값을 출력하는 단순 선형 모델입니다.</p>
+
+<h3>코드 6. 예측값 평가하기</h3><pre class="codebox"><code>real = 92
+pred = 95
+
+error = real - pred
+loss = error ** 2
+
+print("실제값:", real)
+print("예측값:", pred)
+print("오차:", error)
+print("제곱손실:", loss)</code></pre><p><strong>설명:</strong> 실제값과 예측값의 차이를 계산하여 모델 성능을 판단합니다.</p>
+
+<h3>코드 7. 여러 모델 비교하기</h3><pre class="codebox"><code>real = 92
+study_hour = 6
+
+models = [
+    ("모델 A", 7, 50),
+    ("모델 B", 8, 47),
+    ("모델 C", 9, 40)
+]
+
+for name, w, b in models:
+    pred = w * study_hour + b
+    loss = (real - pred) ** 2
+    print(name, "예측:", pred, "손실:", loss)</code></pre><p><strong>설명:</strong> 여러 모델의 손실을 비교하여 더 적절한 모델을 선택할 수 있습니다.</p>
+</section>
+
+<section id="diagnosis"><div class="kicker">DIAGNOSTIC</div><h2>5. 진단평가 OX 예제 10개 + 상세풀이</h2>
+<div class="q"><p class="q-title">1. 인공지능 문제 해결은 문제 정의에서 시작한다. (O/X)</p><div class="answer">정답: O</div><div class="explain">목표가 명확해야 필요한 데이터와 모델을 정할 수 있습니다.</div></div>
+<div class="q"><p class="q-title">2. 데이터 수집은 모델 학습과 무관하다. (O/X)</p><div class="answer">정답: X</div><div class="explain">모델은 데이터에서 패턴을 학습하므로 데이터 수집은 매우 중요합니다.</div></div>
+<div class="q"><p class="q-title">3. 전처리는 결측값, 이상치, 중복값 등을 정리하는 과정이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">전처리는 데이터를 학습하기 좋은 형태로 만드는 단계입니다.</div></div>
+<div class="q"><p class="q-title">4. 학습 데이터와 테스트 데이터는 같은 역할을 한다. (O/X)</p><div class="answer">정답: X</div><div class="explain">학습 데이터는 모델이 배우는 데, 테스트 데이터는 평가하는 데 사용합니다.</div></div>
+<div class="q"><p class="q-title">5. 모델 학습은 손실을 줄이는 과정으로 볼 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">수학적으로 모델 학습은 손실함수를 최소화하는 과정입니다.</div></div>
+<div class="q"><p class="q-title">6. 평가 단계에서는 예측값과 실제값을 비교한다. (O/X)</p><div class="answer">정답: O</div><div class="explain">성능 평가는 실제 결과와 예측 결과의 차이를 확인합니다.</div></div>
+<div class="q"><p class="q-title">7. 모델 개선은 평가 결과를 바탕으로 이루어질 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">성능이 낮으면 데이터, 특성, 모델 등을 조정할 수 있습니다.</div></div>
+<div class="q"><p class="q-title">8. 데이터 편향은 AI 결과에 영향을 줄 수 없다. (O/X)</p><div class="answer">정답: X</div><div class="explain">편향된 데이터는 편향된 예측과 판단으로 이어질 수 있습니다.</div></div>
+<div class="q"><p class="q-title">9. AI 문제 해결 과정은 한 번에 끝나기보다 반복적으로 개선될 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">평가 후 개선하고 다시 평가하는 반복 과정이 중요합니다.</div></div>
+<div class="q"><p class="q-title">10. 실제 적용 단계에서는 성능뿐 아니라 윤리적 영향도 고려해야 한다. (O/X)</p><div class="answer">정답: O</div><div class="explain">AI는 사회에 영향을 줄 수 있으므로 개인정보, 편향, 안전성을 검토해야 합니다.</div></div>
+</section>
+
+<section id="formative"><div class="kicker">FORMATIVE</div><h2>6. 형성평가 5지선다형 10문항 + 상세풀이</h2>
+<div class="q"><p class="q-title">1. 인공지능 문제 해결의 첫 단계로 가장 적절한 것은?</p><ul class="choice"><li>① 문제 정의</li><li>② 결과 숨기기</li><li>③ 데이터 삭제</li><li>④ 평가 생략</li><li>⑤ 무작위 출력</li></ul><div class="answer">정답: ①</div><div class="explain">문제를 명확히 정의해야 이후 단계가 가능해집니다.</div></div>
+<div class="q"><p class="q-title">2. 데이터 전처리의 예로 적절한 것은?</p><ul class="choice"><li>① 결측값 제거</li><li>② 성능 숨기기</li><li>③ 모델 무시하기</li><li>④ 출력값 삭제만</li><li>⑤ 알고리즘 금지</li></ul><div class="answer">정답: ①</div><div class="explain">결측값 제거는 대표적인 전처리 과정입니다.</div></div>
+<div class="q"><p class="q-title">3. 학습 데이터의 역할은?</p><ul class="choice"><li>① 모델이 패턴을 배우는 데 사용된다.</li><li>② 최종 발표 제목이다.</li><li>③ 반드시 숨겨야 한다.</li><li>④ 평가와 무관하다.</li><li>⑤ 윤리 검토만 담당한다.</li></ul><div class="answer">정답: ①</div><div class="explain">모델은 학습 데이터로부터 규칙과 패턴을 찾습니다.</div></div>
+<div class="q"><p class="q-title">4. 테스트 데이터의 역할은?</p><ul class="choice"><li>① 학습하지 않은 데이터에서 성능을 평가한다.</li><li>② 모델을 무조건 외우게 한다.</li><li>③ 데이터 수집을 막는다.</li><li>④ 문제 정의를 없앤다.</li><li>⑤ 모든 입력을 삭제한다.</li></ul><div class="answer">정답: ①</div><div class="explain">테스트 데이터는 일반화 성능 확인에 사용됩니다.</div></div>
+<div class="q"><p class="q-title">5. 모델 선택의 설명으로 옳은 것은?</p><ul class="choice"><li>① 문제 유형에 맞는 모델 구조를 고르는 과정</li><li>② 데이터를 없애는 과정</li><li>③ 결과를 조작하는 과정</li><li>④ 평가를 생략하는 과정</li><li>⑤ 코드 주석만 쓰는 과정</li></ul><div class="answer">정답: ①</div><div class="explain">분류, 회귀 등 문제 유형에 따라 모델이 달라질 수 있습니다.</div></div>
+<div class="q"><p class="q-title">6. 손실함수의 역할은?</p><ul class="choice"><li>① 예측값과 실제값의 차이를 수치화한다.</li><li>② 데이터를 수집하지 않는다.</li><li>③ 모델을 항상 완벽하게 만든다.</li><li>④ 입력값을 숨긴다.</li><li>⑤ 평가를 금지한다.</li></ul><div class="answer">정답: ①</div><div class="explain">손실은 모델 학습과 평가의 기준이 됩니다.</div></div>
+<div class="q"><p class="q-title">7. 모델 개선 방법으로 적절하지 않은 것은?</p><ul class="choice"><li>① 평가 결과를 무시하고 그대로 사용한다.</li><li>② 데이터를 추가한다.</li><li>③ 특성을 바꾼다.</li><li>④ 모델을 변경한다.</li><li>⑤ 파라미터를 조정한다.</li></ul><div class="answer">정답: ①</div><div class="explain">평가 결과를 무시하면 개선이 어렵습니다.</div></div>
+<div class="q"><p class="q-title">8. AI 적용 단계에서 함께 고려해야 할 것은?</p><ul class="choice"><li>① 개인정보, 편향, 안전성</li><li>② 오직 파일명</li><li>③ 화면 밝기만</li><li>④ 모델 이름만</li><li>⑤ 코드 줄 수만</li></ul><div class="answer">정답: ①</div><div class="explain">AI는 사회적 영향을 가지므로 윤리적 검토가 필요합니다.</div></div>
+<div class="q"><p class="q-title">9. AI 문제 해결 과정의 올바른 순서에 가까운 것은?</p><ul class="choice"><li>① 문제 정의 → 데이터 준비 → 모델 학습 → 평가 → 개선</li><li>② 평가 → 데이터 삭제 → 문제 무시</li><li>③ 개선 → 문제 정의 생략 → 무작위 예측</li><li>④ 모델 적용 → 데이터 수집 금지</li><li>⑤ 결과 발표 → 평가 생략</li></ul><div class="answer">정답: ①</div><div class="explain">AI 문제 해결은 단계적이고 반복적인 과정입니다.</div></div>
+<div class="q"><p class="q-title">10. 좋은 AI 문제 해결 태도는?</p><ul class="choice"><li>① 성능과 한계, 윤리적 영향을 함께 검토한다.</li><li>② 정확도만 높으면 무조건 적용한다.</li><li>③ 데이터 출처를 확인하지 않는다.</li><li>④ 편향 가능성을 무시한다.</li><li>⑤ 오류를 숨긴다.</li></ul><div class="answer">정답: ①</div><div class="explain">AI는 기술적 성능과 사회적 책임을 함께 고려해야 합니다.</div></div>
+</section>
+
+<section id="life"><div class="kicker">REAL LIFE CODING</div><h2>7. 실생활 관련 코드 예제 5개 + 상세설명</h2>
+<h3>예제 1. 스팸 메일 분류 문제 정의</h3><pre class="codebox"><code>problem = "메일이 스팸인지 정상인지 분류"
+input_data = "메일 제목과 본문"
+output_data = "스팸 또는 정상"
+
+print(problem)
+print("입력:", input_data)
+print("출력:", output_data)</code></pre><p><span class="tag">문제 정의</span>AI 프로젝트는 무엇을 입력받아 무엇을 출력할지 정하는 것에서 시작합니다.</p>
+
+<h3>예제 2. 미세먼지 데이터 전처리</h3><pre class="codebox"><code>pm10 = [35, 42, None, 80, 55, None, 30]
+
+clean_pm10 = [x for x in pm10 if x is not None]
+
+print("전처리 전:", pm10)
+print("전처리 후:", clean_pm10)</code></pre><p><span class="tag">환경 데이터</span>센서 데이터에는 결측값이 있을 수 있으므로 분석 전에 정리해야 합니다.</p>
+
+<h3>예제 3. 공부 시간 기반 점수 예측</h3><pre class="codebox"><code>def score_model(hour):
+    return 8 * hour + 45
+
+for hour in [1, 2, 3, 4, 5]:
+    print(hour, "시간 공부 예상 점수:", score_model(hour))</code></pre><p><span class="tag">교육 예측</span>입력값을 함수 모델에 넣어 예측값을 얻는 AI 모델의 기본 구조를 볼 수 있습니다.</p>
+
+<h3>예제 4. 예측 모델 평가</h3><pre class="codebox"><code>real = [60, 70, 80, 90]
+pred = [58, 72, 77, 95]
+
+mae = sum(abs(a-b) for a, b in zip(real, pred)) / len(real)
+
+print("평균 절대 오차:", mae)</code></pre><p><span class="tag">모델 평가</span>예측값과 실제값의 평균적인 차이를 계산하여 모델이 얼마나 정확한지 확인합니다.</p>
+
+<h3>예제 5. 모델 개선 전후 비교</h3><pre class="codebox"><code>before_loss = [25, 16, 36, 9]
+after_loss = [9, 4, 16, 4]
+
+print("개선 전 평균 손실:", sum(before_loss)/len(before_loss))
+print("개선 후 평균 손실:", sum(after_loss)/len(after_loss))</code></pre><p><span class="tag">모델 개선</span>개선 후 평균 손실이 줄어들면 모델의 예측이 더 좋아졌다고 해석할 수 있습니다.</p>
+</section>
+
+<section id="closing"><div class="kicker">CLOSING</div><h2>8. 수업을 마무리하는 멘트</h2>
+<div class="ment">오늘 우리는 인공지능 문제 해결이 단순히 모델을 실행하는 일이 아니라, 문제를 정의하고 데이터를 준비하며 모델을 학습·평가·개선하는 전체 과정임을 배웠습니다. 컴퓨터과학은 이 절차를 알고리즘과 코드로 구현하고, 수학은 모델, 오차, 손실함수, 평가 지표의 원리를 제공합니다. 과학은 데이터를 관찰하고 가설을 검증하는 태도를 강조합니다. 좋은 인공지능은 좋은 문제 정의, 좋은 데이터, 적절한 모델, 공정한 평가, 책임 있는 적용이 함께 이루어질 때 가능합니다.</div>
+<div class="grid" style="margin-top:18px;"><div class="card"><h3>컴퓨터과학과의 연결</h3><p>AI 문제 해결 과정은 데이터 처리, 알고리즘 설계, 모델 구현, 성능 평가로 구성됩니다.</p></div><div class="card"><h3>수학과의 연결</h3><p>함수, 벡터, 오차, 손실함수, 최적화, 통계 지표가 모델 학습과 평가의 기반입니다.</p></div><div class="card"><h3>과학과의 연결</h3><p>관찰 데이터로 가설을 만들고, 예측 결과를 검증하며, 오류를 분석하는 과학적 탐구와 연결됩니다.</p></div><div class="card"><h3>미래 학습과의 연결</h3><p>이 단원은 회귀, 분류, 신경망, 모델 평가, AI 윤리 프로젝트 학습의 기초가 됩니다.</p></div></div></section>
+<div class="footer">과학고등학교 인공지능 수학 · 인공지능 수학의 기초 · 인공지능 문제 해결 과정 수업자료</div>
+</div></body></html>

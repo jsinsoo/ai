@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>데이터, 모델, 알고리즘의 의미 수업지도안 - 과학고 인공지능 수학</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap');
+:root{--navy:#16213e;--blue:#2563eb;--sky:#0ea5e9;--mint:#10b981;--purple:#7c3aed;--orange:#f97316;--red:#ef4444;--text:#1f2937;--line:#dbe4f0}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;background:radial-gradient(circle at 10% 0%,rgba(37,99,235,.18),transparent 28%),radial-gradient(circle at 92% 8%,rgba(124,58,237,.16),transparent 25%),linear-gradient(180deg,#f8fbff 0%,#eef4ff 100%);color:var(--text);line-height:1.75}
+header{padding:64px 24px 48px;background:linear-gradient(135deg,#0f172a,#1e3a8a 52%,#581c87);color:white;text-align:center;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:-90px;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:38px 38px;transform:rotate(-6deg)}
+header:after{content:"DATA MODEL ALGO";position:absolute;right:-96px;bottom:-56px;font-size:94px;font-weight:900;color:rgba(255,255,255,.06);letter-spacing:-7px}
+header .inner{position:relative;z-index:2}.badge{display:inline-block;padding:8px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;margin-bottom:16px}
+h1{margin:0;font-size:42px;font-weight:900;letter-spacing:-1.5px;line-height:1.25}header p{max-width:990px;margin:18px auto 0;color:#dbeafe;font-size:18px}
+.container{width:min(1180px,calc(100% - 32px));margin:28px auto 80px}.toc,section{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 35px rgba(15,23,42,.07)}
+.toc{padding:24px;margin-bottom:28px}.toc h2{margin-top:0}.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.toc a{display:block;text-decoration:none;color:#0f172a;padding:12px 14px;border-radius:14px;background:#f1f5f9;border:1px solid #e2e8f0;font-weight:800}.toc a:hover{background:#dbeafe;color:#1d4ed8}
+section{margin:24px 0;padding:28px}h2{font-size:28px;color:var(--navy);margin:0 0 18px;letter-spacing:-.6px}h3{font-size:21px;color:#1d4ed8;margin-top:24px}.kicker{color:var(--blue);font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:18px}.goal{border-left:6px solid var(--blue);background:#eff6ff}.concept{border-left:6px solid var(--mint);background:#ecfdf5}.finish{border-left:6px solid var(--purple);background:#f5f3ff}.warning{border-left:6px solid var(--orange);background:#fff7ed}.deep{border-left:6px solid var(--sky);background:#f0f9ff}
+.codebox{background:#0f172a;color:#e5e7eb;border-radius:18px;padding:18px;overflow:auto;font-size:14px;line-height:1.6;border:1px solid #1e293b}.codebox code{font-family:Consolas,Monaco,monospace}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0;background:white}th,td{border:1px solid #dbe4f0;padding:12px 14px;vertical-align:top}th{background:#eaf2ff;color:#173b7a}
+.q{border:1px solid #e2e8f0;border-radius:18px;padding:18px;background:#fff;margin:16px 0}.q-title{font-weight:900;color:#111827}.choice{margin:8px 0 0;padding-left:0;list-style:none}.choice li{padding:4px 0}.answer{margin-top:10px;padding:12px 14px;border-radius:14px;background:#f0fdf4;border:1px solid #bbf7d0;font-weight:800}.explain{margin-top:8px;color:#334155}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:12px;margin-right:6px}.ment{font-size:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #bfdbfe}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.flow span{padding:10px 14px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:900;border:1px solid #c7d2fe}.arrow{color:#64748b;font-weight:900}.footer{text-align:center;color:#64748b;padding:40px 0}mjx-container[jax="SVG"]:not([display="true"]){font-size:.92em!important}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="badge">과학고등학교 인공지능 수학 · Ⅰ. 인공지능 수학의 기초</div><h1>2. 데이터, 모델, 알고리즘의 의미</h1><p>인공지능을 구성하는 세 핵심 요소인 데이터·모델·알고리즘의 의미를 이해하고, 파이썬으로 간단한 예측 흐름을 구현하는 수업자료</p></div></header>
+<div class="container">
+<nav class="toc"><h2>차례</h2><div class="toc-grid">
+<a href="#plan">1. 수업지도안</a><a href="#opening">2. 수업을 여는 멘트</a><a href="#concepts">3. 핵심 개념 상세 설명</a><a href="#codes">4. 개념별 파이썬 코드</a><a href="#diagnosis">5. 진단평가 OX 10문항</a><a href="#formative">6. 형성평가 5지선다 10문항</a><a href="#life">7. 실생활 코드 예제 5개</a><a href="#closing">8. 수업 마무리 멘트</a>
+</div></nav>
+
+<section id="plan"><div class="kicker">Lesson Design</div><h2>1. 개념기반 목표지향 수업지도안</h2>
+<div class="table-wrap"><table>
+<tr><th>영역</th><td>과학고등학교 인공지능 수학 → Ⅰ. 인공지능 수학의 기초 → 2. 데이터, 모델, 알고리즘의 의미</td></tr>
+<tr><th>핵심 개념</th><td>데이터, 특성, 레이블, 데이터셋, 모델, 파라미터, 알고리즘, 학습, 예측, 손실함수, 최적화, 규칙 기반 시스템, 머신러닝, 일반화, 평가</td></tr>
+<tr><th>수업 목표</th><td>① 데이터, 모델, 알고리즘의 의미를 구분하여 설명할 수 있다.<br>② 인공지능에서 데이터가 입력과 정답으로 구성될 수 있음을 이해한다.<br>③ 모델을 입력을 출력으로 바꾸는 수학적 함수로 해석할 수 있다.<br>④ 알고리즘이 모델을 학습시키거나 문제를 해결하는 절차임을 설명할 수 있다.<br>⑤ 파이썬으로 간단한 데이터·모델·알고리즘 흐름을 구현할 수 있다.</td></tr>
+<tr><th>핵심 질문</th><td>“인공지능에서 데이터는 단순한 숫자 모음일까, 학습의 재료일까?”<br>“모델은 무엇을 기억하고 무엇을 계산할까?”<br>“알고리즘은 모델을 어떻게 더 좋은 방향으로 바꾸는가?”</td></tr>
+<tr><th>성취 기준</th><td>인공지능 시스템을 데이터, 모델, 알고리즘의 상호작용으로 설명하고, 간단한 예측 문제에서 입력 데이터, 예측 모델, 학습 알고리즘, 평가 과정을 구분하여 해석한다.</td></tr>
+<tr><th>수업 흐름</th><td>도입: 추천 시스템과 스팸 분류 사례 제시 → 전개: 데이터·모델·알고리즘 개념 학습 → 실습: 파이썬으로 간단한 예측 모델 구현 → 적용: 손실 계산과 모델 개선 → 정리: 컴퓨터과학·수학·과학과 연결</td></tr>
+<tr><th>평가 방법</th><td>진단평가 OX, 형성평가 5지선다, 개념 구분 활동, 코드 실행 결과 해석, 실생활 AI 흐름 분석 보고서</td></tr>
+</table></div>
+<div class="grid">
+<div class="card goal"><h3>지식 목표</h3><p>데이터, 특성, 레이블, 모델, 파라미터, 알고리즘, 손실함수, 최적화의 의미를 이해한다.</p></div>
+<div class="card concept"><h3>기능 목표</h3><p>간단한 파이썬 코드로 데이터를 표현하고, 모델 예측값을 계산하며, 손실을 이용해 성능을 비교한다.</p></div>
+<div class="card finish"><h3>태도 목표</h3><p>인공지능 결과를 단순한 정답으로 받아들이지 않고 데이터의 품질, 모델의 한계, 알고리즘의 가정을 함께 검토한다.</p></div>
+</div>
+<div class="flow"><span>데이터</span><span class="arrow">→</span><span>모델</span><span class="arrow">→</span><span>예측</span><span class="arrow">→</span><span>손실 계산</span><span class="arrow">→</span><span>알고리즘</span><span class="arrow">→</span><span>모델 개선</span></div>
+</section>
+
+<section id="opening"><div class="kicker">Opening Talk</div><h2>2. 수업을 여는 멘트</h2>
+<div class="ment">유튜브가 영상을 추천하고, 메일 앱이 스팸을 걸러내고, 지도 앱이 도착 시간을 예측하는 장면을 생각해 봅시다. 이 모든 인공지능 시스템 안에는 세 가지 핵심 요소가 있습니다. 첫째, 과거의 기록인 데이터가 있습니다. 둘째, 데이터를 이용해 예측을 만드는 모델이 있습니다. 셋째, 모델을 만들고 개선하는 알고리즘이 있습니다. 오늘은 인공지능을 “데이터 → 모델 → 알고리즘”의 관점에서 분해해 보겠습니다.</div></section>
+
+<section id="concepts"><div class="kicker">Core Concepts</div><h2>3. 각각의 개념에 대한 상세 설명</h2>
+<div class="card"><h3>개념 1. 데이터</h3><p>데이터는 인공지능이 학습하고 판단하기 위해 사용하는 관찰·측정·기록의 모음입니다. 사진, 문장, 음성, 숫자, 위치 정보, 클릭 기록 등이 모두 데이터가 될 수 있습니다.</p></div>
+<div class="card"><h3>개념 2. 특성</h3><p>특성은 예측에 사용되는 입력 정보입니다. 학생 점수를 예측할 때 공부 시간, 이전 점수, 복습 횟수는 특성이 될 수 있습니다. 수학적으로는 벡터의 각 성분으로 표현할 수 있습니다.</p><p>\[ \mathbf{x}=(x_1,x_2,\dots,x_n) \]</p></div>
+<div class="card"><h3>개념 3. 레이블</h3><p>레이블은 모델이 맞히려는 정답입니다. 스팸 분류에서는 “스팸/정상”, 점수 예측에서는 실제 점수가 레이블이 됩니다.</p></div>
+<div class="card"><h3>개념 4. 데이터셋</h3><p>데이터셋은 여러 데이터 샘플의 모음입니다. 각 샘플은 입력 특성과 정답 레이블을 가질 수 있습니다. 머신러닝에서는 좋은 데이터셋이 좋은 모델의 출발점입니다.</p></div>
+<div class="card"><h3>개념 5. 모델</h3><p>모델은 입력 데이터를 받아 예측값을 출력하는 수학적 구조입니다. 가장 단순한 모델은 일차함수처럼 표현할 수 있습니다.</p><p>\[ \hat{y}=f(x)=wx+b \]</p></div>
+<div class="card"><h3>개념 6. 파라미터</h3><p>파라미터는 모델 내부에서 조정되는 값입니다. 선형 모델의 가중치 \(w\)와 절편 \(b\)가 대표적인 파라미터입니다. 학습은 좋은 파라미터를 찾는 과정입니다.</p></div>
+<div class="card"><h3>개념 7. 알고리즘</h3><p>알고리즘은 문제를 해결하기 위한 절차입니다. 인공지능에서는 데이터를 이용해 모델을 학습시키고, 손실을 줄이고, 예측을 개선하는 절차가 알고리즘입니다.</p></div>
+<div class="card"><h3>개념 8. 학습</h3><p>학습은 모델이 데이터로부터 패턴을 찾아 파라미터를 조정하는 과정입니다. 사람이 규칙을 모두 직접 적는 대신, 데이터가 모델을 개선하게 합니다.</p></div>
+<div class="card"><h3>개념 9. 손실함수</h3><p>손실함수는 모델의 예측값과 실제값의 차이를 수치로 나타내는 함수입니다. 손실이 작을수록 예측이 실제값에 가깝습니다.</p><p>\[ L=(y-\hat{y})^2 \]</p></div>
+<div class="card warning"><h3>개념 10. 데이터·모델·알고리즘의 관계</h3><p>데이터는 학습의 재료, 모델은 예측을 만드는 구조, 알고리즘은 모델을 학습시키는 절차입니다. 세 요소 중 하나라도 부적절하면 인공지능 결과의 신뢰성이 낮아질 수 있습니다.</p></div>
+</section>
+
+<section id="codes"><div class="kicker">Python Codes</div><h2>4. 각각의 개념과 상세 설명 관련 파이썬 코드</h2>
+
+<h3>코드 1. 데이터 표현하기</h3><pre class="codebox"><code>data = [
+    {"study": 2, "review": 1, "score": 65},
+    {"study": 4, "review": 2, "score": 78},
+    {"study": 6, "review": 3, "score": 90}
+]
+
+for sample in data:
+    print(sample)</code></pre><p><strong>설명:</strong> 각 샘플은 공부 시간, 복습 횟수, 실제 점수로 구성됩니다.</p>
+
+<h3>코드 2. 특성과 레이블 분리하기</h3><pre class="codebox"><code>dataset = [
+    [2, 1, 65],
+    [4, 2, 78],
+    [6, 3, 90]
+]
+
+X = [[row[0], row[1]] for row in dataset]
+y = [row[2] for row in dataset]
+
+print("특성 X:", X)
+print("레이블 y:", y)</code></pre><p><strong>설명:</strong> 입력 특성과 정답 레이블을 분리하면 모델 학습 구조를 이해하기 쉽습니다.</p>
+
+<h3>코드 3. 단순 모델 만들기</h3><pre class="codebox"><code>def model(study):
+    return 10 * study + 40
+
+pred = model(5)
+
+print("5시간 공부 예상 점수:", pred)</code></pre><p><strong>설명:</strong> 모델은 입력을 받아 예측값을 출력하는 함수입니다.</p>
+
+<h3>코드 4. 파라미터를 가진 모델</h3><pre class="codebox"><code>def model(x, w, b):
+    return w * x + b
+
+x = 5
+w = 9
+b = 42
+
+print("예측값:", model(x, w, b))</code></pre><p><strong>설명:</strong> \(w\)와 \(b\)는 모델의 파라미터이며, 값에 따라 예측 결과가 달라집니다.</p>
+
+<h3>코드 5. 손실 계산하기</h3><pre class="codebox"><code>real = 90
+pred = 87
+
+loss = (real - pred) ** 2
+
+print("실제값:", real)
+print("예측값:", pred)
+print("손실:", loss)</code></pre><p><strong>설명:</strong> 손실은 예측이 얼마나 틀렸는지 수치로 나타냅니다.</p>
+
+<h3>코드 6. 여러 모델 중 손실이 작은 모델 찾기</h3><pre class="codebox"><code>real = 90
+study = 5
+
+candidates = [
+    (8, 40),
+    (9, 42),
+    (10, 40)
+]
+
+for w, b in candidates:
+    pred = w * study + b
+    loss = (real - pred) ** 2
+    print("w:", w, "b:", b, "예측:", pred, "손실:", loss)</code></pre><p><strong>설명:</strong> 알고리즘은 여러 파라미터 중 손실이 작은 방향을 찾는 절차로 이해할 수 있습니다.</p>
+
+<h3>코드 7. 규칙 기반과 학습 기반 비교</h3><pre class="codebox"><code>score = 85
+
+# 규칙 기반
+if score >= 80:
+    print("규칙 기반 판단: 합격")
+else:
+    print("규칙 기반 판단: 불합격")
+
+# 학습 기반 모델의 예측값
+prediction = 0.92
+print("학습 기반 모델의 합격 확률:", prediction)</code></pre><p><strong>설명:</strong> 규칙 기반은 사람이 정한 조건을 사용하고, 학습 기반은 데이터에서 패턴을 배워 확률이나 예측값을 계산합니다.</p>
+</section>
+
+<section id="diagnosis"><div class="kicker">Diagnostic Assessment</div><h2>5. 진단평가 OX 예제 10개 + 상세풀이</h2>
+<div class="q"><p class="q-title">1. 데이터는 인공지능이 학습하고 판단하기 위한 재료이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">인공지능은 데이터에서 패턴을 찾고 예측에 활용합니다.</div></div>
+<div class="q"><p class="q-title">2. 특성은 예측에 사용하는 입력 정보이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">공부 시간, 이전 점수, 이미지 픽셀값 등이 특성이 될 수 있습니다.</div></div>
+<div class="q"><p class="q-title">3. 레이블은 모델이 맞히려는 정답이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">스팸 여부, 실제 점수, 실제 가격 등이 레이블입니다.</div></div>
+<div class="q"><p class="q-title">4. 모델은 입력을 받아 예측값을 출력하는 구조로 볼 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">모델은 수학적으로 함수처럼 해석할 수 있습니다.</div></div>
+<div class="q"><p class="q-title">5. 파라미터는 모델 내부에서 조정되는 값이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">선형 모델의 가중치와 절편이 대표적인 파라미터입니다.</div></div>
+<div class="q"><p class="q-title">6. 알고리즘은 문제를 해결하기 위한 절차이다. (O/X)</p><div class="answer">정답: O</div><div class="explain">알고리즘은 단계적 계산 절차를 의미합니다.</div></div>
+<div class="q"><p class="q-title">7. 머신러닝에서 학습은 파라미터를 조정하는 과정으로 볼 수 있다. (O/X)</p><div class="answer">정답: O</div><div class="explain">모델은 데이터를 바탕으로 더 좋은 파라미터를 찾아갑니다.</div></div>
+<div class="q"><p class="q-title">8. 손실함수는 예측값과 실제값의 차이를 나타낸다. (O/X)</p><div class="answer">정답: O</div><div class="explain">손실함수는 모델이 얼마나 틀렸는지 수치화합니다.</div></div>
+<div class="q"><p class="q-title">9. 데이터가 나쁘더라도 모델과 알고리즘이 좋으면 항상 완벽한 결과가 나온다. (O/X)</p><div class="answer">정답: X</div><div class="explain">데이터 품질이 낮거나 편향되면 모델 결과도 신뢰하기 어렵습니다.</div></div>
+<div class="q"><p class="q-title">10. 데이터, 모델, 알고리즘은 서로 연결되어 인공지능 시스템을 구성한다. (O/X)</p><div class="answer">정답: O</div><div class="explain">세 요소가 함께 작동하여 학습과 예측을 수행합니다.</div></div>
+</section>
+
+<section id="formative"><div class="kicker">Formative Assessment</div><h2>6. 형성평가 5지선다형 10문항 + 상세풀이</h2>
+<div class="q"><p class="q-title">1. 인공지능에서 데이터의 역할로 가장 적절한 것은?</p><ul class="choice"><li>① 학습과 판단의 재료</li><li>② 화면 색상만 정하는 요소</li><li>③ 컴퓨터 전원</li><li>④ 무조건 버려야 하는 값</li><li>⑤ 알고리즘과 무관한 장식</li></ul><div class="answer">정답: ①</div><div class="explain">데이터는 AI가 패턴을 학습하는 기본 재료입니다.</div></div>
+<div class="q"><p class="q-title">2. 특성의 예로 적절한 것은?</p><ul class="choice"><li>① 공부 시간</li><li>② 파일 아이콘</li><li>③ 모니터 색상</li><li>④ 전원 버튼</li><li>⑤ 책상 위치만</li></ul><div class="answer">정답: ①</div><div class="explain">공부 시간은 점수 예측에 사용할 수 있는 입력 특성입니다.</div></div>
+<div class="q"><p class="q-title">3. 레이블의 설명으로 옳은 것은?</p><ul class="choice"><li>① 모델이 맞히려는 정답</li><li>② 항상 입력값만</li><li>③ 코드 줄 번호</li><li>④ 파일 확장자</li><li>⑤ 그래프 배경색</li></ul><div class="answer">정답: ①</div><div class="explain">레이블은 학습에서 목표가 되는 실제 정답입니다.</div></div>
+<div class="q"><p class="q-title">4. 모델의 의미로 가장 적절한 것은?</p><ul class="choice"><li>① 입력을 받아 예측값을 출력하는 수학적 구조</li><li>② 키보드 자판 배열</li><li>③ 파일명 목록</li><li>④ 데이터 삭제 명령</li><li>⑤ 인터넷 주소</li></ul><div class="answer">정답: ①</div><div class="explain">AI 모델은 입력을 출력으로 바꾸는 함수처럼 볼 수 있습니다.</div></div>
+<div class="q"><p class="q-title">5. 선형 모델 \( \hat{y}=wx+b \)에서 파라미터는?</p><ul class="choice"><li>① \(w\)와 \(b\)</li><li>② \(x\)만</li><li>③ 파일명</li><li>④ 그래프 제목</li><li>⑤ 코드 주석</li></ul><div class="answer">정답: ①</div><div class="explain">가중치 \(w\)와 절편 \(b\)는 학습을 통해 조정되는 파라미터입니다.</div></div>
+<div class="q"><p class="q-title">6. 알고리즘의 설명으로 옳은 것은?</p><ul class="choice"><li>① 문제를 해결하기 위한 단계적 절차</li><li>② 결과를 무조건 숨기는 방법</li><li>③ 데이터 없이 생기는 정답</li><li>④ 컴퓨터 화면의 밝기</li><li>⑤ 파일을 꾸미는 그림</li></ul><div class="answer">정답: ①</div><div class="explain">알고리즘은 문제 해결을 위한 명확한 절차입니다.</div></div>
+<div class="q"><p class="q-title">7. 손실함수의 목적은?</p><ul class="choice"><li>① 예측이 얼마나 틀렸는지 수치화한다.</li><li>② 모든 데이터를 삭제한다.</li><li>③ 모델을 절대 바꾸지 않는다.</li><li>④ 입력값을 숨긴다.</li><li>⑤ 코드를 실행하지 않는다.</li></ul><div class="answer">정답: ①</div><div class="explain">손실함수는 모델의 예측 오차를 나타냅니다.</div></div>
+<div class="q"><p class="q-title">8. 학습의 의미로 가장 적절한 것은?</p><ul class="choice"><li>① 데이터를 바탕으로 모델 파라미터를 조정하는 과정</li><li>② 데이터를 모두 버리는 과정</li><li>③ 예측을 금지하는 과정</li><li>④ 알고리즘을 사용하지 않는 과정</li><li>⑤ 항상 사람이 직접 정답을 말하는 과정</li></ul><div class="answer">정답: ①</div><div class="explain">머신러닝 학습은 데이터에서 패턴을 찾아 모델을 조정하는 과정입니다.</div></div>
+<div class="q"><p class="q-title">9. 데이터·모델·알고리즘의 관계로 옳은 것은?</p><ul class="choice"><li>① 데이터는 재료, 모델은 예측 구조, 알고리즘은 학습 절차이다.</li><li>② 셋은 서로 전혀 관련이 없다.</li><li>③ 모델만 있으면 데이터는 필요 없다.</li><li>④ 알고리즘은 항상 그림이다.</li><li>⑤ 데이터는 출력만 의미한다.</li></ul><div class="answer">정답: ①</div><div class="explain">AI 시스템은 세 요소의 상호작용으로 작동합니다.</div></div>
+<div class="q"><p class="q-title">10. AI 결과를 해석할 때 바람직한 태도는?</p><ul class="choice"><li>① 데이터 품질, 모델 한계, 알고리즘 가정을 함께 검토한다.</li><li>② 무조건 절대적으로 믿는다.</li><li>③ 틀려도 확인하지 않는다.</li><li>④ 손실을 절대 계산하지 않는다.</li><li>⑤ 데이터 편향은 무시한다.</li></ul><div class="answer">정답: ①</div><div class="explain">AI는 데이터와 모델에 따라 오류와 편향이 생길 수 있으므로 비판적으로 해석해야 합니다.</div></div>
+</section>
+
+<section id="life"><div class="kicker">Real Life Coding</div><h2>7. 실생활 관련 코드 예제 5개 + 상세설명</h2>
+<h3>예제 1. 영상 추천 데이터와 모델</h3><pre class="codebox"><code>user_watch_time = [5, 1, 3]   # 과학, 게임, 음악 시청 시간
+video_feature = [4, 0, 2]     # 추천 영상의 특성
+
+score = sum(a * b for a, b in zip(user_watch_time, video_feature))
+
+print("추천 점수:", score)</code></pre><p><span class="tag">추천 시스템</span>사용자 데이터와 영상 특성을 벡터로 표현하고, 두 벡터의 계산 결과를 추천 점수로 사용할 수 있습니다.</p>
+
+<h3>예제 2. 스팸 메일 규칙 기반 판단</h3><pre class="codebox"><code>email = "무료 쿠폰 지금 클릭"
+
+if "무료" in email and "클릭" in email:
+    print("스팸 의심")
+else:
+    print("정상 메일 가능성")</code></pre><p><span class="tag">규칙 기반</span>사람이 직접 만든 규칙으로 판단하는 방식입니다. 단순하지만 새로운 패턴에는 약할 수 있습니다.</p>
+
+<h3>예제 3. 점수 예측 모델</h3><pre class="codebox"><code>def predict_score(study, review):
+    return 8 * study + 5 * review + 40
+
+pred = predict_score(5, 3)
+
+print("예상 점수:", pred)</code></pre><p><span class="tag">예측 모델</span>공부 시간과 복습 횟수를 입력으로 받아 예상 점수를 출력하는 간단한 모델입니다.</p>
+
+<h3>예제 4. 여러 모델의 손실 비교</h3><pre class="codebox"><code>real_score = 90
+predictions = [82, 88, 91, 95]
+
+for p in predictions:
+    loss = (real_score - p) ** 2
+    print("예측:", p, "손실:", loss)</code></pre><p><span class="tag">모델 평가</span>손실이 작을수록 실제값에 가까운 예측입니다. 모델 선택과 개선에 활용할 수 있습니다.</p>
+
+<h3>예제 5. 간단한 학습 느낌 구현</h3><pre class="codebox"><code>real = 100
+w = 5
+x = 10
+
+for step in range(5):
+    pred = w * x
+    error = real - pred
+    w = w + 0.01 * error
+    print("단계:", step+1, "예측:", pred, "가중치:", round(w, 3))</code></pre><p><span class="tag">학습 알고리즘</span>예측 오차를 보고 가중치 \(w\)를 조금씩 수정하는 과정을 통해 학습 알고리즘의 직관을 이해할 수 있습니다.</p>
+</section>
+
+<section id="closing"><div class="kicker">Closing Talk</div><h2>8. 수업을 마무리하는 멘트</h2>
+<div class="ment">오늘 우리는 인공지능을 구성하는 핵심 요소인 데이터, 모델, 알고리즘의 의미를 배웠습니다. 데이터는 학습의 재료이고, 모델은 입력을 예측으로 바꾸는 수학적 구조이며, 알고리즘은 모델을 만들고 개선하는 절차입니다. 컴퓨터과학은 이 절차를 코드로 구현하고, 수학은 모델과 손실함수, 최적화의 원리를 설명합니다. 과학은 데이터를 관찰하고 가설을 검증하는 태도를 제공합니다. 인공지능을 제대로 이해하려면 세 요소를 따로 외우는 것이 아니라, 서로 어떻게 연결되어 작동하는지를 보아야 합니다.</div>
+<div class="grid" style="margin-top:18px;">
+<div class="card"><h3>컴퓨터과학과의 연결</h3><p>데이터 구조, 함수, 반복문, 알고리즘을 통해 AI 시스템의 계산 과정을 구현합니다.</p></div>
+<div class="card"><h3>수학과의 연결</h3><p>함수, 벡터, 가중치, 손실함수, 최적화는 모델이 학습하고 예측하는 수학적 기반입니다.</p></div>
+<div class="card"><h3>과학과의 연결</h3><p>데이터를 관찰하고, 모델로 가설을 만들며, 예측 결과를 검증하는 과정은 과학적 탐구와 연결됩니다.</p></div>
+<div class="card"><h3>미래 학습과의 연결</h3><p>이 단원은 회귀, 분류, 신경망, 딥러닝, 모델 평가를 이해하기 위한 기초가 됩니다.</p></div>
+</div></section>
+<div class="footer">과학고등학교 인공지능 수학 · 인공지능 수학의 기초 · 데이터, 모델, 알고리즘의 의미 수업자료</div>
+</div></body></html>
