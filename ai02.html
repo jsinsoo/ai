@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2단계 컴퓨터와 파이썬 기초 - 개념기반 목표지향 학습 평가</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:'Nanum Gothic','Malgun Gothic',Arial,sans-serif;background:#f4f7fb;color:#1f2937;line-height:1.75}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:30px 24px;text-align:center}
+  header h1{margin:0;font-size:32px} header p{margin:8px 0 0;font-size:18px;opacity:.95}
+  .wrap{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1400px;margin:0 auto;padding:20px}
+  nav{position:sticky;top:10px;align-self:start;background:white;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+  nav a{display:block;text-decoration:none;color:#1e40af;padding:10px 12px;border-radius:10px;margin:4px 0;font-weight:700}
+  nav a:hover{background:#eff6ff}
+  main{background:white;border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+  section{margin-bottom:38px;padding-bottom:24px;border-bottom:1px solid #e5e7eb} h2{color:#1d4ed8;font-size:26px;margin-top:0} h3{color:#111827;font-size:21px;margin-top:24px}
+  .goal{background:#ecfeff;border-left:8px solid #0891b2;border-radius:12px;padding:16px;margin:16px 0}.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin:14px 0}
+  .concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#ffffff;border:1px solid #dbeafe;border-radius:14px;padding:16px}.card strong{color:#1d4ed8;font-size:18px}
+  pre{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;font-size:15px;line-height:1.6}.keyword{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:999px;font-weight:700}
+  .student{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:#eff6ff;padding:16px;border-radius:14px;margin-bottom:20px} input[type=text]{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+  .q{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:14px 0}.q-title{font-weight:800;color:#111827;margin-bottom:8px}.choices label{display:block;padding:6px 0}.short{width:100%;min-height:90px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}.blank{width:160px;display:inline-block;margin:0 4px}
+  button{border:0;border-radius:12px;padding:13px 18px;background:#2563eb;color:white;font-weight:800;font-size:16px;cursor:pointer;margin:6px}button:hover{background:#1d4ed8}.btn2{background:#059669}.btn2:hover{background:#047857}.btn3{background:#475569}.btn3:hover{background:#334155}
+  #result{background:#f0fdf4;border:2px solid #86efac;border-radius:14px;padding:18px;margin-top:20px;display:none}.explain{display:none;background:#fffbeb;border-left:6px solid #f59e0b;border-radius:12px;padding:14px;margin-top:10px}.correct{color:#15803d;font-weight:800}.wrong{color:#dc2626;font-weight:800}
+  table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #cbd5e1;padding:10px;text-align:left}th{background:#eff6ff}.rubric td:first-child{font-weight:700;color:#1e40af}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:relative}.blank{width:120px}header h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>2단계. 컴퓨터와 파이썬 기초</h1>
+  <p>개념기반 목표지향 학습 지도안 · 개념 설명 · 예시 코드 · 자동 채점 평가</p>
+</header>
+<div class="wrap">
+<nav>
+  <a href="#plan">학습 지도안</a><a href="#concept">핵심 개념</a><a href="#code">예시 코드</a><a href="#practice">실습 활동</a><a href="#quiz">평가 문항</a><a href="#essay">서술형</a><a href="#resultSec">채점 및 저장</a>
+</nav>
+<main>
+<section id="plan">
+<h2>Ⅰ. 개념기반 목표지향 학습 지도안</h2>
+<div class="goal"><b>단원 목표</b><br>변수, 입력/출력, 조건문, 반복문, 함수, 리스트·딕셔너리를 활용하여 간단한 프로그램을 스스로 작성하고, 문제 해결 과정과 디버깅의 의미를 설명할 수 있다.</div>
+<table>
+<tr><th>구분</th><th>내용</th><th>교수·학습 활동</th><th>평가 관점</th></tr>
+<tr><td>도입</td><td>AI 학습을 위한 기본 언어로 Python을 이해</td><td>AI 프로그램이 데이터를 처리할 때 코드가 필요한 이유 토의</td><td>Python의 역할 설명</td></tr>
+<tr><td>개념 형성</td><td>변수, 입력, 출력, 조건, 반복, 함수, 자료구조</td><td>짧은 코드 실행 결과 예측 후 실행</td><td>문법 기능 구분</td></tr>
+<tr><td>탐구</td><td>문제 해결 과정과 알고리즘</td><td>문제를 작은 단계로 나누고 순서도처럼 설명</td><td>절차적 사고</td></tr>
+<tr><td>실습</td><td>이름 입력 인사 프로그램, 점수 판정, 리스트 평균</td><td>코드를 작성하고 오류를 고쳐 보기</td><td>작성·수정 능력</td></tr>
+<tr><td>정리</td><td>디버깅과 코드 해석</td><td>빈칸 코드와 출력 결과 서술</td><td>개념 적용 능력</td></tr>
+</table>
+<h3>핵심 질문</h3>
+<div class="box">컴퓨터가 문제를 해결하려면 왜 <span class="keyword">입력 → 처리 → 출력</span> 과정이 필요할까?</div>
+</section>
+
+<section id="concept">
+<h2>Ⅱ. 개념 상세 설명</h2>
+<div class="concept-grid">
+<div class="card"><strong>변수</strong><p>값을 저장하는 이름이다. 예: <code>name = "민수"</code>. 프로그램은 변수를 이용해 데이터를 기억하고 다시 사용한다.</p></div>
+<div class="card"><strong>입력/출력</strong><p><code>input()</code>은 사용자에게 값을 입력받고, <code>print()</code>는 결과를 화면에 보여 준다.</p></div>
+<div class="card"><strong>조건문</strong><p><code>if</code>, <code>elif</code>, <code>else</code>를 사용하여 조건에 따라 다른 명령을 실행한다.</p></div>
+<div class="card"><strong>반복문</strong><p><code>for</code>, <code>while</code>을 사용하여 같은 일을 여러 번 반복한다. 데이터가 많을 때 매우 중요하다.</p></div>
+<div class="card"><strong>함수</strong><p>자주 사용하는 명령 묶음이다. <code>def</code>로 만들며, 재사용성과 가독성을 높인다.</p></div>
+<div class="card"><strong>리스트</strong><p>여러 값을 순서대로 저장한다. 예: <code>scores = [90, 80, 70]</code>.</p></div>
+<div class="card"><strong>딕셔너리</strong><p>키와 값을 한 쌍으로 저장한다. 예: <code>{"이름":"민수", "점수":90}</code>.</p></div>
+<div class="card"><strong>디버깅</strong><p>프로그램 오류를 찾고 고치는 과정이다. 오류 메시지를 읽고 원인을 추적한다.</p></div>
+</div>
+</section>
+
+<section id="code">
+<h2>Ⅲ. 개념별 예시 코드</h2>
+<h3>1. 입력과 출력</h3>
+<pre>name = input("이름:")
+print("안녕하세요", name)</pre>
+<div class="box">사용자가 이름을 입력하면, 입력값이 <code>name</code> 변수에 저장되고 인사 문장이 출력된다.</div>
+<h3>2. 조건문</h3>
+<pre>score = 85
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+else:
+    print("C")</pre>
+<h3>3. 반복문</h3>
+<pre>for i in range(1, 6):
+    print(i)</pre>
+<h3>4. 함수</h3>
+<pre>def greet(name):
+    return "안녕하세요 " + name
+
+print(greet("지아"))</pre>
+<h3>5. 리스트와 딕셔너리</h3>
+<pre>scores = [90, 80, 70]
+student = {"이름": "민수", "점수": 90}
+
+print(sum(scores) / len(scores))
+print(student["이름"])</pre>
+</section>
+
+<section id="practice">
+<h2>Ⅳ. 실습 활동</h2>
+<div class="box"><b>실습 1.</b> 이름을 입력받아 인사하는 프로그램을 작성한다.</div>
+<pre>name = input("이름:")
+print("안녕하세요", name)</pre>
+<div class="box"><b>실습 2.</b> 점수를 입력받아 80점 이상이면 “통과”, 아니면 “다시 도전”을 출력한다.</div>
+<pre>score = int(input("점수:"))
+if score >= 80:
+    print("통과")
+else:
+    print("다시 도전")</pre>
+<div class="box"><b>실습 3.</b> 리스트에 저장된 점수의 평균을 구한다.</div>
+<pre>scores = [100, 90, 80]
+avg = sum(scores) / len(scores)
+print(avg)</pre>
+<h3>문제 해결 과정</h3>
+<table><tr><th>단계</th><th>설명</th></tr><tr><td>문제 이해</td><td>무엇을 입력받고 무엇을 출력할지 정한다.</td></tr><tr><td>알고리즘 설계</td><td>해결 순서를 단계별로 작성한다.</td></tr><tr><td>코딩</td><td>파이썬 문법으로 구현한다.</td></tr><tr><td>테스트</td><td>여러 입력값으로 실행한다.</td></tr><tr><td>디버깅</td><td>오류를 찾고 수정한다.</td></tr></table>
+</section>
+
+<section id="quiz">
+<h2>Ⅴ. 평가 문항</h2>
+<div class="student"><div><label>학번</label><input id="sid" type="text" placeholder="예: 1100"></div><div><label>이름</label><input id="sname" type="text" placeholder="예: 인수샘"></div></div>
+<h3>OX 퀴즈 10개</h3>
+<div id="oxArea"></div>
+<h3>5지선다형 7개</h3>
+<div id="mcArea"></div>
+</section>
+
+<section id="essay">
+<h2>Ⅵ. 코드 서술형 3개</h2>
+<div class="q"><div class="q-title">서술형 1. 빈칸 채우기</div><pre>name = <input class="blank" id="e1" type="text" placeholder="빈칸">("이름:")
+print("안녕하세요", name)</pre><p>위 코드에서 사용자 입력을 받기 위해 빈칸에 들어갈 파이썬 함수는?</p><textarea class="short" id="e1desc" placeholder="설명을 쓰세요."></textarea><div class="explain" id="ex_e1">정답: input. input()은 사용자에게 문자열을 입력받는 함수이다.</div></div>
+<div class="q"><div class="q-title">서술형 2. 빈줄 완성</div><pre>score = 75
+if score >= 60:
+    print("합격")
+else:
+    <input class="blank" id="e2" type="text" placeholder="빈줄"></pre><p>점수가 60점 미만일 때 “불합격”을 출력하도록 빈줄을 완성하시오.</p><textarea class="short" id="e2desc" placeholder="설명을 쓰세요."></textarea><div class="explain" id="ex_e2">정답: print("불합격"). else는 조건이 거짓일 때 실행되는 부분이다.</div></div>
+<div class="q"><div class="q-title">서술형 3. 출력 결과 쓰기</div><pre>numbers = [1, 2, 3]
+total = 0
+for n in numbers:
+    total = total + n
+print(total)</pre><p>위 코드의 출력 결과와 이유를 쓰시오.</p><input class="blank" id="e3" type="text" placeholder="출력 결과"><textarea class="short" id="e3desc" placeholder="이유를 쓰세요."></textarea><div class="explain" id="ex_e3">정답: 6. 리스트의 1, 2, 3을 반복하며 total에 더하므로 1+2+3=6이다.</div></div>
+</section>
+
+<section id="resultSec">
+<h2>Ⅶ. 채점 및 TXT 저장</h2>
+<button onclick="gradeAll()">채점하기</button><button class="btn2" onclick="downloadTxt()">TXT 저장하기</button><button class="btn3" onclick="showAllExplanations()">상세 풀이 전체 보기</button>
+<div id="result"></div>
+<h3>서술형 채점 기준</h3>
+<table class="rubric"><tr><th>문항</th><th>배점</th><th>기준</th></tr><tr><td>서술형 1</td><td>5점</td><td>input을 정확히 쓰고 입력 함수의 의미를 설명</td></tr><tr><td>서술형 2</td><td>5점</td><td>print("불합격") 형태를 정확히 작성</td></tr><tr><td>서술형 3</td><td>5점</td><td>출력값 6과 반복 누적 원리를 설명</td></tr></table>
+</section>
+</main>
+</div>
+<script>
+const ox=[
+ ['변수는 값을 저장하기 위해 붙이는 이름이다.', 'O', '변수는 데이터를 저장하고 다시 사용하기 위한 이름이다.'],
+ ['input() 함수는 화면에 결과를 출력하는 함수이다.', 'X', 'input()은 입력 함수이고, 출력은 print()가 담당한다.'],
+ ['print()는 프로그램의 결과를 화면에 보여 줄 수 있다.', 'O', 'print()는 값을 화면에 출력한다.'],
+ ['조건문은 조건에 따라 실행할 명령을 다르게 선택한다.', 'O', 'if문은 조건의 참/거짓에 따라 분기한다.'],
+ ['for문은 반복 작업을 표현할 수 없다.', 'X', 'for문은 정해진 범위를 반복할 때 사용한다.'],
+ ['함수는 코드를 묶어 재사용하기 위해 사용할 수 있다.', 'O', '함수는 코드 재사용성과 가독성을 높인다.'],
+ ['리스트는 여러 값을 순서대로 저장할 수 있다.', 'O', '리스트는 순서가 있는 자료구조이다.'],
+ ['딕셔너리는 키와 값의 쌍으로 데이터를 저장한다.', 'O', '딕셔너리는 key:value 형태로 데이터를 저장한다.'],
+ ['디버깅은 프로그램을 예쁘게 꾸미는 과정이다.', 'X', '디버깅은 오류를 찾고 수정하는 과정이다.'],
+ ['알고리즘은 문제를 해결하기 위한 절차나 방법이다.', 'O', '알고리즘은 문제 해결 순서를 의미한다.']
+];
+const mc=[
+ ['Python에서 변수에 값을 저장하는 올바른 예는?', ['name == "민수"','name = "민수"','name : "민수"','name -> "민수"','name <= "민수"'], 1, '= 기호는 오른쪽 값을 왼쪽 변수에 저장한다.'],
+ ['사용자에게 값을 입력받는 함수는?', ['print()','input()','range()','len()','sum()'], 1, 'input()은 사용자 입력을 문자열로 받는다.'],
+ ['화면에 결과를 출력하는 함수는?', ['show()','display()','print()','input()','output()'], 2, 'print()가 화면 출력 함수이다.'],
+ ['조건문에 사용하는 대표 키워드는?', ['for','def','if','list','dict'], 2, 'if는 조건에 따라 실행 여부를 결정한다.'],
+ ['1부터 5까지 반복 출력할 때 적절한 구조는?', ['조건문','반복문','주석','문자열','오류'], 1, '반복문은 같은 작업을 여러 번 수행한다.'],
+ ['함수를 정의할 때 사용하는 키워드는?', ['make','function','def','return','class'], 2, '파이썬 함수 정의는 def로 시작한다.'],
+ ['{"이름":"민수", "점수":90} 자료구조의 이름은?', ['리스트','튜플','문자열','딕셔너리','정수'], 3, '키와 값의 쌍은 딕셔너리이다.']
+];
+function render(){
+ let oxHtml=''; ox.forEach((q,i)=>{oxHtml+=`<div class="q"><div class="q-title">OX ${i+1}. ${q[0]}</div><label><input type="radio" name="ox${i}" value="O"> O</label> <label><input type="radio" name="ox${i}" value="X"> X</label><div class="explain" id="ex_ox${i}">정답: ${q[1]} - ${q[2]}</div></div>`}); document.getElementById('oxArea').innerHTML=oxHtml;
+ let mcHtml=''; mc.forEach((q,i)=>{mcHtml+=`<div class="q"><div class="q-title">선다 ${i+1}. ${q[0]}</div><div class="choices">`; q[1].forEach((c,j)=>{mcHtml+=`<label><input type="radio" name="mc${i}" value="${j}"> ${j+1}. ${c}</label>`}); mcHtml+=`</div><div class="explain" id="ex_mc${i}">정답: ${q[2]+1}번 - ${q[3]}</div></div>`}); document.getElementById('mcArea').innerHTML=mcHtml;
+}
+render();
+let lastReport='';
+function valRadio(name){let r=document.querySelector(`input[name="${name}"]:checked`);return r?r.value:null}
+function norm(s){return (s||'').replace(/\s/g,'').replace(/'/g,'"').toLowerCase()}
+function gradeAll(){
+ let score=0,total=10*3+7*5+15; let lines=[]; lines.push('2단원 컴퓨터와 파이썬 기초 평가 결과');
+ lines.push('학번: '+(sid.value||'미입력')); lines.push('이름: '+(sname.value||'미입력')); lines.push('응시시각: '+new Date().toLocaleString()); lines.push('');
+ ox.forEach((q,i)=>{let a=valRadio('ox'+i);let ok=a===q[1];if(ok)score+=3;lines.push(`OX${i+1}: 제출=${a||'미응답'} / 정답=${q[1]} / ${ok?'정답':'오답'} / 풀이=${q[2]}`);document.getElementById('ex_ox'+i).style.display='block'});
+ mc.forEach((q,i)=>{let a=valRadio('mc'+i);let ok=Number(a)===q[2];if(ok)score+=5;lines.push(`선다${i+1}: 제출=${a?Number(a)+1:'미응답'} / 정답=${q[2]+1} / ${ok?'정답':'오답'} / 풀이=${q[3]}`);document.getElementById('ex_mc'+i).style.display='block'});
+ let e1ok=norm(e1.value)==='input'; if(e1ok)score+=5; document.getElementById('ex_e1').style.display='block'; lines.push(`서술형1: 제출=${e1.value} / 정답=input / ${e1ok?'정답':'오답'} / 설명=${e1desc.value}`);
+ let e2n=norm(e2.value); let e2ok=e2n==='print("불합격")'||e2n==='print(불합격)'; if(e2ok)score+=5; document.getElementById('ex_e2').style.display='block'; lines.push(`서술형2: 제출=${e2.value} / 정답=print("불합격") / ${e2ok?'정답':'오답'} / 설명=${e2desc.value}`);
+ let e3ok=norm(e3.value)==='6'; if(e3ok)score+=5; document.getElementById('ex_e3').style.display='block'; lines.push(`서술형3: 제출=${e3.value} / 정답=6 / ${e3ok?'정답':'오답'} / 설명=${e3desc.value}`);
+ lines.push(''); lines.push(`총점: ${score} / ${total}`); lines.push('상세 풀이: 화면의 각 문항 아래 풀이 참조'); lastReport=lines.join('\n');
+ result.style.display='block'; result.innerHTML=`<h3>채점 결과</h3><p><b>총점: ${score} / ${total}</b></p><p>상세 풀이가 각 문항 아래에 표시되었습니다.</p>`;
+}
+function showAllExplanations(){document.querySelectorAll('.explain').forEach(e=>e.style.display='block')}
+function downloadTxt(){
+ if(!lastReport) gradeAll();
+ const id=(sid.value||'학번').trim(); const name=(sname.value||'이름').trim(); const now=new Date();
+ const pad=n=>String(n).padStart(2,'0'); const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+ const filename=`${id}_${name}_2단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>

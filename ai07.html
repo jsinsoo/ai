@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 7단계. 컴퓨터 비전과 음성·자연어 처리</title>
+<style>
+body{margin:0;font-family:'Nanum Gothic','Malgun Gothic',Arial,sans-serif;background:#f4f7fb;color:#1f2937;}
+header{background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:white;padding:30px 24px;text-align:center;}
+header h1{margin:0;font-size:32px} header p{font-size:17px;opacity:.95}
+.wrap{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1320px;margin:0 auto;padding:20px;}
+nav{position:sticky;top:10px;height:max-content;background:white;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+nav a{display:block;text-decoration:none;color:#1d4ed8;font-weight:700;padding:10px;border-radius:10px;margin:4px 0} nav a:hover{background:#eef2ff}
+section{background:white;border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+h2{color:#1d4ed8;border-left:8px solid #7c3aed;padding-left:12px} h3{color:#374151}
+.card{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:12px 0;background:#fbfdff}
+.goal{background:#eef2ff;border-left:6px solid #4f46e5}
+code,pre{font-family:Consolas,monospace} pre{background:#111827;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;line-height:1.55}
+.quiz{border:1px solid #dbeafe;border-radius:14px;padding:14px;margin:10px 0;background:#f8fbff}
+.option{display:block;margin:7px 0;padding:8px;border-radius:8px;background:#fff;border:1px solid #e5e7eb}
+input[type=text]{padding:10px;border:1px solid #cbd5e1;border-radius:10px;width:min(360px,90%)}
+textarea{width:96%;min-height:70px;padding:10px;border-radius:10px;border:1px solid #cbd5e1}
+button{background:#2563eb;color:white;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;margin:6px} button:hover{background:#1d4ed8}
+.result{font-size:20px;font-weight:800;color:#dc2626} .answer{display:none;background:#fefce8;border-left:5px solid #facc15;padding:12px;margin-top:8px;border-radius:8px}
+.badge{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:5px 10px;font-weight:800;margin:2px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr} nav{position:relative}}
+</style>
+</head>
+<body>
+<header><h1>AI 7단계. 컴퓨터 비전과 음성·자연어 처리</h1><p>목표: 사람의 시각·언어를 처리하는 AI 구현 원리 이해</p></header>
+<div class="wrap">
+<nav>
+<a href="#plan">학습 지도안</a><a href="#concept">개념 설명</a><a href="#code">예시 코드</a><a href="#quiz">평가 문제</a><a href="#submit">채점·저장</a><a href="#explain">상세 풀이</a>
+</nav><main>
+<section id="plan"><h2>개념기반 목표지향 학습 지도안</h2>
+<div class="card goal"><b>핵심 개념 질문</b><br>AI는 어떻게 이미지, 말, 글을 데이터로 바꾸어 이해하고 판단하는가?</div>
+<div class="card"><b>학습 목표</b><ol><li>컴퓨터 비전, 자연어처리, 음성 AI의 차이를 설명한다.</li><li>이미지 분류와 객체 탐지의 차이를 예로 설명한다.</li><li>STT, NLP, TTS가 연결된 음성 비서 구조를 이해한다.</li><li>간단한 키워드 기반 감정 분석 코드를 작성한다.</li></ol></div>
+<div class="card"><b>수업 흐름</b><ol><li>도입: 사진 분류 앱, 번역기, 음성 비서 사용 경험 나누기</li><li>개념 탐구: CV·NLP·STT·TTS 핵심 용어 비교</li><li>코드 실습: 사진 분류, 뉴스 감정 분석, 음성 명령 처리</li><li>평가: OX, 객관식, 코드 서술형 풀이</li><li>정리: AI 응용 기술의 데이터 입력·처리·출력 구조 도식화</li></ol></div>
+</section>
+<section id="concept"><h2>개념 상세 설명</h2>
+<div class="card"><h3>컴퓨터 비전(CV)</h3><p>컴퓨터가 이미지와 영상을 입력으로 받아 사물, 사람, 장면, 글자 등을 인식하고 판단하는 AI 분야입니다.</p><p><b>예시:</b> 사진 속 고양이와 강아지를 구분하거나 CCTV 영상에서 사람을 탐지합니다.</p></div><div class="card"><h3>이미지 인식</h3><p>이미지 전체가 무엇을 나타내는지 분류하는 기술입니다.</p><p><b>예시:</b> 사진 한 장을 입력하면 “꽃”, “자동차”, “손글씨 숫자 7”처럼 라벨을 예측합니다.</p></div><div class="card"><h3>객체 탐지</h3><p>이미지 안에서 물체의 종류와 위치를 함께 찾는 기술입니다.</p><p><b>예시:</b> 도로 사진에서 자동차, 신호등, 보행자의 위치를 박스로 표시합니다.</p></div><div class="card"><h3>얼굴 인식</h3><p>얼굴의 특징을 분석하여 사람을 식별하거나 얼굴 여부를 판별하는 기술입니다.</p><p><b>예시:</b> 스마트폰 잠금 해제, 출입 시스템 등에 활용됩니다. 개인정보 보호가 중요합니다.</p></div><div class="card"><h3>자연어처리(NLP)</h3><p>사람의 말과 글을 컴퓨터가 이해하고 생성하도록 하는 AI 분야입니다.</p><p><b>예시:</b> 감정 분석, 번역, 요약, 챗봇이 대표 사례입니다.</p></div><div class="card"><h3>감정 분석</h3><p>문장이나 글에 담긴 긍정·부정·중립 감정을 분류하는 기술입니다.</p><p><b>예시:</b> “수업이 재미있었다”는 긍정으로, “설명이 어려웠다”는 부정으로 판단할 수 있습니다.</p></div><div class="card"><h3>번역과 요약</h3><p>한 언어를 다른 언어로 바꾸거나 긴 글의 핵심 내용을 짧게 정리하는 기술입니다.</p><p><b>예시:</b> 영어 뉴스를 한국어로 번역하고 핵심 문장을 요약합니다.</p></div><div class="card"><h3>챗봇</h3><p>사용자의 질문을 이해하고 적절한 답변을 생성하는 대화형 AI입니다.</p><p><b>예시:</b> 학교 안내 챗봇, 학습 도우미 챗봇, 상담 챗봇 등이 있습니다.</p></div><div class="card"><h3>음성 인식(STT)</h3><p>사람의 음성을 문자로 변환하는 기술입니다.</p><p><b>예시:</b> 음성 메모를 텍스트로 바꾸거나 음성 명령을 인식합니다.</p></div><div class="card"><h3>음성 합성(TTS)</h3><p>문자를 사람의 음성처럼 읽어 주는 기술입니다.</p><p><b>예시:</b> 전자책 읽기, 안내 방송, 접근성 도구에 사용됩니다.</p></div></section><section id="code"><h2>예시 코드</h2><div class="card"><h3>사진 분류 앱 기초 예제</h3><pre># 사진 분류 흐름을 단순화한 예제
+labels = [&quot;고양이&quot;, &quot;강아지&quot;, &quot;자동차&quot;]
+image_feature = &quot;귀가 뾰족하고 수염이 있음&quot;
+
+if &quot;수염&quot; in image_feature:
+    result = labels[0]
+else:
+    result = &quot;알 수 없음&quot;
+
+print(&quot;분류 결과:&quot;, result)</pre><p>실제 이미지 분류 모델은 픽셀 값을 수치 데이터로 바꾸어 학습하지만, 이 예제는 특징을 기준으로 분류하는 흐름을 단순화한 것입니다.</p></div><div class="card"><h3>뉴스 감정 분석 기초 예제</h3><pre>news = &quot;새로운 기술이 학생들의 학습을 돕고 있다&quot;
+positive_words = [&quot;돕고&quot;, &quot;성장&quot;, &quot;성공&quot;, &quot;개선&quot;]
+negative_words = [&quot;문제&quot;, &quot;위험&quot;, &quot;감소&quot;, &quot;실패&quot;]
+
+score = 0
+for word in positive_words:
+    if word in news:
+        score += 1
+for word in negative_words:
+    if word in news:
+        score -= 1
+
+if score &gt; 0:
+    print(&quot;긍정&quot;)
+elif score &lt; 0:
+    print(&quot;부정&quot;)
+else:
+    print(&quot;중립&quot;)</pre><p>감정 분석은 문장 속 단어, 문맥, 표현을 분석하여 감정을 판단합니다. 실제 AI는 대량의 문장 데이터를 학습합니다.</p></div><div class="card"><h3>음성 비서 흐름 예제</h3><pre># STT 결과가 이미 문자로 변환되었다고 가정
+command = &quot;오늘 날씨 알려줘&quot;
+
+if &quot;날씨&quot; in command:
+    answer = &quot;오늘은 맑고 기온은 24도입니다.&quot;
+elif &quot;시간&quot; in command:
+    answer = &quot;현재 시간은 오전 9시입니다.&quot;
+else:
+    answer = &quot;명령을 이해하지 못했습니다.&quot;
+
+print(&quot;AI 비서:&quot;, answer)
+# 실제 시스템에서는 answer를 TTS로 읽어 줄 수 있음</pre><p>음성 비서는 STT로 음성을 문자로 바꾸고, NLP로 의도를 파악한 뒤, TTS로 답변을 읽어 주는 구조입니다.</p></div></section><section id="quiz"><h2>평가 문제</h2><p><span class="badge">OX 10문항</span><span class="badge">5지선다형 7문항</span><span class="badge">서술형 3문항</span></p><h3>1. OX 퀴즈</h3><div class="quiz"><b>OX-1. 컴퓨터 비전은 이미지와 영상을 처리하는 AI 분야이다.</b><br>
+<label class="option"><input type="radio" name="ox1" value="O"> O</label>
+<label class="option"><input type="radio" name="ox1" value="X"> X</label></div><div class="quiz"><b>OX-2. 객체 탐지는 이미지 전체의 종류만 예측하고 위치는 찾지 않는다.</b><br>
+<label class="option"><input type="radio" name="ox2" value="O"> O</label>
+<label class="option"><input type="radio" name="ox2" value="X"> X</label></div><div class="quiz"><b>OX-3. 얼굴 인식 기술은 개인정보 보호 문제와 관련될 수 있다.</b><br>
+<label class="option"><input type="radio" name="ox3" value="O"> O</label>
+<label class="option"><input type="radio" name="ox3" value="X"> X</label></div><div class="quiz"><b>OX-4. NLP는 숫자 계산만 다루는 AI 분야이다.</b><br>
+<label class="option"><input type="radio" name="ox4" value="O"> O</label>
+<label class="option"><input type="radio" name="ox4" value="X"> X</label></div><div class="quiz"><b>OX-5. 감정 분석은 문장 속 긍정·부정·중립 감정을 판단할 수 있다.</b><br>
+<label class="option"><input type="radio" name="ox5" value="O"> O</label>
+<label class="option"><input type="radio" name="ox5" value="X"> X</label></div><div class="quiz"><b>OX-6. STT는 문자를 음성으로 바꾸는 기술이다.</b><br>
+<label class="option"><input type="radio" name="ox6" value="O"> O</label>
+<label class="option"><input type="radio" name="ox6" value="X"> X</label></div><div class="quiz"><b>OX-7. TTS는 텍스트를 음성으로 읽어 주는 기술이다.</b><br>
+<label class="option"><input type="radio" name="ox7" value="O"> O</label>
+<label class="option"><input type="radio" name="ox7" value="X"> X</label></div><div class="quiz"><b>OX-8. 챗봇은 사용자의 문장을 이해하고 답변을 생성하는 AI 응용이다.</b><br>
+<label class="option"><input type="radio" name="ox8" value="O"> O</label>
+<label class="option"><input type="radio" name="ox8" value="X"> X</label></div><div class="quiz"><b>OX-9. 번역 AI는 자연어처리의 대표 사례이다.</b><br>
+<label class="option"><input type="radio" name="ox9" value="O"> O</label>
+<label class="option"><input type="radio" name="ox9" value="X"> X</label></div><div class="quiz"><b>OX-10. 이미지 분류와 객체 탐지는 완전히 같은 작업이며 차이가 없다.</b><br>
+<label class="option"><input type="radio" name="ox10" value="O"> O</label>
+<label class="option"><input type="radio" name="ox10" value="X"> X</label></div><h3>2. 5지선다형 문제</h3><div class="quiz"><b>객관식-1. 이미지 안에서 자동차의 위치를 박스로 표시하는 기술은?</b><label class="option"><input type="radio" name="mc1" value="0"> 1. 감정 분석</label><label class="option"><input type="radio" name="mc1" value="1"> 2. 객체 탐지</label><label class="option"><input type="radio" name="mc1" value="2"> 3. 음성 합성</label><label class="option"><input type="radio" name="mc1" value="3"> 4. 번역</label></div><div class="quiz"><b>객관식-2. 사람의 음성을 문자로 변환하는 기술은?</b><label class="option"><input type="radio" name="mc2" value="0"> 1. TTS</label><label class="option"><input type="radio" name="mc2" value="1"> 2. STT</label><label class="option"><input type="radio" name="mc2" value="2"> 3. CNN</label><label class="option"><input type="radio" name="mc2" value="3"> 4. KNN</label></div><div class="quiz"><b>객관식-3. 문자를 음성으로 읽어 주는 기술은?</b><label class="option"><input type="radio" name="mc3" value="0"> 1. TTS</label><label class="option"><input type="radio" name="mc3" value="1"> 2. STT</label><label class="option"><input type="radio" name="mc3" value="2"> 3. 객체 탐지</label><label class="option"><input type="radio" name="mc3" value="3"> 4. 군집화</label></div><div class="quiz"><b>객관식-4. 자연어처리의 대표 활용 사례가 아닌 것은?</b><label class="option"><input type="radio" name="mc4" value="0"> 1. 번역</label><label class="option"><input type="radio" name="mc4" value="1"> 2. 요약</label><label class="option"><input type="radio" name="mc4" value="2"> 3. 챗봇</label><label class="option"><input type="radio" name="mc4" value="3"> 4. 픽셀 밝기만 이용한 이미지 회전</label></div><div class="quiz"><b>객관식-5. 리뷰 문장 “정말 만족스럽다”를 긍정으로 분류하는 기술은?</b><label class="option"><input type="radio" name="mc5" value="0"> 1. 감정 분석</label><label class="option"><input type="radio" name="mc5" value="1"> 2. 얼굴 인식</label><label class="option"><input type="radio" name="mc5" value="2"> 3. 객체 탐지</label><label class="option"><input type="radio" name="mc5" value="3"> 4. 음성 합성</label></div><div class="quiz"><b>객관식-6. 사진 전체가 고양이인지 강아지인지 구분하는 작업은?</b><label class="option"><input type="radio" name="mc6" value="0"> 1. 이미지 분류</label><label class="option"><input type="radio" name="mc6" value="1"> 2. 강화학습</label><label class="option"><input type="radio" name="mc6" value="2"> 3. 음성 인식</label><label class="option"><input type="radio" name="mc6" value="3"> 4. 문장 요약</label></div><div class="quiz"><b>객관식-7. 음성 비서의 일반적인 처리 흐름으로 가장 적절한 것은?</b><label class="option"><input type="radio" name="mc7" value="0"> 1. TTS→객체 탐지→분산</label><label class="option"><input type="radio" name="mc7" value="1"> 2. STT→NLP→TTS</label><label class="option"><input type="radio" name="mc7" value="2"> 3. CSV→회귀→군집</label><label class="option"><input type="radio" name="mc7" value="3"> 4. 얼굴 인식→번역→평균</label></div><h3>3. 코드 서술형</h3><div class="quiz"><b>서술형-1. 빈칸 문제: 감정 분석</b><pre>sentence = &quot;수업이 정말 재미있었다&quot;
+positive = [&quot;재미&quot;, &quot;좋&quot;, &quot;만족&quot;]
+score = 0
+for word in positive:
+    if word in sentence:
+        score += ____
+print(score)</pre>
+<p>정답을 쓰세요.</p><textarea id="sa1" placeholder="빈칸/빈줄/출력 결과를 서술하세요."></textarea></div><div class="quiz"><b>서술형-2. 빈줄 문제: 음성 명령 처리</b><pre>command = &quot;음악 재생&quot;
+
+if &quot;음악&quot; in command:
+    __________________________
+else:
+    result = &quot;알 수 없는 명령&quot;
+
+print(result)</pre>
+<p>정답을 쓰세요.</p><textarea id="sa2" placeholder="빈칸/빈줄/출력 결과를 서술하세요."></textarea></div><div class="quiz"><b>서술형-3. 출력 결과 서술형: 이미지 분류</b><pre>labels = {0: &quot;고양이&quot;, 1: &quot;강아지&quot;}
+prediction = 1
+print(&quot;예측:&quot;, labels[prediction])</pre>
+<p>정답을 쓰세요.</p><textarea id="sa3" placeholder="빈칸/빈줄/출력 결과를 서술하세요."></textarea></div></section><section id="submit"><h2>채점 및 TXT 저장</h2>
+<div class="card"><p>학번과 이름을 입력한 뒤 채점하세요. 결과는 <b>학번_이름_7단원_점수_응시시각.txt</b> 파일로 저장됩니다.</p>
+<input id="studentId" type="text" placeholder="학번 예: 1101"> <input id="studentName" type="text" placeholder="이름 예: 인수샘"><br>
+<button onclick="gradeQuiz()">채점하기</button><button onclick="downloadTxt()">TXT 저장하기</button><button onclick="showAnswers()">상세 풀이 보기</button>
+<p class="result" id="scoreBox">아직 채점하지 않았습니다.</p><pre id="reportBox"></pre></div></section>
+<section id="explain"><h2>상세 풀이</h2><div id="answers"><div class="answer"><b>OX-1 정답: O</b><br>컴퓨터 비전은 사진, 영상, 카메라 입력을 분석하여 사물이나 장면을 인식합니다.</div><div class="answer"><b>OX-2 정답: X</b><br>객체 탐지는 물체의 종류와 위치를 함께 찾습니다.</div><div class="answer"><b>OX-3 정답: O</b><br>얼굴 정보는 민감한 생체 정보이므로 수집과 활용에 주의해야 합니다.</div><div class="answer"><b>OX-4 정답: X</b><br>NLP는 사람의 언어, 즉 말과 글을 처리합니다.</div><div class="answer"><b>OX-5 정답: O</b><br>감정 분석은 리뷰, 뉴스, 댓글 등의 정서를 분류합니다.</div><div class="answer"><b>OX-6 정답: X</b><br>STT는 Speech To Text로 음성을 문자로 바꾸는 기술입니다.</div><div class="answer"><b>OX-7 정답: O</b><br>TTS는 Text To Speech로 문자를 음성으로 합성합니다.</div><div class="answer"><b>OX-8 정답: O</b><br>챗봇은 자연어처리와 생성 기술을 활용합니다.</div><div class="answer"><b>OX-9 정답: O</b><br>번역은 언어를 이해하고 다른 언어로 표현하는 NLP 응용입니다.</div><div class="answer"><b>OX-10 정답: X</b><br>이미지 분류는 전체 이미지의 라벨을 예측하고, 객체 탐지는 물체의 위치까지 찾습니다.</div><div class="answer"><b>객관식-1 정답: 2. 객체 탐지</b><br>객체 탐지는 물체의 종류와 위치를 함께 찾습니다.</div><div class="answer"><b>객관식-2 정답: 2. STT</b><br>STT는 Speech To Text입니다.</div><div class="answer"><b>객관식-3 정답: 1. TTS</b><br>TTS는 Text To Speech입니다.</div><div class="answer"><b>객관식-4 정답: 4. 픽셀 밝기만 이용한 이미지 회전</b><br>이미지 회전은 언어 처리보다 이미지 처리에 가깝습니다.</div><div class="answer"><b>객관식-5 정답: 1. 감정 분석</b><br>감정 분석은 문장의 정서를 판단합니다.</div><div class="answer"><b>객관식-6 정답: 1. 이미지 분류</b><br>이미지 분류는 이미지 전체의 범주를 예측합니다.</div><div class="answer"><b>객관식-7 정답: 2. STT→NLP→TTS</b><br>음성 비서는 음성을 문자로 바꾸고, 의미를 이해한 뒤, 음성으로 답합니다.</div><div class="answer"><b>서술형-1 예시 정답: 1</b><br>긍정 단어가 포함되면 점수를 1 증가시켜야 합니다. “재미”가 포함되어 출력은 1입니다.</div><div class="answer"><b>서술형-2 예시 정답: result = &quot;음악을 재생합니다&quot;</b><br>조건이 참일 때 result에 적절한 응답 문장을 저장해야 합니다.</div><div class="answer"><b>서술형-3 예시 정답: 예측: 강아지</b><br>prediction 값이 1이므로 딕셔너리 labels에서 1번 값인 “강아지”가 출력됩니다.</div></div></section></main></div>
+<script>
+const oxAnswers = ["O", "X", "O", "X", "O", "X", "O", "O", "O", "X"];
+const mcAnswers = [1, 1, 0, 3, 0, 0, 1];
+const saKeywords = [
+  ["1"],
+  ["result", "음악", "재생"],
+  ["예측", "강아지"]
+];
+let lastReport = "";
+function nowString(){ const d=new Date(); const p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`; }
+function gradeQuiz(){
+ let total=20, score=0, lines=[];
+ const sid=document.getElementById('studentId').value.trim()||'학번미입력';
+ const name=document.getElementById('studentName').value.trim()||'이름미입력';
+ lines.push(`학번: ${sid}`); lines.push(`이름: ${name}`); lines.push(`단원: 7단원 컴퓨터 비전과 음성·자연어 처리`); lines.push(`응시시각: ${nowString()}`); lines.push('');
+ for(let i=1;i<=10;i++){ const v=document.querySelector(`input[name=ox${i}]:checked`); const ok=v && v.value===oxAnswers[i-1]; if(ok) score++; lines.push(`OX-${i}: ${v?v.value:'미응답'} / 정답 ${oxAnswers[i-1]} / ${ok?'정답':'오답'}`); }
+ for(let i=1;i<=7;i++){ const v=document.querySelector(`input[name=mc${i}]:checked`); const ok=v && Number(v.value)===mcAnswers[i-1]; if(ok) score++; lines.push(`객관식-${i}: ${v?Number(v.value)+1:'미응답'} / 정답 ${mcAnswers[i-1]+1} / ${ok?'정답':'오답'}`); }
+ for(let i=1;i<=3;i++){ const txt=document.getElementById(`sa${i}`).value.trim(); const ok=saKeywords[i-1].every(k=>txt.includes(k)); if(ok) score++; lines.push(`서술형-${i}: ${txt||'미응답'} / ${ok?'정답 처리':'오답 또는 부분점검 필요'}`); }
+ lines.push(''); lines.push(`총점: ${score} / ${total}`); lines.push(`환산점수: ${Math.round(score/total*100)}점`);
+ lastReport = lines.join('
+'); document.getElementById('scoreBox').textContent=`총점 ${score}/${total}점, 환산 ${Math.round(score/total*100)}점`;
+ document.getElementById('reportBox').textContent=lastReport;
+}
+function downloadTxt(){ if(!lastReport) gradeQuiz(); const sid=document.getElementById('studentId').value.trim()||'학번미입력'; const name=document.getElementById('studentName').value.trim()||'이름미입력'; const filename=`${sid}_${name}_7단원_점수_${nowString()}.txt`; const blob=new Blob([lastReport],{type:'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href); }
+function showAnswers(){ document.querySelectorAll('.answer').forEach(x=>x.style.display='block'); }
+</script>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1단계 AI 입문 - 개념기반 목표지향 학습</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f4f7fb;color:#1f2937;line-height:1.75}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:34px 24px;text-align:center}
+  header h1{margin:0;font-size:32px}
+  header p{margin:10px 0 0;font-size:17px;opacity:.95}
+  .wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+  nav{background:#111827;color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+  nav h2{font-size:18px;margin:0 0 16px;color:#bfdbfe}
+  nav a{display:block;color:#e5e7eb;text-decoration:none;padding:10px 12px;border-radius:10px;margin:6px 0;background:#1f2937}
+  nav a:hover{background:#2563eb}
+  main{padding:24px;max-width:1200px}
+  section{background:white;border-radius:18px;padding:24px;margin-bottom:24px;box-shadow:0 6px 22px rgba(15,23,42,.08)}
+  h2{color:#1e3a8a;border-left:8px solid #2563eb;padding-left:12px;margin-top:0}
+  h3{color:#0f172a;margin-top:28px}
+  .goal{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:16px;margin:14px 0}
+  .concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .card{border:1px solid #dbeafe;background:#f8fbff;border-radius:14px;padding:16px}
+  .card strong{color:#1d4ed8;font-size:18px}
+  .tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:13px;margin-right:4px}
+  pre{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;font-size:15px;line-height:1.55}
+  code{font-family:Consolas,monospace}
+  .question{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:14px 0;background:#ffffff}
+  .qtitle{font-weight:bold;color:#111827;margin-bottom:8px}
+  label{display:block;margin:6px 0;padding:6px 8px;border-radius:8px}
+  label:hover{background:#f1f5f9}
+  input[type=text], textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+  textarea{min-height:85px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{border:0;border-radius:12px;padding:12px 18px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;font-size:15px}
+  button.secondary{background:#475569}
+  button.green{background:#16a34a}
+  button:hover{filter:brightness(.95)}
+  .result{font-size:20px;font-weight:bold;background:#ecfdf5;border:1px solid #86efac;border-radius:14px;padding:18px;margin-top:18px;display:none}
+  .explain{display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:16px;margin-top:14px}
+  .correct{color:#15803d;font-weight:bold}.wrong{color:#dc2626;font-weight:bold}
+  .rubric{border-collapse:collapse;width:100%;margin-top:10px}
+  .rubric th,.rubric td{border:1px solid #cbd5e1;padding:10px;text-align:left}
+  .rubric th{background:#e0f2fe}
+  .small{font-size:14px;color:#475569}
+  .notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px}
+  @media(max-width:820px){.wrap{grid-template-columns:1fr}nav{position:relative;height:auto}.concept-grid{grid-template-columns:1fr}header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>1단계. AI가 무엇인지 이해하기</h1>
+  <p>개념기반 목표지향 학습 지도안 · 개념 설명 · 예시 코드 · 자동 채점 평가</p>
+</header>
+<div class="wrap">
+<nav>
+  <h2>학습 메뉴</h2>
+  <a href="#plan">1. 학습 지도안</a>
+  <a href="#concept">2. 핵심 개념</a>
+  <a href="#difference">3. AI와 일반 프로그램</a>
+  <a href="#code">4. 예시 코드</a>
+  <a href="#practice">5. 실습 활동</a>
+  <a href="#quiz">6. 평가 문제</a>
+  <a href="#submit">7. 채점 및 저장</a>
+</nav>
+<main>
+<section id="plan">
+<h2>개념기반 목표지향 학습 지도안</h2>
+<div class="goal"><strong>핵심 목표:</strong> 학생은 “AI는 데이터를 학습하여 판단하는 기술”이라는 개념을 이해하고, 규칙 기반 프로그램과 학습 기반 프로그램의 차이를 설명할 수 있다.</div>
+<table class="rubric">
+<tr><th>단계</th><th>교수·학습 활동</th><th>목표</th></tr>
+<tr><td>도입</td><td>챗봇, 번역기, 이미지 분류 서비스 사용 경험을 질문한다.</td><td>AI가 생활 속에서 이미 활용되고 있음을 인식한다.</td></tr>
+<tr><td>개념 형성</td><td>AI, 머신러닝, 딥러닝, 생성형 AI, 데이터와 학습의 관계를 설명한다.</td><td>AI의 기본 구조와 주요 용어를 이해한다.</td></tr>
+<tr><td>비교 탐구</td><td>규칙 기반 프로그램과 학습 기반 프로그램의 코드를 비교한다.</td><td>명령을 직접 작성하는 방식과 데이터로부터 패턴을 배우는 방식의 차이를 설명한다.</td></tr>
+<tr><td>적용</td><td>챗봇, 이미지 분류, 번역·요약 AI 활용 사례를 분석한다.</td><td>AI가 어떤 데이터를 사용하고 어떤 판단을 하는지 파악한다.</td></tr>
+<tr><td>평가</td><td>OX, 5지선다, 코드 서술형 문항을 해결하고 자동 채점 결과를 확인한다.</td><td>개념 이해와 코드 해석 능력을 확인한다.</td></tr>
+</table>
+</section>
+
+<section id="concept">
+<h2>핵심 개념 상세 설명</h2>
+<div class="concept-grid">
+<div class="card"><strong>인공지능(AI)</strong><p>사람처럼 인식, 판단, 예측, 생성 등의 지능적 작업을 수행하도록 만든 기술이다. 예: 챗봇, 얼굴 인식, 추천 시스템.</p></div>
+<div class="card"><strong>머신러닝(ML)</strong><p>사람이 모든 규칙을 직접 쓰지 않고, 데이터에서 패턴을 찾아 예측하거나 분류하는 AI의 한 분야이다.</p></div>
+<div class="card"><strong>딥러닝(DL)</strong><p>사람의 신경망을 본뜬 인공신경망을 여러 층으로 쌓아 복잡한 패턴을 학습하는 머신러닝 방법이다.</p></div>
+<div class="card"><strong>생성형 AI</strong><p>학습한 데이터를 바탕으로 글, 그림, 음악, 코드처럼 새로운 결과물을 만들어 내는 AI이다.</p></div>
+<div class="card"><strong>데이터</strong><p>AI가 학습하는 재료이다. 사진, 문장, 숫자, 음성, 센서값 등이 모두 데이터가 될 수 있다.</p></div>
+<div class="card"><strong>학습</strong><p>AI가 많은 데이터 속에서 규칙이나 패턴을 찾아 앞으로의 입력에 대해 판단할 수 있게 되는 과정이다.</p></div>
+</div>
+<div class="notice"><strong>중요 문장:</strong> 일반 프로그램은 사람이 규칙을 직접 작성하지만, AI는 데이터를 통해 패턴을 학습하여 판단한다.</div>
+</section>
+
+<section id="difference">
+<h2>AI와 일반 프로그램의 차이</h2>
+<h3>1. 규칙 기반 프로그램</h3>
+<p>사람이 “이럴 때는 이렇게 하라”는 조건을 직접 작성한다. 조건이 명확한 문제에 적합하지만, 복잡하고 예외가 많은 문제에는 한계가 있다.</p>
+<pre><code>score = 85
+
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+else:
+    print("C")</code></pre>
+<p>위 코드는 사람이 점수 기준을 직접 정해 놓은 규칙 기반 프로그램이다.</p>
+<h3>2. 학습 기반 프로그램</h3>
+<p>데이터를 여러 개 보여 주고, 입력과 결과 사이의 관계를 컴퓨터가 스스로 찾아가게 한다.</p>
+<pre><code># 공부 시간과 합격 여부 데이터
+study_hours = [1, 2, 3, 4, 5]
+pass_result = [0, 0, 1, 1, 1]
+
+# AI는 이런 데이터에서
+# 공부 시간이 많을수록 합격 가능성이 높다는 패턴을 학습할 수 있다.</code></pre>
+</section>
+
+<section id="code">
+<h2>개념 예시 코드</h2>
+<h3>예시 1. 규칙 기반 챗봇</h3>
+<pre><code>user = input("질문을 입력하세요: ")
+
+if "안녕" in user:
+    print("안녕하세요!")
+elif "날씨" in user:
+    print("오늘 날씨 정보를 확인해 보세요.")
+else:
+    print("아직 모르는 질문입니다.")</code></pre>
+<p>이 챗봇은 사람이 미리 정한 단어가 있을 때만 대답한다.</p>
+
+<h3>예시 2. 학습 데이터로 판단하는 간단한 AI 흉내</h3>
+<pre><code>data = [
+    [1, "불합격"],
+    [2, "불합격"],
+    [3, "합격"],
+    [4, "합격"],
+    [5, "합격"]
+]
+
+new_hour = 4
+
+if new_hour >= 3:
+    print("예측: 합격")
+else:
+    print("예측: 불합격")</code></pre>
+<p>실제 AI는 더 많은 데이터를 사용해 기준을 자동으로 찾아간다. 위 코드는 그 개념을 단순화한 예시이다.</p>
+
+<h3>예시 3. 이미지 분류 개념</h3>
+<pre><code>image_features = {
+    "귀가 뾰족함": True,
+    "수염이 있음": True,
+    "멍멍 짖음": False
+}
+
+if image_features["귀가 뾰족함"] and image_features["수염이 있음"]:
+    print("고양이일 가능성이 높음")</code></pre>
+<p>이미지 분류 AI는 픽셀, 색, 모양, 질감 등의 특징을 바탕으로 이미지를 분류한다.</p>
+</section>
+
+<section id="practice">
+<h2>실습 예시</h2>
+<div class="concept-grid">
+<div class="card"><span class="tag">챗봇</span><p>AI 챗봇에게 “AI와 일반 프로그램의 차이를 중학생도 이해할 수 있게 설명해 줘”라고 입력해 본다.</p></div>
+<div class="card"><span class="tag">이미지 분류</span><p>고양이, 강아지, 자동차 사진을 분류하는 서비스를 체험하고 어떤 특징으로 판단했는지 토의한다.</p></div>
+<div class="card"><span class="tag">번역·요약</span><p>짧은 영어 문장을 번역하거나 긴 글을 요약하게 하여 생성형 AI의 특징을 관찰한다.</p></div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>평가 문제</h2>
+<p class="small">OX 10문항, 5지선다형 7문항, 코드 서술형 3문항입니다. 서술형은 핵심어 포함 여부로 자동 채점됩니다.</p>
+
+<h3>Ⅰ. OX 퀴즈 10문항</h3>
+<div id="oxArea"></div>
+
+<h3>Ⅱ. 5지선다형 7문항</h3>
+<div id="mcArea"></div>
+
+<h3>Ⅲ. 코드 서술형 3문항</h3>
+<div id="shortArea"></div>
+</section>
+
+<section id="submit">
+<h2>채점 및 결과 저장</h2>
+<label>학번 <input type="text" id="studentId" placeholder="예: 1100"></label>
+<label>이름 <input type="text" id="studentName" placeholder="예: 인수샘"></label>
+<div class="btns">
+<button onclick="gradeQuiz()">자동 채점하기</button>
+<button class="green" onclick="downloadResult()">학번_이름_1단원_점수_응시시각.txt 저장</button>
+<button class="secondary" onclick="resetQuiz()">다시 풀기</button>
+</div>
+<div class="result" id="resultBox"></div>
+<div class="explain" id="explainBox"></div>
+</section>
+</main>
+</div>
+<script>
+const oxQuestions = [
+ {q:'AI는 데이터를 학습하여 판단할 수 있는 기술이다.', a:'O', e:'AI는 데이터를 바탕으로 패턴을 찾아 판단, 예측, 생성 등을 수행한다.'},
+ {q:'머신러닝은 AI와 전혀 관계없는 별도의 기술이다.', a:'X', e:'머신러닝은 AI의 한 분야이다.'},
+ {q:'딥러닝은 머신러닝의 한 방법으로 볼 수 있다.', a:'O', e:'딥러닝은 인공신경망을 여러 층으로 구성하여 학습하는 머신러닝 방법이다.'},
+ {q:'생성형 AI는 글, 그림, 코드 같은 새로운 결과물을 만들 수 있다.', a:'O', e:'생성형 AI는 학습한 패턴을 바탕으로 새로운 콘텐츠를 생성한다.'},
+ {q:'규칙 기반 프로그램은 사람이 조건과 규칙을 직접 작성한다.', a:'O', e:'if문 같은 조건을 사람이 직접 설계하는 방식이다.'},
+ {q:'AI는 데이터가 전혀 없어도 항상 정확한 판단을 할 수 있다.', a:'X', e:'AI의 판단 성능은 데이터의 양과 품질에 큰 영향을 받는다.'},
+ {q:'이미지 분류 AI는 사진 속 특징을 이용해 대상을 구분할 수 있다.', a:'O', e:'색, 모양, 질감, 픽셀 패턴 등 다양한 특징을 활용한다.'},
+ {q:'번역 AI와 요약 AI는 AI 활용 사례에 해당한다.', a:'O', e:'언어 데이터를 학습해 번역과 요약 작업을 수행한다.'},
+ {q:'일반 프로그램과 AI는 모두 반드시 데이터를 학습해야만 동작한다.', a:'X', e:'일반 프로그램은 사람이 작성한 명령과 규칙만으로도 동작할 수 있다.'},
+ {q:'학습 기반 프로그램은 데이터에서 패턴을 찾는 과정이 중요하다.', a:'O', e:'머신러닝은 데이터 속 규칙성과 관계를 찾아 예측이나 분류에 활용한다.'}
+];
+const mcQuestions = [
+ {q:'AI를 가장 잘 설명한 것은?', opts:['계산기처럼 사칙연산만 하는 기계','데이터를 학습하여 판단하거나 예측하는 기술','항상 사람보다 완벽한 존재','인터넷 검색만 하는 프로그램','키보드 입력을 저장하는 장치'], a:1, e:'AI는 데이터를 학습해 인식, 판단, 예측, 생성 등을 수행하는 기술이다.'},
+ {q:'머신러닝의 핵심 특징은?', opts:['사람이 모든 답을 직접 입력한다','데이터에서 패턴을 학습한다','전기를 사용하지 않는다','화면을 크게 만든다','파일 이름만 바꾼다'], a:1, e:'머신러닝은 데이터의 패턴을 학습해 새로운 입력에 대한 판단을 한다.'},
+ {q:'딥러닝과 가장 관련 깊은 것은?', opts:['인공신경망','종이 사전','수동 계산표','전원 버튼','프린터 잉크'], a:0, e:'딥러닝은 여러 층의 인공신경망을 사용한다.'},
+ {q:'생성형 AI의 활용 사례로 알맞은 것은?', opts:['문장 요약 생성','전등 스위치 끄기','책상 옮기기','컴퓨터 전원 차단','키보드 청소'], a:0, e:'생성형 AI는 글, 그림, 코드 등 새로운 결과물을 생성할 수 있다.'},
+ {q:'규칙 기반 프로그램의 예로 가장 알맞은 것은?', opts:['많은 사진을 보고 고양이를 스스로 학습','if score >= 90 이면 A 출력','음성 데이터를 학습해 말 인식','새로운 그림 생성','사용자 취향 자동 학습'], a:1, e:'if 조건문으로 사람이 기준을 직접 만든 것은 규칙 기반 프로그램이다.'},
+ {q:'AI 학습에 사용되는 데이터가 될 수 없는 것은?', opts:['사진','음성','문장','센서값','아무 정보도 없는 빈 공간'], a:4, e:'사진, 음성, 문장, 숫자, 센서값은 데이터가 될 수 있지만 정보가 전혀 없는 빈 공간은 학습 재료가 되기 어렵다.'},
+ {q:'AI와 일반 프로그램의 차이를 가장 바르게 설명한 것은?', opts:['AI는 절대 오류가 없다','일반 프로그램은 전혀 명령이 없다','AI는 데이터를 통해 패턴을 학습할 수 있다','일반 프로그램은 컴퓨터에서 실행되지 않는다','AI는 데이터 저장만 한다'], a:2, e:'AI는 데이터에서 패턴을 학습한다는 점에서 일반 규칙 기반 프로그램과 구별된다.'}
+];
+const shortQuestions = [
+ {q:'다음 코드의 빈칸에 들어갈 알맞은 비교 연산자를 쓰고, 출력 결과를 서술하시오.\n\nnew_hour = 4\nif new_hour ____ 3:\n    print("예측: 합격")\nelse:\n    print("예측: 불합격")', keywords:['>=','합격'], e:'빈칸은 >= 이 적절하다. new_hour가 4이고 3 이상이므로 출력 결과는 “예측: 합격”이다.'},
+ {q:'다음 코드는 규칙 기반 챗봇이다. 빈줄에 들어갈 코드를 쓰고, 왜 규칙 기반인지 설명하시오.\n\nuser = "안녕"\nif "안녕" in user:\n    ____________________\nelse:\n    print("모르는 질문입니다.")', keywords:['print','안녕하세요','규칙'], e:'예: print("안녕하세요!"). 특정 단어가 포함되면 정해진 답을 출력하므로 사람이 규칙을 직접 만든 규칙 기반 프로그램이다.'},
+ {q:'다음 코드의 출력 결과를 쓰고, 이 코드가 실제 AI라기보다 AI 개념 예시인 이유를 설명하시오.\n\nimage_features = {"귀": True, "수염": True}\nif image_features["귀"] and image_features["수염"]:\n    print("고양이")', keywords:['고양이','특징','단순'], e:'출력 결과는 “고양이”이다. 실제 AI처럼 많은 이미지 데이터를 학습한 것이 아니라, 사람이 정한 특징 조건으로 단순 판단하기 때문에 AI 개념을 흉내 낸 예시이다.'}
+];
+function render(){
+ const ox=document.getElementById('oxArea');
+ oxQuestions.forEach((item,i)=>{ox.innerHTML+=`<div class="question"><div class="qtitle">OX-${i+1}. ${item.q}</div><label><input type="radio" name="ox${i}" value="O"> O</label><label><input type="radio" name="ox${i}" value="X"> X</label></div>`});
+ const mc=document.getElementById('mcArea');
+ mcQuestions.forEach((item,i)=>{let html=`<div class="question"><div class="qtitle">선다-${i+1}. ${item.q}</div>`; item.opts.forEach((op,j)=>{html+=`<label><input type="radio" name="mc${i}" value="${j}"> ${j+1}. ${op}</label>`}); html+='</div>'; mc.innerHTML+=html;});
+ const sh=document.getElementById('shortArea');
+ shortQuestions.forEach((item,i)=>{sh.innerHTML+=`<div class="question"><div class="qtitle">서술-${i+1}</div><pre><code>${item.q}</code></pre><textarea id="short${i}" placeholder="답안을 입력하세요."></textarea></div>`});
+}
+render();
+let lastReport='';
+function selected(name){const x=document.querySelector(`input[name="${name}"]:checked`);return x?x.value:null;}
+function gradeQuiz(){
+ let score=0, total=oxQuestions.length+mcQuestions.length+shortQuestions.length;
+ let report=[];
+ report.push('AI 1단원 평가 결과');
+ report.push('--------------------------------');
+ oxQuestions.forEach((item,i)=>{const ans=selected('ox'+i);const ok=ans===item.a;if(ok)score++;report.push(`OX-${i+1}: ${ok?'정답':'오답'} / 제출:${ans||'미응답'} / 정답:${item.a} / 풀이:${item.e}`)});
+ mcQuestions.forEach((item,i)=>{const ans=selected('mc'+i);const ok=Number(ans)===item.a;if(ok)score++;report.push(`선다-${i+1}: ${ok?'정답':'오답'} / 제출:${ans?Number(ans)+1:'미응답'} / 정답:${item.a+1} / 풀이:${item.e}`)});
+ shortQuestions.forEach((item,i)=>{const ans=document.getElementById('short'+i).value.trim();let count=0;item.keywords.forEach(k=>{if(ans.includes(k))count++;});const ok=count>=2;if(ok)score++;report.push(`서술-${i+1}: ${ok?'정답':'오답'} / 핵심어 ${count}/${item.keywords.length}개 포함 / 풀이:${item.e} / 제출:${ans}`)});
+ const percent=Math.round(score/total*100);
+ const now=new Date();
+ const sid=document.getElementById('studentId').value.trim()||'학번미입력';
+ const name=document.getElementById('studentName').value.trim()||'이름미입력';
+ report.unshift(`학번: ${sid}`); report.unshift(`이름: ${name}`); report.push('--------------------------------'); report.push(`총점: ${score}/${total}점 (${percent}점 환산)`); report.push(`응시시각: ${now.toLocaleString()}`);
+ lastReport=report.join('\n');
+ document.getElementById('resultBox').style.display='block';
+ document.getElementById('resultBox').innerHTML=`총점: ${score}/${total}점 · 환산 점수: ${percent}점`;
+ let html='<h3>상세 풀이</h3>';
+ oxQuestions.forEach((item,i)=>{html+=`<p><strong>OX-${i+1}</strong> 정답: ${item.a}<br>${item.e}</p>`});
+ mcQuestions.forEach((item,i)=>{html+=`<p><strong>선다-${i+1}</strong> 정답: ${item.a+1}. ${item.opts[item.a]}<br>${item.e}</p>`});
+ shortQuestions.forEach((item,i)=>{html+=`<p><strong>서술-${i+1}</strong><br>${item.e}</p>`});
+ document.getElementById('explainBox').style.display='block';
+ document.getElementById('explainBox').innerHTML=html;
+}
+function safeFileName(s){return s.replace(/[\\/:*?"<>|\s]+/g,'_');}
+function downloadResult(){
+ if(!lastReport) gradeQuiz();
+ const sid=safeFileName(document.getElementById('studentId').value.trim()||'학번미입력');
+ const name=safeFileName(document.getElementById('studentName').value.trim()||'이름미입력');
+ const now=new Date();
+ const stamp=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}`;
+ const filename=`${sid}_${name}_1단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href);
+}
+function resetQuiz(){location.reload();}
+</script>
+</body>
+</html>

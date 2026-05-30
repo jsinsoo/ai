@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 3단계 데이터와 수학 기초 학습평가</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:'Nanum Gothic','Malgun Gothic',Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.7}
+  header{background:linear-gradient(135deg,#1d4ed8,#0f766e);color:#fff;padding:32px 22px;text-align:center}
+  header h1{margin:0;font-size:30px} header p{margin:10px 0 0;font-size:17px;opacity:.95}
+  .wrap{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1280px;margin:0 auto;padding:20px}
+  nav{position:sticky;top:12px;align-self:start;background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 25px rgba(15,23,42,.08)}
+  nav a{display:block;text-decoration:none;color:#1e3a8a;padding:10px 12px;border-radius:10px;margin:5px 0;font-weight:700}
+  nav a:hover{background:#e0f2fe}
+  main{min-width:0}.card{background:#fff;border-radius:20px;padding:24px;margin-bottom:20px;box-shadow:0 8px 25px rgba(15,23,42,.08)}
+  h2{color:#0f766e;border-left:8px solid #0f766e;padding-left:12px;margin-top:0} h3{color:#1d4ed8;margin-top:26px}
+  .goal{background:#ecfeff;border:1px solid #67e8f9;padding:16px;border-radius:14px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px}.tag{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:999px;padding:4px 10px;margin:3px;font-size:13px;font-weight:700}
+  pre{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;font-size:14px;line-height:1.55} code{font-family:Consolas,monospace}.q{border:1px solid #dbeafe;background:#f8fbff;border-radius:14px;padding:16px;margin:14px 0}.q b{color:#0f172a}.choice{display:block;margin:7px 0;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid #e5e7eb}.choice:hover{background:#f0f9ff}.answer{display:none;background:#fefce8;border-left:6px solid #eab308;padding:12px;border-radius:10px;margin-top:10px}.result{font-size:20px;font-weight:900;color:#dc2626}.btn{border:0;border-radius:12px;padding:12px 18px;margin:6px;cursor:pointer;font-weight:800;background:#1d4ed8;color:#fff}.btn.secondary{background:#0f766e}.btn.gray{background:#475569} input[type=text]{padding:11px;border:1px solid #cbd5e1;border-radius:10px;width:230px;max-width:100%} textarea{width:100%;min-height:80px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-family:inherit}.rubric{font-size:14px;color:#475569;background:#f1f5f9;padding:10px;border-radius:10px}.correct{color:#15803d;font-weight:900}.wrong{color:#b91c1c;font-weight:900} table{border-collapse:collapse;width:100%;background:#fff} th,td{border:1px solid #cbd5e1;padding:10px;text-align:center} th{background:#e0f2fe}@media(max-width:850px){.wrap{grid-template-columns:1fr}nav{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>3단계. 데이터와 수학 기초</h1>
+  <p>AI는 수학과 데이터를 바탕으로 동작합니다.</p>
+</header>
+<div class="wrap">
+<nav>
+  <a href="#plan">학습 지도안</a><a href="#concept">개념 설명</a><a href="#code">예시 코드</a><a href="#quiz">평가 문항</a><a href="#essay">서술형</a><a href="#submit">채점·저장</a><a href="#solutions">상세 풀이</a>
+</nav>
+<main>
+<section id="plan" class="card">
+<h2>개념기반 목표지향 학습 지도안</h2>
+<div class="goal">목표: 데이터를 숫자로 이해하고, 평균·분산·확률·그래프·표 형태 데이터를 이용해 간단한 분석을 수행한다.</div>
+<h3>핵심 개념</h3>
+<span class="tag">비율</span><span class="tag">함수</span><span class="tag">좌표와 그래프</span><span class="tag">확률·통계</span><span class="tag">평균·분산</span><span class="tag">행렬</span><span class="tag">CSV</span><span class="tag">표 데이터</span>
+<div class="grid">
+<div class="mini"><b>도입</b><br>AI가 숫자 데이터로 세상을 이해한다는 점을 성적, 기온, 이미지 픽셀 예로 확인한다.</div>
+<div class="mini"><b>개념 형성</b><br>평균은 대표값, 분산은 흩어진 정도, 그래프는 데이터 변화와 관계를 시각적으로 보여 준다는 개념을 학습한다.</div>
+<div class="mini"><b>탐구 활동</b><br>학생 성적 표와 기온 데이터를 이용해 평균, 분산, 최고값, 최저값을 계산한다.</div>
+<div class="mini"><b>정리 평가</b><br>데이터 분석 코드의 빈칸과 출력 결과를 설명하며 AI 학습의 기초가 데이터 처리임을 정리한다.</div>
+</div>
+</section>
+<section id="concept" class="card">
+<h2>개념 상세 설명</h2>
+<h3>1. 비율과 함수</h3><p>비율은 전체 중 일부가 차지하는 정도입니다. 예를 들어 30명 중 24명이 과제를 제출했다면 제출률은 24/30 = 0.8, 즉 80%입니다. 함수는 입력을 넣으면 일정한 규칙에 따라 출력이 나오는 관계입니다. AI 모델도 입력 데이터가 들어오면 예측 결과를 출력한다는 점에서 함수처럼 이해할 수 있습니다.</p>
+<h3>2. 좌표와 그래프</h3><p>좌표는 데이터를 위치로 표현하는 방법입니다. x축에 시간, y축에 기온을 두면 기온 변화 그래프를 만들 수 있습니다. 그래프를 보면 숫자 목록만 볼 때보다 증가, 감소, 이상값을 쉽게 파악할 수 있습니다.</p>
+<h3>3. 확률·통계</h3><p>확률은 어떤 일이 일어날 가능성을 수로 나타낸 것입니다. 통계는 여러 데이터를 요약하고 해석하는 방법입니다. AI는 많은 데이터에서 패턴을 찾기 때문에 확률과 통계의 기초 개념이 중요합니다.</p>
+<h3>4. 평균과 분산</h3><p>평균은 데이터의 중심을 나타내는 대표값입니다. 분산은 각 데이터가 평균에서 얼마나 떨어져 있는지의 평균적인 정도입니다. 평균이 같아도 분산이 크면 데이터가 넓게 퍼져 있고, 분산이 작으면 데이터가 평균 주변에 모여 있습니다.</p>
+<h3>5. 기초 행렬</h3><p>행렬은 숫자를 행과 열로 배열한 구조입니다. 표 데이터, 이미지 픽셀, 인공지능 모델의 가중치도 행렬 형태로 표현할 수 있습니다.</p>
+<h3>6. CSV와 표 형태 데이터</h3><p>CSV는 쉼표로 구분된 텍스트 데이터 파일입니다. 이름, 점수, 날짜, 기온처럼 행과 열로 구성된 데이터를 저장할 때 자주 사용됩니다.</p>
+</section>
+<section id="code" class="card">
+<h2>예시 코드</h2>
+<h3>예시 1. 학생 성적 분석</h3>
+<pre><code>scores = [80, 90, 70, 100, 60]
+avg = sum(scores) / len(scores)
+variance = sum((x - avg) ** 2 for x in scores) / len(scores)
+
+print("평균:", avg)
+print("분산:", variance)
+print("최고점:", max(scores))</code></pre>
+<h3>예시 2. 표 형태 데이터 분석</h3>
+<pre><code>students = [
+    {"name": "민수", "score": 85},
+    {"name": "지아", "score": 92},
+    {"name": "하준", "score": 78}
+]
+
+for s in students:
+    if s["score"] >= 90:
+        print(s["name"], "우수")
+    else:
+        print(s["name"], "보통")</code></pre>
+<h3>예시 3. CSV 파일 읽기 기초</h3>
+<pre><code>import csv
+
+with open("weather.csv", "r", encoding="utf-8") as f:
+    reader = csv.reader(f)
+    for row in reader:
+        print(row)</code></pre>
+<h3>예시 4. 기온 데이터 분석</h3>
+<pre><code>temps = [12, 15, 17, 16, 20, 22, 21]
+print("평균 기온:", sum(temps) / len(temps))
+print("가장 높은 기온:", max(temps))
+print("가장 낮은 기온:", min(temps))</code></pre>
+<table><tr><th>날짜</th><th>기온</th></tr><tr><td>월</td><td>12</td></tr><tr><td>화</td><td>15</td></tr><tr><td>수</td><td>17</td></tr><tr><td>목</td><td>16</td></tr><tr><td>금</td><td>20</td></tr></table>
+</section>
+<section id="quiz" class="card">
+<h2>OX 퀴즈 10개</h2>
+<div id="oxBox"></div>
+<h2>5지선다형 7개</h2>
+<div id="mcBox"></div>
+</section>
+<section id="essay" class="card">
+<h2>코드 기반 서술형 3개</h2>
+<div class="q"><b>서술형 1. 빈칸 채우기</b><pre><code>scores = [70, 80, 90]
+avg = sum(scores) / ______(scores)
+print(avg)</code></pre><p>빈칸에 들어갈 코드를 쓰고, 출력 결과를 설명하세요.</p><textarea id="e1"></textarea><div class="rubric">기준 답안: len / 평균을 구하기 위해 데이터 개수로 나눔 / 출력 80.0</div></div>
+<div class="q"><b>서술형 2. 빈줄 코드 작성</b><pre><code>temps = [10, 12, 15, 13]
+# 아래 빈줄에 가장 높은 기온을 출력하는 코드를 작성하시오.
+
+</code></pre><textarea id="e2"></textarea><div class="rubric">기준 답안: print(max(temps)) 또는 최고 기온을 구하는 동등한 코드</div></div>
+<div class="q"><b>서술형 3. 출력 결과 설명</b><pre><code>data = [2, 4, 6, 8]
+mean = sum(data) / len(data)
+print(mean)</code></pre><p>출력 결과와 그 이유를 설명하세요.</p><textarea id="e3"></textarea><div class="rubric">기준 답안: 5.0 / 합계 20을 데이터 개수 4로 나누었기 때문</div></div>
+</section>
+<section id="submit" class="card">
+<h2>채점 및 TXT 저장</h2>
+<p>학번과 이름을 입력한 뒤 채점하세요. 서술형은 기준어 포함 여부로 보조 채점되며, 교사가 최종 확인할 수 있습니다.</p>
+<p><input id="sid" type="text" placeholder="학번"> <input id="sname" type="text" placeholder="이름"></p>
+<button class="btn" onclick="grade()">자동 채점</button><button class="btn secondary" onclick="downloadTxt()">학번_이름_3단원_점수_응시시각.txt 저장</button><button class="btn gray" onclick="showSolutions()">상세 풀이 보기</button>
+<div id="result" class="result"></div><div id="feedback"></div>
+</section>
+<section id="solutions" class="card">
+<h2>상세 풀이</h2><div id="solutionBox">채점 후 또는 버튼을 누르면 상세 풀이가 표시됩니다.</div>
+</section>
+</main></div>
+<script>
+const ox=[
+['AI는 데이터를 숫자나 기호로 표현하여 패턴을 찾을 수 있다.','O','AI는 텍스트, 이미지, 소리 등도 내부적으로 숫자 데이터로 바꾸어 처리한다.'],
+['평균은 데이터가 얼마나 흩어져 있는지 직접 나타내는 값이다.','X','평균은 중심을 나타내고, 흩어진 정도는 분산이나 표준편차로 나타낸다.'],
+['분산이 클수록 데이터가 평균 주변에 더 촘촘히 모여 있다는 뜻이다.','X','분산이 클수록 평균에서 멀리 떨어진 값이 많다는 뜻이다.'],
+['CSV는 쉼표로 값을 구분하는 데이터 파일 형식이다.','O','CSV는 Comma-Separated Values의 약자로 표 형태 데이터를 저장할 때 사용된다.'],
+['표 형태 데이터는 행과 열로 구성된다.','O','학생 성적표처럼 한 행은 한 대상, 열은 속성을 나타내는 경우가 많다.'],
+['그래프는 데이터의 변화나 관계를 시각적으로 이해하게 해 준다.','O','기온 변화, 성적 비교, 확률 분포 등을 직관적으로 볼 수 있다.'],
+['행렬은 숫자를 한 줄로만 나열한 구조이다.','X','행렬은 행과 열을 가진 2차원 배열 구조이다.'],
+['확률은 어떤 일이 일어날 가능성을 수로 표현한 것이다.','O','예측 모델의 결과도 확률값으로 나타나는 경우가 많다.'],
+['데이터 수집 과정에서는 데이터의 출처와 신뢰성을 확인할 필요가 없다.','X','잘못된 데이터는 잘못된 분석과 AI 판단으로 이어질 수 있다.'],
+['함수는 입력과 출력의 관계를 나타내며 AI 모델 이해에도 도움이 된다.','O','AI 모델은 입력을 받아 예측값을 출력하는 함수처럼 볼 수 있다.']
+];
+const mc=[
+['다음 중 데이터의 중심을 나타내는 대표값으로 가장 적절한 것은?',['분산','평균','CSV','행렬','좌표'],1,'평균은 여러 데이터의 중심을 대표하는 값이다.'],
+['CSV 파일에 대한 설명으로 옳은 것은?',['이미지만 저장한다','쉼표로 값을 구분한다','파이썬에서 사용할 수 없다','항상 그래프만 저장한다','반드시 인터넷 연결이 필요하다'],1,'CSV는 쉼표로 구분된 표 형태 텍스트 데이터이다.'],
+['[10, 20, 30]의 평균은?',['10','15','20','25','30'],2,'(10+20+30)/3 = 20이다.'],
+['분산이 의미하는 것은?',['데이터의 총합','데이터 개수','데이터가 평균에서 흩어진 정도','데이터 파일 이름','데이터의 문자 수'],2,'분산은 각 값이 평균에서 얼마나 떨어져 있는지를 나타낸다.'],
+['표 형태 데이터에서 열(column)이 주로 의미하는 것은?',['하나의 대상','속성 또는 변수','파일 확장자','그래프 제목','출력 명령'],1,'열은 이름, 점수, 날짜, 기온처럼 데이터의 속성을 나타낸다.'],
+['기온의 시간 변화 파악에 가장 적절한 표현 방법은?',['무작위 숫자','꺾은선 그래프','압축 파일','비밀번호','단일 문자'],1,'시간 순서에 따른 변화는 꺾은선 그래프가 적절하다.'],
+['AI 학습에서 데이터가 중요한 이유로 가장 적절한 것은?',['데이터 없이도 항상 정확히 판단하기 때문','데이터에서 패턴을 찾아 판단 기준을 만들기 때문','데이터는 결과와 무관하기 때문','데이터는 코드를 느리게만 하기 때문','데이터는 화면 장식이기 때문'],1,'AI는 많은 데이터에서 패턴을 학습하여 새로운 입력을 판단한다.']
+];
+function render(){
+ let oxHtml=''; ox.forEach((q,i)=>{oxHtml+=`<div class="q"><b>OX ${i+1}.</b> ${q[0]}<label class="choice"><input type="radio" name="ox${i}" value="O"> O</label><label class="choice"><input type="radio" name="ox${i}" value="X"> X</label><div class="answer" id="oxA${i}">정답: ${q[1]}<br>${q[2]}</div></div>`}); document.getElementById('oxBox').innerHTML=oxHtml;
+ let mcHtml=''; mc.forEach((q,i)=>{mcHtml+=`<div class="q"><b>객관식 ${i+1}.</b> ${q[0]}`; q[1].forEach((c,j)=>{mcHtml+=`<label class="choice"><input type="radio" name="mc${i}" value="${j}"> ${j+1}. ${c}</label>`}); mcHtml+=`<div class="answer" id="mcA${i}">정답: ${q[2]+1}번<br>${q[3]}</div></div>`}); document.getElementById('mcBox').innerHTML=mcHtml;
+}
+render(); let lastReport='';
+function val(name){let r=document.querySelector(`input[name="${name}"]:checked`);return r?r.value:null}
+function essayScore(){let score=0, detail=[]; const a1=document.getElementById('e1').value.toLowerCase(); const a2=document.getElementById('e2').value.toLowerCase(); const a3=document.getElementById('e3').value.toLowerCase();
+ if(a1.includes('len') && (a1.includes('80')||a1.includes('80.0'))){score++; detail.push('서술형1: 정답 요소 포함');}else detail.push('서술형1: len, 평균, 80.0 설명 필요');
+ if(a2.includes('max') && a2.includes('temps')){score++; detail.push('서술형2: 정답 요소 포함');}else detail.push('서술형2: print(max(temps)) 필요');
+ if((a3.includes('5')||a3.includes('5.0')) && (a3.includes('20')||a3.includes('4')||a3.includes('평균'))){score++; detail.push('서술형3: 정답 요소 포함');}else detail.push('서술형3: 20/4=5.0 설명 필요');
+ return {score,detail};}
+function grade(){let total=20, score=0, lines=[]; for(let i=0;i<ox.length;i++){let a=val('ox'+i); if(a===ox[i][1]){score++;lines.push(`OX${i+1}: 정답`)}else lines.push(`OX${i+1}: 오답 / 정답 ${ox[i][1]}`)} for(let i=0;i<mc.length;i++){let a=val('mc'+i); if(Number(a)===mc[i][2]){score++;lines.push(`객관식${i+1}: 정답`)}else lines.push(`객관식${i+1}: 오답 / 정답 ${mc[i][2]+1}번`)} const es=essayScore(); score+=es.score; lines=lines.concat(es.detail); const sid=document.getElementById('sid').value||'학번미입력'; const name=document.getElementById('sname').value||'이름미입력'; const now=new Date(); const stamp=now.toLocaleString('ko-KR'); document.getElementById('result').innerHTML=`총점: ${score} / ${total}점`; document.getElementById('feedback').innerHTML='<pre>'+lines.join('\n')+'</pre>'; lastReport=`${sid}_${name}_3단원_${score}점_${stamp}\n\n[채점 결과]\n${lines.join('\n')}\n\n[상세 풀이]\n${makeSolutionText()}`; showSolutions();}
+function makeSolutionText(){let s=''; ox.forEach((q,i)=>s+=`OX${i+1}. 정답 ${q[1]} - ${q[2]}\n`); mc.forEach((q,i)=>s+=`객관식${i+1}. 정답 ${q[2]+1}번 - ${q[3]}\n`); s+='서술형1. len(scores), 출력 80.0, 평균은 합계를 개수로 나눈 값이다.\n'; s+='서술형2. print(max(temps)), max 함수는 리스트의 최댓값을 구한다.\n'; s+='서술형3. 출력 5.0, 합계 20을 개수 4로 나눈 평균이다.\n'; return s;}
+function showSolutions(){let html=''; ox.forEach((q,i)=>{document.getElementById('oxA'+i).style.display='block'; html+=`<p><b>OX ${i+1}</b> 정답 ${q[1]}: ${q[2]}</p>`}); mc.forEach((q,i)=>{document.getElementById('mcA'+i).style.display='block'; html+=`<p><b>객관식 ${i+1}</b> 정답 ${q[2]+1}번: ${q[3]}</p>`}); html+=`<p><b>서술형 1</b> len(scores), 출력 80.0. 평균은 전체 합계를 데이터 개수로 나누어 구한다.</p><p><b>서술형 2</b> print(max(temps)). max 함수는 리스트에서 가장 큰 값을 반환한다.</p><p><b>서술형 3</b> 출력은 5.0이다. 2+4+6+8=20이고 20/4=5.0이다.</p>`; document.getElementById('solutionBox').innerHTML=html;}
+function downloadTxt(){if(!lastReport) grade(); const sid=(document.getElementById('sid').value||'학번').replace(/\s+/g,''); const name=(document.getElementById('sname').value||'이름').replace(/\s+/g,''); const now=new Date(); const y=now.getFullYear(), m=String(now.getMonth()+1).padStart(2,'0'), d=String(now.getDate()).padStart(2,'0'), hh=String(now.getHours()).padStart(2,'0'), mm=String(now.getMinutes()).padStart(2,'0'); const filename=`${sid}_${name}_3단원_점수_${y}${m}${d}_${hh}${mm}.txt`; const blob=new Blob([lastReport],{type:'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href);}
+</script>
+</body>
+</html>

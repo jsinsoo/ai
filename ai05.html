@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 5단계 머신러닝 기초 학습평가</title>
+<style>
+ body{font-family:'Malgun Gothic','Nanum Gothic',sans-serif;background:#f4f7fb;margin:0;color:#222;line-height:1.7}
+ header{background:linear-gradient(135deg,#263238,#1976d2);color:white;padding:28px;text-align:center}
+ main{max-width:1180px;margin:auto;padding:24px}
+ section{background:white;margin:18px 0;padding:24px;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+ h1,h2,h3{margin-top:0}.tag{display:inline-block;background:#e3f2fd;color:#0d47a1;padding:4px 10px;border-radius:999px;margin:3px;font-weight:bold}
+ pre{background:#1e1e1e;color:#f8f8f2;padding:16px;border-radius:12px;overflow:auto;white-space:pre-wrap} code{font-family:Consolas,monospace}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{border:1px solid #dbe5f0;border-radius:14px;padding:16px;background:#fbfdff}
+ .q{border-top:1px solid #eee;padding:16px 0}.q-title{font-weight:bold;color:#1565c0}.choices label{display:block;margin:6px 0;padding:8px;border-radius:8px;background:#f7f9fc}
+ input[type=text],input[type=number],textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #bbb;border-radius:8px;font-size:15px} textarea{min-height:90px}
+ button{border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:bold;cursor:pointer;background:#1976d2;color:white;margin:6px 4px}button.secondary{background:#546e7a}.result{font-size:20px;font-weight:bold;color:#d32f2f}.answer{display:none;background:#fff8e1;border-left:6px solid #ffb300;padding:12px;margin-top:10px;border-radius:8px}.correct{color:#2e7d32;font-weight:bold}.wrong{color:#c62828;font-weight:bold}
+ table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #ddd;padding:9px}th{background:#e3f2fd}
+</style>
+</head>
+<body>
+<header><h1>5단계. 머신러닝 기초</h1><p>학습(training) · 예측(prediction) · 모델(model) · 지도/비지도/강화학습 · scikit-learn</p></header>
+<main>
+<section>
+<h2>개념기반 목표지향 학습 지도안</h2>
+<table><tr><th>구분</th><th>내용</th></tr>
+<tr><td>핵심 개념</td><td>머신러닝은 데이터를 이용해 모델이 규칙을 스스로 찾고, 새로운 입력에 대해 예측하거나 분류하는 기술이다.</td></tr>
+<tr><td>학습 목표</td><td>머신러닝 모델의 학습과 예측 과정을 설명하고, 간단한 모델을 훈련시켜 결과를 해석할 수 있다.</td></tr>
+<tr><td>탐구 질문</td><td>사람이 규칙을 직접 만들지 않아도 컴퓨터는 어떻게 판단할 수 있을까?</td></tr>
+<tr><td>수업 흐름</td><td>개념 이해 → 데이터 준비 → 모델 선택 → 학습 → 예측 → 결과 해석 → 평가</td></tr>
+<tr><td>평가 기준</td><td>학습/예측/모델의 의미, 학습 종류 구분, 알고리즘 특징, 코드 빈칸 완성, 출력 결과 해석</td></tr>
+</table>
+</section>
+<section>
+<h2>핵심 개념 상세 설명</h2>
+<div class="grid">
+<div class="card"><h3>학습(training)</h3><p>입력 데이터와 정답 또는 패턴을 바탕으로 모델 내부의 규칙을 조정하는 과정이다. 예: 공부시간과 시험점수 데이터를 이용해 점수 예측 규칙을 찾는다.</p></div>
+<div class="card"><h3>예측(prediction)</h3><p>학습된 모델에 새로운 데이터를 넣어 결과를 추정하는 과정이다. 예: 6시간 공부한 학생의 예상 점수를 구한다.</p></div>
+<div class="card"><h3>모델(model)</h3><p>데이터에서 찾은 규칙을 이용해 판단하는 수학적 구조 또는 프로그램이다. 선형회귀, 의사결정나무, KNN 등이 있다.</p></div>
+<div class="card"><h3>지도학습</h3><p>정답이 있는 데이터로 학습한다. 예: 꽃의 길이와 너비를 보고 품종을 맞히는 분류, 공부시간으로 점수를 예측하는 회귀.</p></div>
+<div class="card"><h3>비지도학습</h3><p>정답 없이 데이터의 구조나 비슷한 그룹을 찾는다. 예: 고객을 소비 패턴에 따라 군집화한다.</p></div>
+<div class="card"><h3>강화학습</h3><p>행동에 따른 보상과 벌점을 통해 더 좋은 행동 전략을 학습한다. 예: 게임 AI, 로봇 제어.</p></div>
+</div>
+<p><span class="tag">선형회귀</span><span class="tag">의사결정나무</span><span class="tag">KNN</span><span class="tag">군집화</span><span class="tag">scikit-learn</span></p>
+</section>
+<section>
+<h2>예시 코드 1. 시험점수 예측 - 선형회귀</h2>
+<pre><code>from sklearn.linear_model import LinearRegression
+
+X = [[1], [2], [3], [4], [5]]   # 공부 시간
+y = [50, 60, 70, 80, 90]       # 시험 점수
+
+model = LinearRegression()
+model.fit(X, y)
+
+print(model.predict([[6]]))</code></pre>
+<p>설명: 공부 시간이 늘어날수록 점수가 증가하는 경향을 모델이 학습한다. 새로운 입력 6시간에 대해 예상 점수를 예측한다.</p>
+</section>
+<section>
+<h2>예시 코드 2. 꽃 분류 - 의사결정나무</h2>
+<pre><code>from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+model = DecisionTreeClassifier(random_state=0)
+model.fit(X, y)
+
+print(model.predict([X[0]]))</code></pre>
+<p>설명: 꽃받침과 꽃잎의 길이·너비 데이터를 이용해 품종을 분류한다.</p>
+</section>
+<section>
+<h2>예시 코드 3. 영화 추천 기초 - 유사도 사고</h2>
+<pre><code>users = {
+    "A": [5, 4, 0],
+    "B": [5, 5, 1],
+    "C": [1, 0, 5]
+}
+
+def distance(a, b):
+    return sum((x - y) ** 2 for x, y in zip(a, b))
+
+print(distance(users["A"], users["B"]))</code></pre>
+<p>설명: 두 사용자의 영화 평점 차이가 작을수록 취향이 비슷하다고 볼 수 있다. 이는 KNN과 추천 시스템의 기초 사고와 연결된다.</p>
+</section>
+<section>
+<h2>학생 정보</h2>
+<div class="grid"><div><label>학번</label><input id="studentId" placeholder="예: 1100"></div><div><label>이름</label><input id="studentName" placeholder="예: 인수샘"></div></div>
+</section>
+<form id="quizForm">
+<section><h2>OX 퀴즈 10개</h2><div id="oxArea"></div></section>
+<section><h2>5지선다형 7개</h2><div id="mcArea"></div></section>
+<section><h2>서술형 3개</h2><div id="saArea"></div></section>
+</form>
+<section>
+<button onclick="gradeQuiz()">채점하기</button><button class="secondary" onclick="downloadTxt()">TXT 저장</button><button class="secondary" onclick="showAllAnswers()">상세 풀이 모두 보기</button>
+<p id="scoreBox" class="result"></p><div id="detailBox"></div>
+</section>
+</main>
+<script>
+const ox=[
+['머신러닝은 데이터를 통해 규칙을 학습하는 방법이다.','O','머신러닝은 사람이 모든 규칙을 직접 작성하지 않고 데이터에서 패턴을 찾는다.'],
+['지도학습은 정답이 없는 데이터만 사용한다.','X','지도학습은 정답 또는 라벨이 있는 데이터를 사용한다.'],
+['예측은 학습된 모델에 새로운 데이터를 넣어 결과를 추정하는 과정이다.','O','학습 후 새로운 입력값에 대해 결과를 구하는 것이 예측이다.'],
+['선형회귀는 분류 문제에만 사용된다.','X','선형회귀는 주로 연속적인 수치를 예측하는 회귀 알고리즘이다.'],
+['의사결정나무는 질문을 단계적으로 나누어 판단할 수 있다.','O','조건에 따라 가지를 나누며 분류나 회귀를 수행한다.'],
+['KNN은 가까운 이웃 데이터를 참고하여 판단한다.','O','KNN은 새 데이터와 가까운 기존 데이터의 라벨을 참고한다.'],
+['군집화는 대표적인 비지도학습 방법이다.','O','군집화는 정답 없이 비슷한 데이터끼리 묶는다.'],
+['강화학습은 보상 개념과 관련이 없다.','X','강화학습은 행동에 대한 보상을 통해 전략을 개선한다.'],
+['scikit-learn은 파이썬 머신러닝 라이브러리이다.','O','scikit-learn은 다양한 머신러닝 알고리즘과 평가 도구를 제공한다.'],
+['모델은 학습한 규칙을 바탕으로 예측을 수행한다.','O','모델은 데이터에서 찾은 패턴을 이용해 판단한다.']
+];
+const mc=[
+['머신러닝에서 training의 의미로 가장 적절한 것은?',['화면을 꾸미는 과정','데이터로 모델이 규칙을 배우는 과정','파일을 삭제하는 과정','컴퓨터 전원을 켜는 과정','정답을 숨기는 과정'],1,'학습은 데이터를 이용해 모델 내부 규칙을 조정하는 과정이다.'],
+['정답이 있는 데이터로 학습하는 방법은?',['비지도학습','지도학습','강화학습','압축학습','무작위학습'],1,'지도학습은 라벨 또는 정답을 이용한다.'],
+['공부 시간으로 시험 점수를 예측하는 문제에 어울리는 알고리즘은?',['선형회귀','K-means 군집화','파일 정렬','문자열 슬라이싱','이미지 회전'],0,'연속적인 점수를 예측하므로 회귀 문제이다.'],
+['꽃의 길이와 너비를 보고 품종을 맞히는 문제는?',['분류','압축','암호화','렌더링','복사'],0,'품종처럼 정해진 범주를 맞히는 문제는 분류이다.'],
+['비지도학습의 대표 예는?',['정답 있는 시험 채점','고객 군집화','점수 예측','라벨 분류','정답표 비교'],1,'군집화는 정답 없이 비슷한 그룹을 찾는다.'],
+['KNN에서 중요한 기준은?',['파일명 길이','가까운 이웃 데이터','화면 밝기','키보드 종류','인터넷 속도'],1,'KNN은 거리상 가까운 이웃을 참고한다.'],
+['강화학습의 핵심 요소는?',['보상','셀 색깔','CSV 확장자','글자 크기','프린터'],0,'강화학습은 행동 결과로 받은 보상을 통해 학습한다.']
+];
+const sa=[
+{q:'다음 코드의 빈칸을 채우시오.\n\nfrom sklearn.linear_model import LinearRegression\nmodel = LinearRegression()\nmodel.____(X, y)',ans:['fit'],exp:'fit()은 입력 X와 정답 y를 이용해 모델을 학습시키는 메서드이다.'},
+{q:'다음 코드에서 빈줄에 들어갈 코드를 쓰시오.\n\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = DecisionTreeClassifier()\n# 빈줄: X, y로 모델 학습\nprint(model.predict([[5.1, 3.5, 1.4, 0.2]]))',ans:['model.fit(X, y)','fit'],exp:'예측 전에 model.fit(X, y)로 학습을 해야 한다.'},
+{q:'다음 코드의 출력 결과를 서술하시오.\n\nusers = {"A":[5,4], "B":[5,5]}\nprint(sum((x-y)**2 for x,y in zip(users["A"], users["B"])))',ans:['1'],exp:'(5-5)^2 + (4-5)^2 = 0 + 1 = 1이다.'}
+];
+function init(){
+ oxArea.innerHTML=ox.map((o,i)=>`<div class='q'><div class='q-title'>OX ${i+1}. ${o[0]}</div><label><input type='radio' name='ox${i}' value='O'> O</label> <label><input type='radio' name='ox${i}' value='X'> X</label><div class='answer' id='oxA${i}'>정답: ${o[1]}<br>풀이: ${o[2]}</div></div>`).join('');
+ mcArea.innerHTML=mc.map((m,i)=>`<div class='q'><div class='q-title'>객관식 ${i+1}. ${m[0]}</div><div class='choices'>${m[1].map((c,j)=>`<label><input type='radio' name='mc${i}' value='${j}'> ${j+1}. ${c}</label>`).join('')}</div><div class='answer' id='mcA${i}'>정답: ${m[2]+1}. ${m[1][m[2]]}<br>풀이: ${m[3]}</div></div>`).join('');
+ saArea.innerHTML=sa.map((s,i)=>`<div class='q'><div class='q-title'>서술형 ${i+1}</div><pre>${s.q}</pre><textarea id='sa${i}' placeholder='답안을 입력하세요'></textarea><div class='answer' id='saA${i}'>예시 정답: ${s.ans[0]}<br>풀이: ${s.exp}</div></div>`).join('');
+}
+let lastReport='';
+function getRadio(name){let el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:'';}
+function gradeQuiz(){
+ let score=0,total=ox.length+mc.length+sa.length, lines=[];
+ lines.push('AI 5단계 머신러닝 기초 평가 결과'); lines.push('학번: '+studentId.value); lines.push('이름: '+studentName.value); lines.push('응시시각: '+new Date().toLocaleString()); lines.push('');
+ ox.forEach((o,i)=>{let a=getRadio('ox'+i), ok=a===o[1]; if(ok)score++; lines.push(`OX ${i+1}: ${ok?'정답':'오답'} / 내 답:${a||'미응답'} / 정답:${o[1]} / 풀이:${o[2]}`); document.getElementById('oxA'+i).style.display='block';});
+ mc.forEach((m,i)=>{let a=getRadio('mc'+i), ok=Number(a)===m[2]; if(ok)score++; lines.push(`객관식 ${i+1}: ${ok?'정답':'오답'} / 내 답:${a?Number(a)+1:'미응답'} / 정답:${m[2]+1} / 풀이:${m[3]}`); document.getElementById('mcA'+i).style.display='block';});
+ sa.forEach((s,i)=>{let a=document.getElementById('sa'+i).value.trim().toLowerCase().replace(/\s+/g,' '); let ok=s.ans.some(x=>a.includes(x.toLowerCase())); if(ok)score++; lines.push(`서술형 ${i+1}: ${ok?'정답':'확인 필요'} / 내 답:${document.getElementById('sa'+i).value} / 예시정답:${s.ans[0]} / 풀이:${s.exp}`); document.getElementById('saA'+i).style.display='block';});
+ let percent=Math.round(score/total*100); scoreBox.textContent=`점수: ${score} / ${total} (${percent}점)`; lines.push(''); lines.push(`총점: ${score}/${total} (${percent}점)`); lastReport=lines.join('\n'); detailBox.innerHTML='<pre>'+lastReport+'</pre>';
+}
+function showAllAnswers(){document.querySelectorAll('.answer').forEach(x=>x.style.display='block');}
+function downloadTxt(){ if(!lastReport) gradeQuiz(); let id=studentId.value||'학번'; let name=studentName.value||'이름'; let now=new Date(); let stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'_'+String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0'); let filename=`${id}_${name}_5단원_점수_${stamp}.txt`; let blob=new Blob([lastReport],{type:'text/plain;charset=utf-8'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href);}
+init();
+</script>
+</body>
+</html>

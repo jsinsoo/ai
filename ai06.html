@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 6단계 - 딥러닝 기초 학습평가</title>
+<style>
+*{box-sizing:border-box} body{font-family:'Nanum Gothic','Malgun Gothic',Arial,sans-serif;margin:0;background:#f4f7fb;color:#1f2937;line-height:1.7} header{background:linear-gradient(135deg,#312e81,#7c3aed);color:white;padding:34px 28px;text-align:center} header h1{margin:0;font-size:32px} header p{margin:8px 0 0;font-size:18px}.wrap{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1280px;margin:0 auto;padding:20px}.side{position:sticky;top:10px;align-self:start;background:white;border-radius:18px;box-shadow:0 8px 24px #0001;padding:18px}.side a{display:block;text-decoration:none;color:#312e81;padding:10px;border-radius:10px;margin:4px 0;font-weight:700}.side a:hover{background:#ede9fe}.card{background:white;border-radius:20px;box-shadow:0 8px 24px #0001;padding:26px;margin-bottom:22px}.card h2{color:#4c1d95;border-left:8px solid #8b5cf6;padding-left:12px}.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.pill{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;padding:14px}.code{background:#111827;color:#e5e7eb;padding:16px;border-radius:14px;white-space:pre-wrap;overflow:auto;font-family:Consolas,monospace}.q{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}.q.correct{border-color:#22c55e;background:#f0fdf4}.q.wrong{border-color:#ef4444;background:#fef2f2}.explain{display:none;margin-top:10px;background:#fff7ed;border-left:5px solid #fb923c;padding:10px;border-radius:8px}.show .explain{display:block}button{border:0;border-radius:12px;padding:12px 18px;margin:6px;background:#7c3aed;color:white;font-weight:800;cursor:pointer}button:hover{background:#5b21b6}input[type=text]{padding:10px;border:1px solid #cbd5e1;border-radius:10px;width:220px}.answer{width:100%;min-height:70px;border:1px solid #cbd5e1;border-radius:10px;padding:10px}.scorebox{font-size:22px;font-weight:900;color:#4c1d95;background:#f5f3ff;border-radius:16px;padding:18px;margin:12px 0}.tag{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:4px 10px;margin:2px;font-size:13px;font-weight:700}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:10px}th{background:#ede9fe}@media(max-width:800px){.wrap{grid-template-columns:1fr}.side{position:static}}
+</style>
+</head>
+<body>
+<header><h1>6단계. 딥러닝 기초</h1><p>신경망의 학습 원리 이해 · 인공신경망 · 손실함수 · 역전파 · MNIST · 이미지 분류</p></header>
+<div class="wrap">
+<nav class="side">
+<a href="#plan">학습 지도안</a><a href="#concept">개념 설명</a><a href="#code">예시 코드</a><a href="#ox">OX 퀴즈</a><a href="#mc">5지선다형</a><a href="#written">서술형</a><a href="#result">채점·저장</a>
+</nav>
+<main>
+<section class="card" id="plan"><h2>개념기반 목표지향 학습 지도안</h2>
+<div class="goal"><div class="pill"><b>핵심 개념</b><br>인공신경망, 뉴런, 가중치, 손실함수, 역전파</div><div class="pill"><b>목표</b><br>신경망이 데이터를 입력받아 예측하고, 오차를 줄이며 학습하는 원리 이해</div><div class="pill"><b>탐구 질문</b><br>컴퓨터는 어떻게 숫자 이미지를 보고 0~9를 구분할까?</div><div class="pill"><b>수업 산출물</b><br>퀴즈 풀이 결과 및 상세 풀이 TXT 저장</div></div>
+<table><tr><th>단계</th><th>교수·학습 활동</th><th>평가 관점</th></tr><tr><td>도입</td><td>머신러닝과 딥러닝의 차이를 이미지 분류 사례로 비교</td><td>딥러닝이 신경망 기반 학습임을 설명</td></tr><tr><td>개념 형성</td><td>뉴런, 가중치, 활성화, 손실함수, 역전파 개념 정리</td><td>각 용어의 역할 구분</td></tr><tr><td>실습</td><td>MNIST 손글씨 숫자 인식 코드 구조 분석</td><td>입력층·은닉층·출력층의 흐름 이해</td></tr><tr><td>정리</td><td>학습 결과가 좋아지는 이유를 손실 감소 관점에서 설명</td><td>오차 수정 과정 설명</td></tr></table></section>
+<section class="card" id="concept"><h2>개념 상세설명</h2>
+<p><span class="tag">인공신경망</span> 사람의 뇌 신경망에서 아이디어를 얻은 계산 구조입니다. 입력값을 받아 여러 층을 거치며 특징을 추출하고 결과를 예측합니다.</p>
+<p><span class="tag">뉴런</span> 입력값에 가중치를 곱하고 더한 뒤 활성화 함수를 적용하여 다음 층으로 값을 전달하는 작은 계산 단위입니다.</p>
+<p><span class="tag">가중치</span> 입력값이 결과에 얼마나 영향을 주는지를 나타내는 숫자입니다. 학습은 결국 좋은 가중치를 찾는 과정입니다.</p>
+<p><span class="tag">손실함수</span> 모델의 예측값과 실제 정답 사이의 차이를 숫자로 표현합니다. 손실이 작을수록 예측이 정확합니다.</p>
+<p><span class="tag">역전파</span> 출력에서 발생한 오차를 뒤쪽 층에서 앞쪽 층으로 전달하며 가중치를 수정하는 방법입니다.</p>
+<p><span class="tag">TensorFlow·PyTorch</span> 신경망 모델을 만들고 학습시키기 위한 대표적인 딥러닝 라이브러리입니다.</p></section>
+<section class="card" id="code"><h2>개념 예시 코드</h2>
+<h3>1. 아주 단순한 뉴런 계산</h3><div class="code">x = 2
+weight = 0.5
+bias = 1
+output = x * weight + bias
+print(output)  # 2.0</div>
+<h3>2. 손실 계산</h3><div class="code">real = 10
+pred = 7
+loss = (real - pred) ** 2
+print(loss)  # 9</div>
+<h3>3. TensorFlow MNIST 구조 예시</h3><div class="code">import tensorflow as tf
+
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+x_train = x_train / 255.0
+x_test = x_test / 255.0
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Flatten(input_shape=(28, 28)),
+    tf.keras.layers.Dense(128, activation='relu'),
+    tf.keras.layers.Dense(10, activation='softmax')
+])
+
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+model.fit(x_train, y_train, epochs=3)
+print(model.evaluate(x_test, y_test))</div>
+<h3>4. PyTorch 신경망 구조 예시</h3><div class="code">import torch
+import torch.nn as nn
+
+model = nn.Sequential(
+    nn.Linear(784, 128),
+    nn.ReLU(),
+    nn.Linear(128, 10)
+)
+
+sample = torch.randn(1, 784)
+output = model(sample)
+print(output.shape)  # torch.Size([1, 10])</div></section>
+<section class="card" id="ox"><h2>OX 퀴즈 10개</h2><div id="oxBox"></div></section>
+<section class="card" id="mc"><h2>5지선다형 7개</h2><div id="mcBox"></div></section>
+<section class="card" id="written"><h2>코드 서술형 3개</h2><div id="wrBox"></div></section>
+<section class="card" id="result"><h2>채점·TXT 저장</h2><p>학번과 이름을 입력한 뒤 채점하세요. 서술형은 핵심어 포함 여부로 자동 채점됩니다.</p><input id="studentId" type="text" placeholder="학번"><input id="studentName" type="text" placeholder="이름"><br><button onclick="gradeAll()">채점하기</button><button onclick="downloadTxt()">TXT 저장</button><div id="score" class="scorebox">아직 채점하지 않았습니다.</div><div id="detail"></div></section>
+</main></div>
+<script>
+const ox=[
+['딥러닝은 인공신경망을 이용한 머신러닝 방법 중 하나이다.','O','딥러닝은 여러 층의 신경망을 이용해 데이터의 특징을 학습하는 방법입니다.'],
+['가중치는 학습 중에 전혀 변하지 않는 고정값이다.','X','가중치는 손실을 줄이기 위해 학습 과정에서 계속 수정됩니다.'],
+['손실함수는 예측값과 실제값의 차이를 수치화한다.','O','손실함수는 모델이 얼마나 틀렸는지 숫자로 나타냅니다.'],
+['역전파는 오차 정보를 이용하여 가중치를 수정하는 과정이다.','O','역전파는 출력층의 오차를 앞쪽 층으로 전달하며 가중치를 조정합니다.'],
+['MNIST는 주로 손글씨 숫자 인식 실습에 사용된다.','O','MNIST는 0부터 9까지의 손글씨 숫자 이미지 데이터셋입니다.'],
+['출력층의 뉴런 수는 분류하려는 클래스 수와 관련이 없다.','X','10개 숫자를 분류한다면 출력층은 보통 10개 뉴런을 가집니다.'],
+['활성화 함수는 신경망에 비선형성을 부여한다.','O','ReLU 같은 활성화 함수는 복잡한 패턴 학습을 가능하게 합니다.'],
+['TensorFlow와 PyTorch는 딥러닝 모델 구현에 사용되는 라이브러리이다.','O','두 라이브러리 모두 신경망 설계와 학습에 널리 사용됩니다.'],
+['학습 횟수인 epoch는 데이터를 한 번도 사용하지 않는다는 뜻이다.','X','epoch는 전체 학습 데이터를 한 번 학습에 사용하는 단위입니다.'],
+['이미지 데이터는 보통 픽셀값이라는 숫자 데이터로 표현된다.','O','컴퓨터는 이미지를 색상이나 밝기를 나타내는 숫자 배열로 처리합니다.']
+];
+const mc=[
+['딥러닝에서 학습의 핵심 목적은?', ['파일 이름 바꾸기','좋은 가중치 찾기','프린터 연결','화면 밝기 조절','키보드 입력 막기'],1,'학습은 손실을 줄이는 방향으로 가중치를 조정하는 과정입니다.'],
+['MNIST 데이터셋의 대표 용도는?', ['날씨 예보','손글씨 숫자 인식','음악 작곡','주식 거래','문서 압축'],1,'MNIST는 0~9 손글씨 숫자 이미지 분류 실습에 자주 사용됩니다.'],
+['손실함수의 역할로 가장 알맞은 것은?', ['데이터 삭제','오차 측정','파일 저장','컴퓨터 종료','마우스 이동'],1,'손실함수는 예측값과 실제값의 차이를 계산합니다.'],
+['역전파에 대한 설명으로 옳은 것은?', ['오차를 이용해 가중치를 조정한다','이미지를 흑백으로만 바꾼다','학습을 중지한다','데이터를 무작위로 삭제한다','출력만 예쁘게 꾸민다'],0,'역전파는 오차를 거꾸로 전달해 각 층의 가중치를 수정합니다.'],
+['이미지 분류에서 출력층 뉴런 수를 정할 때 가장 관련 깊은 것은?', ['모니터 크기','분류할 클래스 수','컴퓨터 색상','파일 확장자','키보드 배열'],1,'분류 대상이 10종류라면 출력층도 보통 10개 노드를 사용합니다.'],
+['ReLU와 같은 활성화 함수가 필요한 이유는?', ['비선형 패턴 학습','파일 압축','인터넷 연결','문서 번역','데이터베이스 삭제'],0,'활성화 함수가 있어야 복잡한 비선형 관계를 학습할 수 있습니다.'],
+['PyTorch에서 신경망 층을 만들 때 자주 쓰는 모듈은?', ['torch.nn','os.path','random.choice','csv.writer','time.sleep'],0,'torch.nn은 Linear, ReLU 등 신경망 구성 요소를 제공합니다.']
+];
+const wr=[
+{title:'빈칸 문제', code:'x = 3\nweight = 2\nbias = 1\noutput = x * ______ + bias\nprint(output)', ask:'출력 결과가 7이 되도록 빈칸에 들어갈 코드를 쓰시오.', keys:['weight'], exp:'x * weight + bias = 3 * 2 + 1 = 7입니다.'},
+{title:'빈줄 문제', code:'real = 5\npred = 2\n# 빈줄: 제곱 오차를 loss에 저장\nprint(loss)', ask:'제곱 오차를 계산하는 빈줄 코드를 쓰시오.', keys:['loss','real','pred','**'], exp:'loss = (real - pred) ** 2 형태로 작성하면 제곱 오차 9가 계산됩니다.'},
+{title:'출력 결과 문제', code:'classes = ["고양이", "강아지", "새"]\nprint(len(classes))', ask:'출력 결과를 쓰고, 딥러닝 분류 문제에서 이 값이 의미하는 바를 설명하시오.', keys:['3','클래스','출력층'], exp:'출력은 3입니다. 세 가지 클래스를 분류하므로 출력층 뉴런 수도 3개로 설계할 수 있습니다.'}
+];
+function render(){
+ document.getElementById('oxBox').innerHTML=ox.map((q,i)=>`<div class='q' id='oxq${i}'><b>OX ${i+1}.</b> ${q[0]}<br><label><input name='ox${i}' type='radio' value='O'> O</label> <label><input name='ox${i}' type='radio' value='X'> X</label><div class='explain'>정답: ${q[1]}<br>${q[2]}</div></div>`).join('');
+ document.getElementById('mcBox').innerHTML=mc.map((q,i)=>`<div class='q' id='mcq${i}'><b>객관식 ${i+1}.</b> ${q[0]}<br>${q[1].map((c,j)=>`<label><input name='mc${i}' type='radio' value='${j}'> ${j+1}. ${c}</label><br>`).join('')}<div class='explain'>정답: ${q[2]+1}번<br>${q[3]}</div></div>`).join('');
+ document.getElementById('wrBox').innerHTML=wr.map((q,i)=>`<div class='q' id='wrq${i}'><b>서술형 ${i+1}. ${q.title}</b><div class='code'>${q.code}</div><p>${q.ask}</p><textarea class='answer' id='wr${i}'></textarea><div class='explain'>예시 답안: ${q.exp}</div></div>`).join('');
+}
+let last='';
+function gradeAll(){let score=0,total=20,lines=[];
+ ox.forEach((q,i)=>{let v=document.querySelector(`input[name=ox${i}]:checked`);let box=document.getElementById('oxq'+i);box.classList.add('show');let ok=v&&v.value===q[1];box.classList.toggle('correct',ok);box.classList.toggle('wrong',!ok);if(ok)score++;lines.push(`OX ${i+1}: ${v?v.value:'미응답'} / 정답 ${q[1]} / ${ok?'정답':'오답'} / ${q[2]}`)});
+ mc.forEach((q,i)=>{let v=document.querySelector(`input[name=mc${i}]:checked`);let box=document.getElementById('mcq'+i);box.classList.add('show');let ok=v&&Number(v.value)===q[2];box.classList.toggle('correct',ok);box.classList.toggle('wrong',!ok);if(ok)score++;lines.push(`객관식 ${i+1}: ${v?Number(v.value)+1:'미응답'} / 정답 ${q[2]+1} / ${ok?'정답':'오답'} / ${q[3]}`)});
+ wr.forEach((q,i)=>{let ans=document.getElementById('wr'+i).value.trim();let low=ans.toLowerCase();let ok=q.keys.every(k=>low.includes(String(k).toLowerCase()));let box=document.getElementById('wrq'+i);box.classList.add('show');box.classList.toggle('correct',ok);box.classList.toggle('wrong',!ok);if(ok)score++;lines.push(`서술형 ${i+1}: ${ans||'미응답'} / ${ok?'정답':'부분 또는 오답'} / ${q.exp}`)});
+ const now=new Date();const sid=document.getElementById('studentId').value||'학번미입력';const name=document.getElementById('studentName').value||'이름미입력';
+ document.getElementById('score').innerText=`${sid} ${name} 점수: ${score} / ${total}점`;
+ last=`AI 6단계 딥러닝 기초 평가 결과\n학번: ${sid}\n이름: ${name}\n점수: ${score}/${total}\n응시시각: ${now.toLocaleString()}\n\n[상세 풀이 및 정오답]\n`+lines.join('\n');
+ document.getElementById('detail').innerHTML='<pre class="code">'+last.replaceAll('<','&lt;')+'</pre>';
+}
+function downloadTxt(){if(!last)gradeAll();const sid=document.getElementById('studentId').value||'학번';const name=document.getElementById('studentName').value||'이름';const now=new Date();const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'_'+String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0');const blob=new Blob([last],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${sid}_${name}_6단원_점수_응시시각_${stamp}.txt`;a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>

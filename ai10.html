@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>AI 10단계 AI 심화 연구 윤리 학습평가</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Malgun Gothic',Arial,sans-serif;margin:0;background:#f7f7fb;color:#1f2937}
+header{background:linear-gradient(135deg,#7f1d1d,#1e1b4b);color:white;padding:30px;text-align:center}
+.container{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{background:#111827;color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+nav a{display:block;color:white;text-decoration:none;padding:10px 12px;margin:7px 0;border-radius:10px;background:#1f2937}
+nav a:hover{background:#7f1d1d}
+main{padding:26px;max-width:1200px}
+section{background:white;margin-bottom:24px;padding:24px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+h2{color:#7f1d1d;border-left:8px solid #dc2626;padding-left:12px}
+h3{color:#312e81}
+.code{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:12px;white-space:pre-wrap;font-family:Consolas,monospace;line-height:1.5}
+.tip{background:#fff7ed;border-left:6px solid #f97316;padding:14px;border-radius:10px}
+.question{border:1px solid #ddd;border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}
+button{background:#7f1d1d;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin:6px}
+button:hover{background:#991b1b}
+input[type=text]{padding:10px;border:1px solid #bbb;border-radius:8px;margin:5px;width:220px}
+textarea{width:100%;min-height:90px;border:1px solid #bbb;border-radius:10px;padding:10px}
+.resultBox{background:#fefce8;border:2px solid #facc15;border-radius:14px;padding:18px;margin-top:18px}
+.explain{display:none;background:#f0fdf4;border-left:5px solid #22c55e;padding:12px;border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}
+th{background:#fee2e2}
+.badge{display:inline-block;background:#ede9fe;color:#312e81;border-radius:999px;padding:4px 10px;margin:3px;font-weight:bold}
+@media(max-width:800px){.container{grid-template-columns:1fr}nav{height:auto;position:relative}}
+</style>
+</head>
+<body>
+<header>
+<h1>10단계. AI 심화·연구·윤리</h1>
+<p>LLM · 강화학습 · 멀티모달 AI · 최적화 · AI 반도체 · XAI · 공정성 · 안전성</p>
+</header>
+
+<div class="container">
+<nav>
+<a href="#plan">학습 지도안</a>
+<a href="#concept">개념 상세 설명</a>
+<a href="#code">예시 코드</a>
+<a href="#quiz">평가 문항</a>
+<a href="#result">채점 및 저장</a>
+</nav>
+
+<main>
+<section id="plan">
+<h2>개념기반 목표지향 학습 지도안</h2>
+<table>
+<tr><th>구분</th><th>내용</th></tr>
+<tr><td>핵심 개념</td><td>AI 심화 단계는 모델 성능 향상뿐 아니라 설명 가능성, 편향 제거, 개인정보 보호, 저작권, 공정성, 안전성을 함께 고려하는 연구·개발 단계이다.</td></tr>
+<tr><td>핵심 질문</td><td>AI를 더 강력하게 만드는 것과 더 안전하고 공정하게 만드는 것은 어떻게 함께 달성할 수 있을까?</td></tr>
+<tr><td>학습 목표</td><td>LLM, 강화학습, 멀티모달 AI, 최적화, AI 반도체, XAI, AI 윤리의 의미를 설명하고 연구·개발 관점에서 문제를 분석한다.</td></tr>
+<tr><td>도입</td><td>성능이 높은 AI가 항상 좋은 AI인지 토론하고, 오류·편향·저작권·개인정보 사례를 살펴본다.</td></tr>
+<tr><td>전개</td><td>심화 기술의 구조를 학습한 뒤 모델 평가 지표, 편향 점검, 설명 가능한 AI, 안전성 점검 코드를 분석한다.</td></tr>
+<tr><td>실습</td><td>간단한 정확도 계산, 편향 점검, 규칙 기반 안전 필터, 설명 가능한 예측 근거 출력 예제를 실습한다.</td></tr>
+<tr><td>정리</td><td>연구자는 모델의 성능뿐 아니라 사회적 영향, 책임, 법적·윤리적 기준을 함께 고려해야 함을 정리한다.</td></tr>
+<tr><td>평가</td><td>OX 10문항, 5지선다형 7문항, 코드 서술형 3문항으로 심화 개념과 윤리적 판단 능력을 평가한다.</td></tr>
+</table>
+</section>
+
+<section id="concept">
+<h2>개념 상세 설명</h2>
+<h3>1. 대규모 언어모델(LLM)</h3>
+<p>LLM은 방대한 텍스트를 학습하여 질문 답변, 요약, 번역, 코드 작성 등을 수행하는 언어 모델이다. 연구 단계에서는 모델 크기, 데이터 품질, 추론 속도, 안전성, 환각 감소가 중요하다.</p>
+
+<h3>2. 강화학습</h3>
+<p>강화학습은 에이전트가 환경에서 행동을 선택하고 보상을 받으며 더 좋은 전략을 학습하는 방식이다. 게임 AI, 로봇 제어, 추천 시스템 최적화 등에 활용된다.</p>
+
+<h3>3. 멀티모달 AI</h3>
+<p>멀티모달 AI는 텍스트, 이미지, 음성, 영상 등 여러 종류의 데이터를 함께 이해하고 생성하는 AI이다. 예를 들어 이미지를 보고 설명하거나, 음성 질문에 답하는 시스템이 여기에 속한다.</p>
+
+<h3>4. AI 최적화와 AI 반도체</h3>
+<p>AI 모델은 계산량이 크기 때문에 빠르고 효율적인 연산이 중요하다. 양자화, 가지치기, 지식 증류 같은 최적화 기법과 GPU, TPU, NPU 같은 AI 반도체가 활용된다.</p>
+
+<h3>5. 설명 가능한 AI(XAI)</h3>
+<p>XAI는 AI가 왜 그런 판단을 했는지 사람이 이해할 수 있게 설명하는 기술이다. 의료, 금융, 교육처럼 판단 근거가 중요한 분야에서 특히 필요하다.</p>
+
+<h3>6. AI 윤리와 안전성</h3>
+<p>AI 윤리는 개인정보 보호, 저작권, 편향 제거, 공정성, 책임성, 안전성을 포함한다. 연구자는 “할 수 있는가?”뿐 아니라 “해도 되는가?”를 함께 질문해야 한다.</p>
+<div class="tip">핵심 정리: 좋은 AI = 높은 성능 + 설명 가능성 + 공정성 + 안전성 + 책임 있는 활용</div>
+<p><span class="badge">성능 향상</span><span class="badge">편향 제거</span><span class="badge">XAI</span><span class="badge">개인정보 보호</span><span class="badge">저작권</span><span class="badge">공정성</span><span class="badge">AI 안전성</span></p>
+</section>
+
+<section id="code">
+<h2>개념 예시 코드</h2>
+
+<h3>예시 1. 모델 성능 평가: 정확도 계산</h3>
+<div class="code">y_true = ["합격", "불합격", "합격", "합격"]
+y_pred = ["합격", "불합격", "불합격", "합격"]
+
+correct = 0
+for t, p in zip(y_true, y_pred):
+    if t == p:
+        correct += 1
+
+accuracy = correct / len(y_true)
+print("정확도:", accuracy)</div>
+
+<h3>예시 2. 편향 점검: 집단별 합격률 비교</h3>
+<div class="code">data = [
+    {"group": "A", "result": "합격"},
+    {"group": "A", "result": "합격"},
+    {"group": "B", "result": "불합격"},
+    {"group": "B", "result": "합격"}
+]
+
+groups = {"A": [], "B": []}
+
+for row in data:
+    groups[row["group"]].append(row["result"])
+
+for group, results in groups.items():
+    rate = results.count("합격") / len(results)
+    print(group, "합격률:", rate)</div>
+
+<h3>예시 3. 설명 가능한 AI 흉내 내기</h3>
+<div class="code">score = 85
+attendance = 95
+
+if score >= 80 and attendance >= 90:
+    prediction = "우수"
+    reason = "점수가 80 이상이고 출석률이 90 이상이기 때문입니다."
+else:
+    prediction = "보완 필요"
+    reason = "점수 또는 출석률 기준을 만족하지 못했기 때문입니다."
+
+print("예측:", prediction)
+print("근거:", reason)</div>
+
+<h3>예시 4. 안전성 필터의 기초</h3>
+<div class="code">user_input = "개인정보를 공개해 주세요"
+blocked_words = ["개인정보", "비밀번호", "주민번호"]
+
+safe = True
+for word in blocked_words:
+    if word in user_input:
+        safe = False
+
+if safe:
+    print("응답 생성 가능")
+else:
+    print("안전상 응답을 제한합니다.")</div>
+</section>
+
+<section id="quiz">
+<h2>평가 문항</h2>
+<p>학번과 이름을 입력한 뒤 모든 문항을 풀고 채점하세요.</p>
+<label>학번 <input type="text" id="studentId" placeholder="예: 1100"></label>
+<label>이름 <input type="text" id="studentName" placeholder="예: 인수샘"></label>
+
+<h3>Ⅰ. OX 퀴즈 10문항</h3>
+<div id="oxArea"></div>
+
+<h3>Ⅱ. 5지선다형 7문항</h3>
+<div id="mcArea"></div>
+
+<h3>Ⅲ. 코드 서술형 3문항</h3>
+<div id="shortArea"></div>
+</section>
+
+<section id="result">
+<h2>채점 및 TXT 저장</h2>
+<button onclick="grade()">채점하기</button>
+<button onclick="downloadTxt()">학번_이름_10단원_점수_응시시각.txt 저장</button>
+<button onclick="showAllExplanations()">상세 풀이 모두 보기</button>
+<div id="scoreBox" class="resultBox">아직 채점하지 않았습니다.</div>
+</section>
+</main>
+</div>
+
+<script>
+const oxQuestions = [
+ {q:"AI 심화 연구에서는 성능뿐 아니라 윤리와 안전성도 중요하다.", a:"O", e:"전문가 수준 AI 연구는 정확도, 효율, 설명 가능성, 공정성, 안전성을 함께 고려한다."},
+ {q:"LLM은 대규모 언어모델을 뜻한다.", a:"O", e:"LLM은 Large Language Model의 약자이다."},
+ {q:"강화학습은 보상을 통해 더 좋은 행동 전략을 학습한다.", a:"O", e:"강화학습은 에이전트가 행동 후 보상을 받으며 정책을 개선하는 방식이다."},
+ {q:"멀티모달 AI는 텍스트만 처리하고 이미지는 처리하지 못한다.", a:"X", e:"멀티모달 AI는 텍스트, 이미지, 음성, 영상 등 여러 데이터 형태를 함께 처리한다."},
+ {q:"XAI는 AI 판단의 이유를 설명하려는 분야이다.", a:"O", e:"XAI는 설명 가능한 AI로, 예측 근거를 사람이 이해하도록 돕는다."},
+ {q:"AI 반도체는 AI 연산을 빠르고 효율적으로 수행하는 데 도움을 준다.", a:"O", e:"GPU, TPU, NPU 등은 대규모 AI 연산을 가속한다."},
+ {q:"개인정보 보호는 AI 윤리와 관련이 없다.", a:"X", e:"개인정보 보호는 AI 윤리에서 매우 중요한 요소이다."},
+ {q:"모델이 특정 집단에 불리하게 작동할 수 있으므로 편향 점검이 필요하다.", a:"O", e:"데이터와 모델은 편향을 포함할 수 있어 집단별 성능과 결과를 점검해야 한다."},
+ {q:"저작권이 있는 데이터를 사용할 때는 법적·윤리적 검토가 필요하다.", a:"O", e:"학습 데이터와 생성 결과에는 저작권 문제가 발생할 수 있다."},
+ {q:"AI 안전성은 모델이 해로운 결과를 만들지 않도록 관리하는 문제와 관련된다.", a:"O", e:"AI 안전성은 오작동, 악용, 위험한 응답, 통제 문제를 다룬다."}
+];
+
+const mcQuestions = [
+ {q:"다음 중 AI 심화 연구 주제로 가장 알맞은 것은?", opts:["편향 제거","책상 정리","모니터 닦기","마우스 색 선택","종이 접기"], a:0, e:"편향 제거는 공정한 AI를 위한 중요한 연구 주제이다."},
+ {q:"강화학습의 핵심 요소로 가장 알맞은 것은?", opts:["보상","글꼴","종이","마우스패드","전원 버튼"], a:0, e:"강화학습은 행동에 대한 보상을 통해 전략을 개선한다."},
+ {q:"멀티모달 AI의 예로 가장 알맞은 것은?", opts:["이미지를 보고 설명하는 AI","숫자만 더하는 계산기","종이를 자르는 기계","전등 스위치","키보드 덮개"], a:0, e:"이미지와 언어를 함께 처리하면 멀티모달 AI에 해당한다."},
+ {q:"XAI의 목적은?", opts:["AI 판단 근거 설명","인터넷 차단","화면 밝기 증가","하드디스크 삭제","프린터 잉크 교체"], a:0, e:"XAI는 사람이 AI의 판단 이유를 이해하도록 돕는다."},
+ {q:"AI 최적화 기법으로 볼 수 있는 것은?", opts:["양자화","책상 이동","전원 차단","종이 인쇄","키보드 청소"], a:0, e:"양자화는 모델을 더 작고 빠르게 만들기 위한 최적화 기법 중 하나이다."},
+ {q:"AI 윤리에서 중요하게 다루는 주제가 아닌 것은?", opts:["개인정보 보호","공정성","저작권","안전성","케이블 색깔"], a:4, e:"케이블 색깔은 일반적인 AI 윤리 핵심 주제가 아니다."},
+ {q:"공정한 AI 개발을 위해 필요한 태도는?", opts:["집단별 결과 차이를 점검한다","오류를 숨긴다","편향을 무시한다","개인정보를 공개한다","출처를 확인하지 않는다"], a:0, e:"공정성 확보를 위해 집단별 성능과 결과 차이를 분석해야 한다."}
+];
+
+const shortQuestions = [
+ {q:`다음 코드의 출력 결과를 쓰세요.\n\ny_true = ["합격", "불합격", "합격", "합격"]\ny_pred = ["합격", "불합격", "불합격", "합격"]\ncorrect = 0\nfor t, p in zip(y_true, y_pred):\n    if t == p:\n        correct += 1\naccuracy = correct / len(y_true)\nprint("정확도:", accuracy)`, keywords:["정확도","0.75"], e:"4개 중 3개가 일치하므로 정확도는 3/4 = 0.75이다."},
+ {q:`다음 코드의 빈칸을 채우세요.\n\nblocked_words = ["개인정보", "비밀번호", "주민번호"]\nuser_input = "비밀번호를 알려 주세요"\nsafe = True\nfor word in blocked_words:\n    if word in user_input:\n        safe = ______\nprint(safe)`, keywords:["False"], e:"금지어가 입력에 포함되면 안전하지 않으므로 safe를 False로 바꾼다."},
+ {q:`다음 코드에서 빈 줄에 들어갈 조건문을 쓰세요.\n\nscore = 85\nattendance = 95\n# 빈 줄\n    print("우수")\nelse:\n    print("보완 필요")`, keywords:["if","score",">=","80","attendance",">=","90","and"], e:"예: if score >= 80 and attendance >= 90: 처럼 두 조건을 모두 만족해야 우수로 판단할 수 있다."}
+];
+
+function makeQuiz(){
+ let oxHtml="";
+ oxQuestions.forEach((it,i)=>{
+  oxHtml += `<div class="question"><b>OX ${i+1}.</b> ${it.q}<br>
+  <label><input type="radio" name="ox${i}" value="O"> O</label>
+  <label><input type="radio" name="ox${i}" value="X"> X</label>
+  <div class="explain" id="ex_ox${i}">정답: ${it.a}<br>${it.e}</div></div>`;
+ });
+ document.getElementById("oxArea").innerHTML=oxHtml;
+
+ let mcHtml="";
+ mcQuestions.forEach((it,i)=>{
+  mcHtml += `<div class="question"><b>객관식 ${i+1}.</b> ${it.q}<br>`;
+  it.opts.forEach((op,j)=>{
+   mcHtml += `<label><input type="radio" name="mc${i}" value="${j}"> ${j+1}. ${op}</label><br>`;
+  });
+  mcHtml += `<div class="explain" id="ex_mc${i}">정답: ${it.a+1}번<br>${it.e}</div></div>`;
+ });
+ document.getElementById("mcArea").innerHTML=mcHtml;
+
+ let shHtml="";
+ shortQuestions.forEach((it,i)=>{
+  shHtml += `<div class="question"><b>서술형 ${i+1}.</b><div class="code">${it.q}</div>
+  <textarea id="sh${i}" placeholder="답안을 입력하세요."></textarea>
+  <div class="explain" id="ex_sh${i}">채점 기준 핵심어: ${it.keywords.join(", ")}<br>${it.e}</div></div>`;
+ });
+ document.getElementById("shortArea").innerHTML=shHtml;
+}
+
+let lastReport = "";
+
+function grade(){
+ let score=0, total=0, detail=[];
+ oxQuestions.forEach((it,i)=>{
+  total+=5;
+  let v=document.querySelector(`input[name="ox${i}"]:checked`);
+  let ok=v && v.value===it.a;
+  if(ok) score+=5;
+  detail.push(`OX ${i+1}: ${v?v.value:"미응답"} / 정답 ${it.a} / ${ok?"정답":"오답"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_ox${i}`).style.display="block";
+ });
+ mcQuestions.forEach((it,i)=>{
+  total+=5;
+  let v=document.querySelector(`input[name="mc${i}"]:checked`);
+  let ok=v && Number(v.value)===it.a;
+  if(ok) score+=5;
+  detail.push(`객관식 ${i+1}: ${v?Number(v.value)+1:"미응답"} / 정답 ${it.a+1} / ${ok?"정답":"오답"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_mc${i}`).style.display="block";
+ });
+ shortQuestions.forEach((it,i)=>{
+  total+=10;
+  let ans=document.getElementById(`sh${i}`).value.trim();
+  let hit=it.keywords.filter(k=>ans.includes(k)).length;
+  let ok=hit>=Math.ceil(it.keywords.length*0.6);
+  if(ok) score+=10;
+  detail.push(`서술형 ${i+1}: ${ans||"미응답"} / ${ok?"정답 처리":"오답 또는 부분 보완 필요"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_sh${i}`).style.display="block";
+ });
+ const sid=document.getElementById("studentId").value.trim()||"학번미입력";
+ const name=document.getElementById("studentName").value.trim()||"이름미입력";
+ const now=new Date();
+ const time=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+":"+String(now.getSeconds()).padStart(2,"0");
+ lastReport=`학번: ${sid}\n이름: ${name}\n단원: 10단원 AI 심화·연구·윤리\n점수: ${score}/${total}\n응시시각: ${time}\n\n[상세 채점 및 풀이]\n`+detail.join("\n");
+ document.getElementById("scoreBox").innerHTML=`<h3>점수: ${score} / ${total}</h3><p>응시자: ${sid} ${name}</p><p>상세 풀이가 각 문항 아래에 표시되었습니다.</p>`;
+}
+
+function downloadTxt(){
+ if(!lastReport) grade();
+ const sid=document.getElementById("studentId").value.trim()||"학번";
+ const name=document.getElementById("studentName").value.trim()||"이름";
+ const now=new Date();
+ const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"_"+String(now.getHours()).padStart(2,"0")+String(now.getMinutes()).padStart(2,"0")+String(now.getSeconds()).padStart(2,"0");
+ const filename=`${sid}_${name}_10단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function showAllExplanations(){
+ document.querySelectorAll(".explain").forEach(x=>x.style.display="block");
+}
+
+makeQuiz();
+</script>
+</body>
+</html>

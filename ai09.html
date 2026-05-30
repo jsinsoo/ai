@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>AI 9단계 AI 서비스 개발과 배포 학습평가</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Malgun Gothic',Arial,sans-serif;margin:0;background:#f3f8fb;color:#1f2937}
+header{background:linear-gradient(135deg,#075985,#0f766e);color:white;padding:30px;text-align:center}
+.container{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav{background:#0f172a;color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+nav a{display:block;color:white;text-decoration:none;padding:10px 12px;margin:7px 0;border-radius:10px;background:#1e293b}
+nav a:hover{background:#0f766e}
+main{padding:26px;max-width:1200px}
+section{background:white;margin-bottom:24px;padding:24px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+h2{color:#0f766e;border-left:8px solid #14b8a6;padding-left:12px}
+h3{color:#164e63}
+.code{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:12px;white-space:pre-wrap;font-family:Consolas,monospace;line-height:1.5}
+.tip{background:#ecfeff;border-left:6px solid #06b6d4;padding:14px;border-radius:10px}
+.question{border:1px solid #ddd;border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}
+button{background:#0f766e;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin:6px}
+button:hover{background:#115e59}
+input[type=text]{padding:10px;border:1px solid #bbb;border-radius:8px;margin:5px;width:220px}
+textarea{width:100%;min-height:90px;border:1px solid #bbb;border-radius:10px;padding:10px}
+.resultBox{background:#fefce8;border:2px solid #facc15;border-radius:14px;padding:18px;margin-top:18px}
+.explain{display:none;background:#f0fdf4;border-left:5px solid #22c55e;padding:12px;border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}
+th{background:#ccfbf1}
+.badge{display:inline-block;background:#d1fae5;color:#065f46;border-radius:999px;padding:4px 10px;margin:3px;font-weight:bold}
+@media(max-width:800px){.container{grid-template-columns:1fr}nav{height:auto;position:relative}}
+</style>
+</head>
+<body>
+<header>
+<h1>9단계. AI 서비스 개발과 배포</h1>
+<p>AI 모델 → API → 웹앱 → 데이터베이스 → 클라우드 배포</p>
+</header>
+
+<div class="container">
+<nav>
+<a href="#plan">학습 지도안</a>
+<a href="#concept">개념 상세 설명</a>
+<a href="#code">예시 코드</a>
+<a href="#quiz">평가 문항</a>
+<a href="#result">채점 및 저장</a>
+</nav>
+
+<main>
+<section id="plan">
+<h2>개념기반 목표지향 학습 지도안</h2>
+<table>
+<tr><th>구분</th><th>내용</th></tr>
+<tr><td>핵심 개념</td><td>AI 서비스 개발은 학습된 모델을 실제 사용자가 이용할 수 있도록 웹, 앱, API, 데이터베이스, 클라우드와 연결하는 과정이다.</td></tr>
+<tr><td>핵심 질문</td><td>AI 모델의 예측 결과를 사용자가 웹에서 입력하고 확인하려면 어떤 구조가 필요한가?</td></tr>
+<tr><td>학습 목표</td><td>AI 모델을 API나 웹앱으로 연결하는 구조를 설명하고, Flask·FastAPI·Streamlit의 활용 차이를 이해한다.</td></tr>
+<tr><td>도입</td><td>챗봇, 이미지 판별 사이트, 추천 서비스가 단순 모델 파일만으로 동작하지 않는 이유를 질문한다.</td></tr>
+<tr><td>전개</td><td>웹/앱 연동, API 요청과 응답, 데이터베이스 저장, 클라우드 배포, 서비스 유지 관리 흐름을 학습한다.</td></tr>
+<tr><td>실습</td><td>간단한 예측 함수 만들기, Flask API 만들기, Streamlit 화면 구성하기, 입력값과 예측 결과 저장하기를 실습한다.</td></tr>
+<tr><td>정리</td><td>AI 서비스는 모델 정확도뿐 아니라 사용자 입력, 응답 속도, 보안, 개인정보, 장애 대응이 중요함을 정리한다.</td></tr>
+<tr><td>평가</td><td>OX 10문항, 5지선다형 7문항, 코드 서술형 3문항으로 AI 서비스 개발 구조와 코드 이해 능력을 평가한다.</td></tr>
+</table>
+</section>
+
+<section id="concept">
+<h2>개념 상세 설명</h2>
+<h3>1. AI 모델과 서비스의 차이</h3>
+<p>AI 모델은 입력 데이터를 받아 예측 결과를 내는 핵심 엔진이다. 그러나 사용자가 실제로 이용하려면 웹 화면, 입력창, 서버, API, 데이터베이스, 배포 환경이 필요하다.</p>
+<div class="tip">예: 이미지 분류 모델은 “고양이/강아지”를 예측하지만, 이미지 업로드 화면과 결과 출력 화면이 있어야 서비스가 된다.</div>
+
+<h3>2. API</h3>
+<p>API는 프로그램끼리 데이터를 주고받는 약속이다. 웹앱은 사용자의 입력을 서버 API로 보내고, 서버는 AI 모델 예측 결과를 JSON 같은 형식으로 돌려준다.</p>
+
+<h3>3. Flask, FastAPI, Streamlit</h3>
+<table>
+<tr><th>기술</th><th>특징</th><th>활용 예</th></tr>
+<tr><td>Flask</td><td>가볍고 단순한 Python 웹 프레임워크</td><td>간단한 챗봇 서버, 예측 API</td></tr>
+<tr><td>FastAPI</td><td>빠른 API 서버 제작에 적합하고 자동 문서 기능이 좋음</td><td>AI 추론 API, 여러 앱과 연동되는 서버</td></tr>
+<tr><td>Streamlit</td><td>Python 코드만으로 데이터 앱 화면을 빠르게 제작</td><td>AI 데모, 데이터 분석 대시보드</td></tr>
+</table>
+
+<h3>4. 데이터베이스</h3>
+<p>서비스에서는 사용자의 입력, 예측 결과, 피드백, 로그를 저장해야 할 수 있다. 이때 데이터베이스를 사용한다.</p>
+
+<h3>5. 클라우드 배포</h3>
+<p>내 컴퓨터에서만 동작하는 프로그램은 다른 사람이 접속할 수 없다. 클라우드에 배포하면 인터넷을 통해 여러 사용자가 서비스를 이용할 수 있다.</p>
+
+<h3>6. 서비스 개발 시 주의점</h3>
+<p><span class="badge">보안</span><span class="badge">개인정보 보호</span><span class="badge">응답 속도</span><span class="badge">모델 성능</span><span class="badge">오류 처리</span><span class="badge">사용자 경험</span></p>
+</section>
+
+<section id="code">
+<h2>개념 예시 코드</h2>
+
+<h3>예시 1. AI 모델 역할을 하는 간단한 예측 함수</h3>
+<div class="code">def predict_score(study_hours):
+    if study_hours >= 5:
+        return "합격 가능성이 높습니다."
+    else:
+        return "공부 시간을 더 늘려 보세요."
+
+result = predict_score(6)
+print(result)</div>
+
+<h3>예시 2. Flask로 간단한 AI 예측 API 만들기</h3>
+<div class="code">from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+def predict(text):
+    if "좋아" in text:
+        return "긍정"
+    else:
+        return "중립 또는 부정"
+
+@app.route("/predict", methods=["POST"])
+def predict_api():
+    data = request.get_json()
+    text = data["text"]
+    result = predict(text)
+    return jsonify({"result": result})
+
+app.run()</div>
+
+<h3>예시 3. Streamlit으로 AI 웹앱 화면 만들기</h3>
+<div class="code">import streamlit as st
+
+st.title("간단한 감정 분석 앱")
+
+text = st.text_input("문장을 입력하세요")
+
+if st.button("분석하기"):
+    if "행복" in text or "좋아" in text:
+        st.write("예측 결과: 긍정")
+    else:
+        st.write("예측 결과: 중립 또는 부정")</div>
+
+<h3>예시 4. FastAPI 기본 구조</h3>
+<div class="code">from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "AI 서비스 서버입니다."}
+
+@app.get("/predict")
+def predict(x: int):
+    if x >= 70:
+        return {"result": "통과"}
+    return {"result": "보완 필요"}</div>
+</section>
+
+<section id="quiz">
+<h2>평가 문항</h2>
+<p>학번과 이름을 입력한 뒤 모든 문항을 풀고 채점하세요.</p>
+<label>학번 <input type="text" id="studentId" placeholder="예: 1100"></label>
+<label>이름 <input type="text" id="studentName" placeholder="예: 인수샘"></label>
+
+<h3>Ⅰ. OX 퀴즈 10문항</h3>
+<div id="oxArea"></div>
+
+<h3>Ⅱ. 5지선다형 7문항</h3>
+<div id="mcArea"></div>
+
+<h3>Ⅲ. 코드 서술형 3문항</h3>
+<div id="shortArea"></div>
+</section>
+
+<section id="result">
+<h2>채점 및 TXT 저장</h2>
+<button onclick="grade()">채점하기</button>
+<button onclick="downloadTxt()">학번_이름_9단원_점수_응시시각.txt 저장</button>
+<button onclick="showAllExplanations()">상세 풀이 모두 보기</button>
+<div id="scoreBox" class="resultBox">아직 채점하지 않았습니다.</div>
+</section>
+</main>
+</div>
+
+<script>
+const oxQuestions = [
+ {q:"AI 서비스를 만들려면 모델뿐 아니라 사용자 화면과 서버 구조도 필요하다.", a:"O", e:"모델은 예측 엔진이고, 실제 서비스에는 웹/앱 화면, API, 서버, 배포 환경이 필요하다."},
+ {q:"API는 프로그램끼리 데이터를 주고받는 약속이라고 볼 수 있다.", a:"O", e:"API는 요청과 응답 형식을 정해 서로 다른 프로그램이 통신하게 해 준다."},
+ {q:"Flask는 Python 웹 프레임워크이다.", a:"O", e:"Flask는 간단한 웹 서버나 API를 만들 때 자주 쓰이는 Python 프레임워크이다."},
+ {q:"Streamlit은 AI 데모나 데이터 앱을 빠르게 만들 때 사용할 수 있다.", a:"O", e:"Streamlit은 Python 코드만으로 입력창, 버튼, 그래프 등 화면을 빠르게 만들 수 있다."},
+ {q:"클라우드 배포를 하지 않으면 인터넷 사용자가 내 서비스를 이용하기 어렵다.", a:"O", e:"개인 컴퓨터에서만 실행되는 프로그램은 외부 사용자가 접속하기 어렵다."},
+ {q:"데이터베이스는 서비스의 입력, 결과, 로그 등을 저장하는 데 사용할 수 있다.", a:"O", e:"서비스 운영에는 사용자 입력, 예측 결과, 피드백, 오류 기록 저장이 필요할 수 있다."},
+ {q:"FastAPI는 API 서버 제작에 사용할 수 없다.", a:"X", e:"FastAPI는 이름처럼 API 서버 제작에 적합한 Python 프레임워크이다."},
+ {q:"AI 서비스에서는 모델 정확도만 중요하고 보안은 고려하지 않아도 된다.", a:"X", e:"개인정보, 악성 입력, 인증, 권한 관리 등 보안 요소도 중요하다."},
+ {q:"JSON은 API 응답 형식으로 자주 사용된다.", a:"O", e:"웹 API는 결과를 JSON 형태로 주고받는 경우가 많다."},
+ {q:"사용자 입력 오류를 처리하지 않아도 서비스 품질에는 영향이 없다.", a:"X", e:"잘못된 입력, 빈 입력, 너무 큰 파일 등 오류 처리가 서비스 안정성에 중요하다."}
+];
+
+const mcQuestions = [
+ {q:"AI 모델을 실제 서비스로 만들 때 필요한 요소가 아닌 것은?", opts:["웹/앱 화면","API 서버","데이터베이스","클라우드 배포","종이 자석"], a:4, e:"종이 자석은 AI 서비스 개발 요소가 아니다."},
+ {q:"API의 설명으로 가장 알맞은 것은?", opts:["프로그램 간 데이터 통신 약속","키보드 종류","모니터 해상도","전원 장치","종이 문서"], a:0, e:"API는 요청과 응답 방식으로 프로그램 사이의 통신을 가능하게 한다."},
+ {q:"간단한 Python 웹 서버를 만들 때 사용할 수 있는 기술은?", opts:["Flask","Photoshop","Excel 셀 색상","마우스패드","스피커"], a:0, e:"Flask는 Python 기반 웹 프레임워크이다."},
+ {q:"AI 데모 화면을 가장 빠르게 만들기 좋은 도구는?", opts:["Streamlit","BIOS","압축 케이블","전원 버튼","프린터 잉크"], a:0, e:"Streamlit은 Python 코드만으로 웹앱 화면을 빠르게 만들 수 있다."},
+ {q:"FastAPI의 장점으로 가장 알맞은 것은?", opts:["API 서버 제작에 적합하다","그림판 전용 도구이다","인터넷 연결을 차단한다","Python 코드를 실행하지 않는다","모니터 밝기만 조절한다"], a:0, e:"FastAPI는 빠른 API 서버 제작과 자동 문서화에 장점이 있다."},
+ {q:"서비스에서 사용자 입력과 예측 결과를 저장하려면 주로 무엇을 사용하는가?", opts:["데이터베이스","마우스","전원선","스피커","키보드 받침대"], a:0, e:"데이터베이스는 입력, 결과, 로그, 피드백 등을 저장하는 데 사용된다."},
+ {q:"AI 서비스를 배포할 때 고려해야 할 사항으로 가장 적절한 것은?", opts:["보안과 개인정보 보호","종이 두께","책상 색깔","의자 높이만","마우스 색상"], a:0, e:"서비스 배포 시 보안, 개인정보, 속도, 장애 대응, 비용 등을 고려해야 한다."}
+];
+
+const shortQuestions = [
+ {q:`다음 코드의 출력 결과를 쓰세요.\n\ndef predict_score(study_hours):\n    if study_hours >= 5:\n        return "합격 가능성이 높습니다."\n    else:\n        return "공부 시간을 더 늘려 보세요."\n\nprint(predict_score(6))`, keywords:["합격","가능성","높"], e:"6은 5 이상이므로 if 조건이 참이 되어 '합격 가능성이 높습니다.'가 출력된다."},
+ {q:`다음 Flask 코드의 빈칸을 채우세요.\n\n@app.route("/predict", methods=["POST"])\ndef predict_api():\n    data = request.get_json()\n    result = "긍정"\n    return _______({"result": result})`, keywords:["jsonify"], e:"Flask에서 딕셔너리를 JSON 응답으로 보내기 위해 jsonify를 사용한다."},
+ {q:`다음 Streamlit 코드에서 빈 줄에 들어갈 버튼 조건문을 쓰세요.\n\nimport streamlit as st\ntext = st.text_input("문장을 입력하세요")\n# 빈 줄\n    st.write("분석을 시작합니다.")`, keywords:["if","st.button","분석"], e:"예: if st.button('분석하기'): 처럼 버튼이 눌렸을 때 아래 코드를 실행할 수 있다."}
+];
+
+function makeQuiz(){
+ let oxHtml="";
+ oxQuestions.forEach((it,i)=>{
+  oxHtml += `<div class="question"><b>OX ${i+1}.</b> ${it.q}<br>
+  <label><input type="radio" name="ox${i}" value="O"> O</label>
+  <label><input type="radio" name="ox${i}" value="X"> X</label>
+  <div class="explain" id="ex_ox${i}">정답: ${it.a}<br>${it.e}</div></div>`;
+ });
+ document.getElementById("oxArea").innerHTML=oxHtml;
+
+ let mcHtml="";
+ mcQuestions.forEach((it,i)=>{
+  mcHtml += `<div class="question"><b>객관식 ${i+1}.</b> ${it.q}<br>`;
+  it.opts.forEach((op,j)=>{
+   mcHtml += `<label><input type="radio" name="mc${i}" value="${j}"> ${j+1}. ${op}</label><br>`;
+  });
+  mcHtml += `<div class="explain" id="ex_mc${i}">정답: ${it.a+1}번<br>${it.e}</div></div>`;
+ });
+ document.getElementById("mcArea").innerHTML=mcHtml;
+
+ let shHtml="";
+ shortQuestions.forEach((it,i)=>{
+  shHtml += `<div class="question"><b>서술형 ${i+1}.</b><div class="code">${it.q}</div>
+  <textarea id="sh${i}" placeholder="답안을 입력하세요."></textarea>
+  <div class="explain" id="ex_sh${i}">채점 기준 핵심어: ${it.keywords.join(", ")}<br>${it.e}</div></div>`;
+ });
+ document.getElementById("shortArea").innerHTML=shHtml;
+}
+
+let lastReport = "";
+
+function grade(){
+ let score=0, total=0, detail=[];
+ oxQuestions.forEach((it,i)=>{
+  total+=5;
+  let v=document.querySelector(`input[name="ox${i}"]:checked`);
+  let ok=v && v.value===it.a;
+  if(ok) score+=5;
+  detail.push(`OX ${i+1}: ${v?v.value:"미응답"} / 정답 ${it.a} / ${ok?"정답":"오답"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_ox${i}`).style.display="block";
+ });
+ mcQuestions.forEach((it,i)=>{
+  total+=5;
+  let v=document.querySelector(`input[name="mc${i}"]:checked`);
+  let ok=v && Number(v.value)===it.a;
+  if(ok) score+=5;
+  detail.push(`객관식 ${i+1}: ${v?Number(v.value)+1:"미응답"} / 정답 ${it.a+1} / ${ok?"정답":"오답"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_mc${i}`).style.display="block";
+ });
+ shortQuestions.forEach((it,i)=>{
+  total+=10;
+  let ans=document.getElementById(`sh${i}`).value.trim();
+  let hit=it.keywords.filter(k=>ans.includes(k)).length;
+  let ok=hit>=Math.ceil(it.keywords.length*0.6);
+  if(ok) score+=10;
+  detail.push(`서술형 ${i+1}: ${ans||"미응답"} / ${ok?"정답 처리":"오답 또는 부분 보완 필요"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_sh${i}`).style.display="block";
+ });
+ const sid=document.getElementById("studentId").value.trim()||"학번미입력";
+ const name=document.getElementById("studentName").value.trim()||"이름미입력";
+ const now=new Date();
+ const time=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+":"+String(now.getSeconds()).padStart(2,"0");
+ lastReport=`학번: ${sid}\n이름: ${name}\n단원: 9단원 AI 서비스 개발과 배포\n점수: ${score}/${total}\n응시시각: ${time}\n\n[상세 채점 및 풀이]\n`+detail.join("\n");
+ document.getElementById("scoreBox").innerHTML=`<h3>점수: ${score} / ${total}</h3><p>응시자: ${sid} ${name}</p><p>상세 풀이가 각 문항 아래에 표시되었습니다.</p>`;
+}
+
+function downloadTxt(){
+ if(!lastReport) grade();
+ const sid=document.getElementById("studentId").value.trim()||"학번";
+ const name=document.getElementById("studentName").value.trim()||"이름";
+ const now=new Date();
+ const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"_"+String(now.getHours()).padStart(2,"0")+String(now.getMinutes()).padStart(2,"0")+String(now.getSeconds()).padStart(2,"0");
+ const filename=`${sid}_${name}_9단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function showAllExplanations(){
+ document.querySelectorAll(".explain").forEach(x=>x.style.display="block");
+}
+
+makeQuiz();
+</script>
+</body>
+</html>

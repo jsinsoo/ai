@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>AI 8단계 생성형 AI와 LLM 학습평가</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Malgun Gothic',Arial,sans-serif;margin:0;background:#f4f7fb;color:#1f2937}
+header{background:linear-gradient(135deg,#312e81,#7c3aed);color:white;padding:28px;text-align:center}
+.container{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav{background:#111827;color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+nav a{display:block;color:white;text-decoration:none;padding:10px 12px;margin:7px 0;border-radius:10px;background:#1f2937}
+nav a:hover{background:#4c1d95}
+main{padding:26px;max-width:1200px}
+section{background:white;margin-bottom:24px;padding:24px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+h2{color:#4c1d95;border-left:8px solid #7c3aed;padding-left:12px}
+h3{color:#374151}
+.code{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:12px;white-space:pre-wrap;font-family:Consolas,monospace;line-height:1.5}
+.tip{background:#eef2ff;border-left:6px solid #6366f1;padding:14px;border-radius:10px}
+.question{border:1px solid #ddd;border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}
+.correct{color:#047857;font-weight:bold}
+.wrong{color:#dc2626;font-weight:bold}
+button{background:#6d28d9;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin:6px}
+button:hover{background:#4c1d95}
+input[type=text]{padding:10px;border:1px solid #bbb;border-radius:8px;margin:5px;width:220px}
+textarea{width:100%;min-height:90px;border:1px solid #bbb;border-radius:10px;padding:10px}
+.resultBox{background:#fefce8;border:2px solid #facc15;border-radius:14px;padding:18px;margin-top:18px}
+.explain{display:none;background:#f0fdf4;border-left:5px solid #22c55e;padding:12px;border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#ede9fe}
+@media(max-width:800px){.container{grid-template-columns:1fr}nav{height:auto;position:relative}}
+</style>
+</head>
+<body>
+<header>
+<h1>8단계. 생성형 AI와 LLM</h1>
+<p>Transformer · LLM · 프롬프트 엔지니어링 · RAG · AI Agent</p>
+</header>
+<div class="container">
+<nav>
+<a href="#plan">학습 지도안</a>
+<a href="#concept">개념 상세 설명</a>
+<a href="#code">예시 코드</a>
+<a href="#quiz">평가 문항</a>
+<a href="#result">채점 및 저장</a>
+</nav>
+<main>
+<section id="plan">
+<h2>개념기반 목표지향 학습 지도안</h2>
+<table>
+<tr><th>구분</th><th>내용</th></tr>
+<tr><td>핵심 개념</td><td>생성형 AI는 학습한 데이터의 패턴을 바탕으로 새로운 글, 이미지, 코드, 대화 결과를 만들어 내는 AI이다.</td></tr>
+<tr><td>핵심 질문</td><td>LLM은 어떻게 문장을 생성하며, 좋은 답변을 얻기 위해 사용자는 무엇을 설계해야 하는가?</td></tr>
+<tr><td>학습 목표</td><td>Transformer, LLM, 프롬프트, RAG, AI Agent의 구조와 활용 방법을 설명하고 간단한 AI 튜터 흐름을 설계한다.</td></tr>
+<tr><td>도입</td><td>AI 글쓰기 도우미, 이미지 생성, 챗봇 사용 경험을 공유하고 생성형 AI와 검색 엔진의 차이를 토의한다.</td></tr>
+<tr><td>전개</td><td>Transformer의 attention 개념, LLM의 다음 토큰 예측, 프롬프트 작성 원칙, RAG의 검색 보강, Agent의 계획·도구 사용을 학습한다.</td></tr>
+<tr><td>정리</td><td>생성형 AI 활용 시 정확성, 출처 확인, 개인정보 보호, 저작권과 편향 문제를 함께 점검한다.</td></tr>
+<tr><td>평가</td><td>OX 10문항, 5지선다형 7문항, 코드 서술형 3문항으로 개념 이해와 코드 해석 능력을 평가한다.</td></tr>
+</table>
+</section>
+
+<section id="concept">
+<h2>개념 상세 설명</h2>
+<h3>1. Transformer</h3>
+<p>Transformer는 문장 안의 단어들이 서로 어떤 관련을 가지는지 계산하는 attention 구조를 사용한다. 예를 들어 “철수가 영희에게 책을 주었다”에서 “주었다”는 철수, 영희, 책과 모두 관련된다.</p>
+<h3>2. LLM</h3>
+<p>LLM(Large Language Model)은 매우 많은 텍스트를 학습하여 다음에 올 가능성이 높은 토큰을 예측한다. 단순히 외운 문장을 꺼내는 것이 아니라 문맥에 맞는 답변을 생성한다.</p>
+<h3>3. 프롬프트 엔지니어링</h3>
+<p>프롬프트는 AI에게 주는 지시문이다. 역할, 목표, 조건, 출력 형식을 명확히 줄수록 결과의 품질이 좋아진다.</p>
+<div class="tip">예: “너는 고등학교 정보 교사야. 생성형 AI를 중학생도 이해할 수 있게 표 없이 설명해 줘.”</div>
+<h3>4. RAG</h3>
+<p>RAG(Retrieval-Augmented Generation)는 외부 문서나 데이터베이스에서 관련 정보를 검색한 뒤, 그 정보를 바탕으로 답변을 생성하는 방식이다. 최신 자료나 학교 내부 문서처럼 모델이 원래 알지 못하는 내용을 다룰 때 유용하다.</p>
+<h3>5. AI Agent</h3>
+<p>AI Agent는 목표를 받고 스스로 계획을 세우며 필요한 도구를 사용해 작업을 수행하는 AI 시스템이다. 예를 들어 “수업 자료 만들기”라는 목표를 받으면 자료 검색, 요약, 문항 생성, 파일 저장 단계를 수행할 수 있다.</p>
+</section>
+
+<section id="code">
+<h2>개념 예시 코드</h2>
+<h3>예시 1. 간단한 프롬프트 템플릿</h3>
+<div class="code">topic = "생성형 AI"
+level = "고등학생"
+
+prompt = f"""
+너는 친절한 정보 교사야.
+대상: {level}
+주제: {topic}
+조건: 쉬운 예시 2개를 포함하여 설명해 줘.
+"""
+
+print(prompt)</div>
+
+<h3>예시 2. RAG의 기본 흐름 흉내 내기</h3>
+<div class="code">documents = {
+    "LLM": "LLM은 많은 텍스트를 학습하여 문장을 생성하는 언어 모델이다.",
+    "RAG": "RAG는 검색한 자료를 바탕으로 답변을 생성하는 방식이다.",
+    "Agent": "AI Agent는 목표를 달성하기 위해 계획하고 도구를 사용할 수 있다."
+}
+
+question = "RAG가 뭐야?"
+keyword = "RAG"
+
+context = documents[keyword]
+answer = f"질문: {question}\n근거: {context}\n답변: RAG는 관련 자료를 먼저 찾아 그 내용을 바탕으로 대답하는 방법입니다."
+
+print(answer)</div>
+
+<h3>예시 3. AI 튜터 응답 규칙 설계</h3>
+<div class="code">student_answer = "LLM은 큰 언어 모델입니다."
+
+if "언어" in student_answer and "모델" in student_answer:
+    feedback = "좋습니다. 다음에는 '다음 토큰 예측'도 함께 설명해 보세요."
+else:
+    feedback = "LLM은 텍스트를 학습하여 문장을 생성하는 대규모 언어 모델입니다."
+
+print(feedback)</div>
+</section>
+
+<section id="quiz">
+<h2>평가 문항</h2>
+<p>학번과 이름을 입력한 뒤 모든 문항을 풀고 채점하세요.</p>
+<label>학번 <input type="text" id="studentId" placeholder="예: 1100"></label>
+<label>이름 <input type="text" id="studentName" placeholder="예: 인수샘"></label>
+
+<h3>Ⅰ. OX 퀴즈 10문항</h3>
+<div id="oxArea"></div>
+
+<h3>Ⅱ. 5지선다형 7문항</h3>
+<div id="mcArea"></div>
+
+<h3>Ⅲ. 코드 서술형 3문항</h3>
+<div id="shortArea"></div>
+</section>
+
+<section id="result">
+<h2>채점 및 TXT 저장</h2>
+<button onclick="grade()">채점하기</button>
+<button onclick="downloadTxt()">학번_이름_8단원_점수_응시시각.txt 저장</button>
+<button onclick="showAllExplanations()">상세 풀이 모두 보기</button>
+<div id="scoreBox" class="resultBox">아직 채점하지 않았습니다.</div>
+</section>
+</main>
+</div>
+
+<script>
+const oxQuestions = [
+ {q:"생성형 AI는 글, 이미지, 코드 등을 새롭게 생성할 수 있다.", a:"O", e:"생성형 AI는 학습한 패턴을 바탕으로 새로운 결과물을 생성한다."},
+ {q:"LLM은 Large Language Model의 약자이다.", a:"O", e:"LLM은 대규모 언어 모델을 뜻한다."},
+ {q:"Transformer는 문장 속 단어 관계를 전혀 고려하지 않는다.", a:"X", e:"Transformer는 attention을 통해 단어 사이의 관련성을 계산한다."},
+ {q:"프롬프트가 구체적일수록 원하는 답변을 얻기 쉬워진다.", a:"O", e:"역할, 조건, 형식, 예시를 명확히 줄수록 결과 품질이 좋아진다."},
+ {q:"RAG는 검색 없이 무조건 모델 내부 지식만 사용한다.", a:"X", e:"RAG는 외부 문서 검색 결과를 생성 과정에 함께 사용한다."},
+ {q:"AI Agent는 목표를 달성하기 위해 도구를 사용할 수 있다.", a:"O", e:"Agent는 계획 수립, 도구 사용, 실행 과정을 포함할 수 있다."},
+ {q:"이미지 생성 모델도 생성형 AI의 한 종류이다.", a:"O", e:"텍스트뿐 아니라 이미지, 음악, 영상 생성 모델도 생성형 AI에 포함된다."},
+ {q:"LLM의 답변은 항상 사실이므로 검증이 필요 없다.", a:"X", e:"LLM은 그럴듯하지만 틀린 답을 만들 수 있어 검증이 필요하다."},
+ {q:"프롬프트 엔지니어링은 AI에게 더 좋은 지시를 설계하는 과정이다.", a:"O", e:"프롬프트 엔지니어링은 목표에 맞는 입력 지시문을 설계하는 활동이다."},
+ {q:"생성형 AI 사용 시 개인정보 보호와 저작권을 고려해야 한다.", a:"O", e:"민감한 정보 입력, 저작권 자료 사용, 편향 문제를 주의해야 한다."}
+];
+
+const mcQuestions = [
+ {q:"다음 중 생성형 AI의 예로 가장 알맞은 것은?", opts:["계산기","문서 분쇄기","AI 글쓰기 도우미","전기 스위치","마우스"], a:2, e:"AI 글쓰기 도우미는 새로운 문장을 생성하므로 생성형 AI이다."},
+ {q:"Transformer의 핵심 구조로 가장 알맞은 것은?", opts:["Attention","Bubble sort","Stack","HTML tag","File compression"], a:0, e:"Transformer는 attention 메커니즘을 핵심으로 한다."},
+ {q:"LLM이 주로 수행하는 기본 원리에 가까운 것은?", opts:["다음 토큰 예측","하드디스크 포맷","픽셀 직접 삭제","전원 공급","키보드 연결"], a:0, e:"LLM은 문맥을 바탕으로 다음에 올 토큰을 예측하며 문장을 생성한다."},
+ {q:"좋은 프롬프트에 포함되면 좋은 요소가 아닌 것은?", opts:["역할","목표","출력 형식","모호한 지시","조건"], a:3, e:"모호한 지시는 결과의 일관성을 떨어뜨린다."},
+ {q:"RAG가 특히 유용한 상황은?", opts:["외부 문서 기반 답변","모니터 밝기 조절","키보드 청소","전선 연결","단순 덧셈"], a:0, e:"RAG는 관련 문서를 검색하여 근거 기반 답변을 만들 때 유용하다."},
+ {q:"AI Agent의 특징으로 가장 알맞은 것은?", opts:["목표 달성을 위해 계획하고 도구를 사용한다","항상 오프라인으로만 작동한다","문장을 절대 생성하지 않는다","데이터를 저장할 수 없다","조건문을 금지한다"], a:0, e:"Agent는 목표를 바탕으로 계획, 실행, 도구 사용을 할 수 있다."},
+ {q:"생성형 AI 활용 시 가장 바람직한 태도는?", opts:["결과를 검토하고 출처를 확인한다","개인정보를 마음껏 입력한다","답변을 무조건 사실로 믿는다","저작권을 무시한다","편향 가능성을 보지 않는다"], a:0, e:"생성형 AI 결과는 검토, 출처 확인, 윤리적 사용이 중요하다."}
+];
+
+const shortQuestions = [
+ {q:`다음 코드의 빈칸을 채우세요.\n\ntopic = "LLM"\nprompt = f"너는 정보 교사야. 주제는 {____}이야."\nprint(prompt)`, keywords:["topic"], e:"f-string 안에서 변수 topic을 중괄호에 넣어야 값이 문자열에 삽입된다."},
+ {q:`다음 코드의 출력 결과를 쓰세요.\n\ndocuments = {"RAG":"검색 자료를 바탕으로 답변"}\nkeyword = "RAG"\nprint(documents[keyword])`, keywords:["검색","자료","답변"], e:"keyword가 'RAG'이므로 documents['RAG']의 값이 출력된다."},
+ {q:`다음 코드에서 빈 줄에 들어갈 조건문을 쓰세요.\n\nanswer = "LLM은 언어 모델입니다."\n# 빈 줄\n    print("핵심 단어가 포함되었습니다.")\nelse:\n    print("다시 설명해 보세요.")`, keywords:["if","언어","모델","in","and"], e:"예: if '언어' in answer and '모델' in answer: 처럼 두 핵심 단어 포함 여부를 검사할 수 있다."}
+];
+
+function makeQuiz(){
+ let oxHtml="";
+ oxQuestions.forEach((it,i)=>{
+  oxHtml += `<div class="question"><b>OX ${i+1}.</b> ${it.q}<br>
+  <label><input type="radio" name="ox${i}" value="O"> O</label>
+  <label><input type="radio" name="ox${i}" value="X"> X</label>
+  <div class="explain" id="ex_ox${i}">정답: ${it.a}<br>${it.e}</div></div>`;
+ });
+ document.getElementById("oxArea").innerHTML=oxHtml;
+
+ let mcHtml="";
+ mcQuestions.forEach((it,i)=>{
+  mcHtml += `<div class="question"><b>객관식 ${i+1}.</b> ${it.q}<br>`;
+  it.opts.forEach((op,j)=>{
+   mcHtml += `<label><input type="radio" name="mc${i}" value="${j}"> ${j+1}. ${op}</label><br>`;
+  });
+  mcHtml += `<div class="explain" id="ex_mc${i}">정답: ${it.a+1}번<br>${it.e}</div></div>`;
+ });
+ document.getElementById("mcArea").innerHTML=mcHtml;
+
+ let shHtml="";
+ shortQuestions.forEach((it,i)=>{
+  shHtml += `<div class="question"><b>서술형 ${i+1}.</b><div class="code">${it.q}</div>
+  <textarea id="sh${i}" placeholder="답안을 입력하세요."></textarea>
+  <div class="explain" id="ex_sh${i}">채점 기준 핵심어: ${it.keywords.join(", ")}<br>${it.e}</div></div>`;
+ });
+ document.getElementById("shortArea").innerHTML=shHtml;
+}
+
+let lastReport = "";
+
+function grade(){
+ let score=0, total=0, detail=[];
+ oxQuestions.forEach((it,i)=>{
+  total+=5;
+  let v=document.querySelector(`input[name="ox${i}"]:checked`);
+  let ok=v && v.value===it.a;
+  if(ok) score+=5;
+  detail.push(`OX ${i+1}: ${v?v.value:"미응답"} / 정답 ${it.a} / ${ok?"정답":"오답"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_ox${i}`).style.display="block";
+ });
+ mcQuestions.forEach((it,i)=>{
+  total+=5;
+  let v=document.querySelector(`input[name="mc${i}"]:checked`);
+  let ok=v && Number(v.value)===it.a;
+  if(ok) score+=5;
+  detail.push(`객관식 ${i+1}: ${v?Number(v.value)+1:"미응답"} / 정답 ${it.a+1} / ${ok?"정답":"오답"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_mc${i}`).style.display="block";
+ });
+ shortQuestions.forEach((it,i)=>{
+  total+=10;
+  let ans=document.getElementById(`sh${i}`).value.trim();
+  let hit=it.keywords.filter(k=>ans.includes(k)).length;
+  let ok=hit>=Math.ceil(it.keywords.length*0.6);
+  if(ok) score+=10;
+  detail.push(`서술형 ${i+1}: ${ans||"미응답"} / ${ok?"정답 처리":"오답 또는 부분 보완 필요"} / 풀이: ${it.e}`);
+  document.getElementById(`ex_sh${i}`).style.display="block";
+ });
+ const sid=document.getElementById("studentId").value.trim()||"학번미입력";
+ const name=document.getElementById("studentName").value.trim()||"이름미입력";
+ const now=new Date();
+ const time=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+":"+String(now.getSeconds()).padStart(2,"0");
+ lastReport=`학번: ${sid}\n이름: ${name}\n단원: 8단원 생성형 AI와 LLM\n점수: ${score}/${total}\n응시시각: ${time}\n\n[상세 채점 및 풀이]\n`+detail.join("\n");
+ document.getElementById("scoreBox").innerHTML=`<h3>점수: ${score} / ${total}</h3><p>응시자: ${sid} ${name}</p><p>상세 풀이가 각 문항 아래에 표시되었습니다.</p>`;
+}
+
+function downloadTxt(){
+ if(!lastReport) grade();
+ const sid=document.getElementById("studentId").value.trim()||"학번";
+ const name=document.getElementById("studentName").value.trim()||"이름";
+ const now=new Date();
+ const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"_"+String(now.getHours()).padStart(2,"0")+String(now.getMinutes()).padStart(2,"0")+String(now.getSeconds()).padStart(2,"0");
+ const filename=`${sid}_${name}_8단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function showAllExplanations(){
+ document.querySelectorAll(".explain").forEach(x=>x.style.display="block");
+}
+
+makeQuiz();
+</script>
+</body>
+</html>

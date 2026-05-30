@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI학습 10단계 통합 HTML</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Malgun Gothic','Nanum Gothic',Arial,sans-serif;
+  background:#f4f7fb;
+  color:#1f2937;
+}
+header{
+  background:linear-gradient(135deg,#0f172a,#1d4ed8,#7c3aed,#be123c);
+  color:white;
+  text-align:center;
+  padding:32px 20px;
+}
+header h1{margin:0;font-size:32px}
+header p{margin:9px 0 0;font-size:16px;opacity:.95}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:white;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(15,23,42,.16);
+}
+.menuBox{
+  max-width:1400px;
+  margin:0 auto;
+}
+.menuBox label{
+  display:block;
+  color:#1d4ed8;
+  font-weight:900;
+  margin-bottom:7px;
+}
+#stepSelect{
+  width:100%;
+  padding:15px 16px;
+  border:2px solid #c7d2fe;
+  border-radius:16px;
+  font-size:18px;
+  font-weight:900;
+  background:white;
+  color:#111827;
+}
+main{
+  max-width:1500px;
+  margin:22px auto;
+  padding:0 18px 28px;
+}
+.unit{
+  display:none;
+  background:white;
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(15,23,42,.10);
+}
+.unit.active{display:block}
+iframe{
+  width:100%;
+  height:84vh;
+  border:0;
+  border-radius:16px;
+  background:white;
+}
+@media(max-width:800px){
+  header h1{font-size:24px}
+  #stepSelect{font-size:16px}
+  iframe{height:78vh}
+  main{padding:0 10px 20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI학습 10단계 통합 HTML</h1>
+  <p>왼쪽 사이드메뉴 전체 삭제 · 맨 위 단계별 드롭다운 1개만 사용</p>
+</header>
+
+<div class="topbar">
+  <div class="menuBox">
+    <label for="stepSelect">단계별 이동</label>
+    <select id="stepSelect" onchange="showUnit(this.value)">
+      <option value="1">1단계 - 1단계 AI 입문</option>
+<option value="2">2단계 - 2단계 컴퓨터와 파이썬 기초</option>
+<option value="3">3단계 - 3단계 데이터와 수학 기초</option>
+<option value="4">4단계 - 4단계 데이터 분석과 시각화</option>
+<option value="5">5단계 - 5단계 머신러닝 기초</option>
+<option value="6">6단계 - 6단계 딥러닝 기초</option>
+<option value="7">7단계 - 7단계 컴퓨터 비전·음성·자연어 처리</option>
+<option value="8">8단계 - 8단계 생성형 AI와 LLM</option>
+<option value="9">9단계 - 9단계 AI 서비스 개발과 배포</option>
+<option value="10">10단계 - 10단계 AI 심화·연구·윤리</option>
+    </select>
+  </div>
+</div>
+
+<main>
+<section class="unit" id="unit1">
+<iframe id="frame1" title="1단계 AI 입문" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+&lt;title&gt;1단계 AI 입문 - 개념기반 목표지향 학습&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box}
+  body{margin:0;font-family:&#x27;Malgun Gothic&#x27;,&#x27;Apple SD Gothic Neo&#x27;,sans-serif;background:#f4f7fb;color:#1f2937;line-height:1.75}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:34px 24px;text-align:center}
+  header h1{margin:0;font-size:32px}
+  header p{margin:10px 0 0;font-size:17px;opacity:.95}
+  .wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+  nav{background:#111827;color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+  nav h2{font-size:18px;margin:0 0 16px;color:#bfdbfe}
+  nav a{display:block;color:#e5e7eb;text-decoration:none;padding:10px 12px;border-radius:10px;margin:6px 0;background:#1f2937}
+  nav a:hover{background:#2563eb}
+  main{padding:24px;max-width:1200px}
+  section{background:white;border-radius:18px;padding:24px;margin-bottom:24px;box-shadow:0 6px 22px rgba(15,23,42,.08)}
+  h2{color:#1e3a8a;border-left:8px solid #2563eb;padding-left:12px;margin-top:0}
+  h3{color:#0f172a;margin-top:28px}
+  .goal{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:16px;margin:14px 0}
+  .concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .card{border:1px solid #dbeafe;background:#f8fbff;border-radius:14px;padding:16px}
+  .card strong{color:#1d4ed8;font-size:18px}
+  .tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:13px;margin-right:4px}
+  pre{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;font-size:15px;line-height:1.55}
+  code{font-family:Consolas,monospace}
+  .question{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:14px 0;background:#ffffff}
+  .qtitle{font-weight:bold;color:#111827;margin-bottom:8px}
+  label{display:block;margin:6px 0;padding:6px 8px;border-radius:8px}
+  label:hover{background:#f1f5f9}
+  input[type=text], textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+  textarea{min-height:85px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{border:0;border-radius:12px;padding:12px 18px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;font-size:15px}
+  button.secondary{background:#475569}
+  button.green{background:#16a34a}
+  button:hover{filter:brightness(.95)}
+  .result{font-size:20px;font-weight:bold;background:#ecfdf5;border:1px solid #86efac;border-radius:14px;padding:18px;margin-top:18px;display:none}
+  .explain{display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:16px;margin-top:14px}
+  .correct{color:#15803d;font-weight:bold}.wrong{color:#dc2626;font-weight:bold}
+  .rubric{border-collapse:collapse;width:100%;margin-top:10px}
+  .rubric th,.rubric td{border:1px solid #cbd5e1;padding:10px;text-align:left}
+  .rubric th{background:#e0f2fe}
+  .small{font-size:14px;color:#475569}
+  .notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px}
+  @media(max-width:820px){.wrap{grid-template-columns:1fr}nav{position:relative;height:auto}.concept-grid{grid-template-columns:1fr}header h1{font-size:24px}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;h1&gt;1단계. AI가 무엇인지 이해하기&lt;/h1&gt;
+  &lt;p&gt;개념기반 목표지향 학습 지도안 · 개념 설명 · 예시 코드 · 자동 채점 평가&lt;/p&gt;
+&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;nav&gt;
+  &lt;h2&gt;학습 메뉴&lt;/h2&gt;
+  &lt;a href=&quot;#plan&quot;&gt;1. 학습 지도안&lt;/a&gt;
+  &lt;a href=&quot;#concept&quot;&gt;2. 핵심 개념&lt;/a&gt;
+  &lt;a href=&quot;#difference&quot;&gt;3. AI와 일반 프로그램&lt;/a&gt;
+  &lt;a href=&quot;#code&quot;&gt;4. 예시 코드&lt;/a&gt;
+  &lt;a href=&quot;#practice&quot;&gt;5. 실습 활동&lt;/a&gt;
+  &lt;a href=&quot;#quiz&quot;&gt;6. 평가 문제&lt;/a&gt;
+  &lt;a href=&quot;#submit&quot;&gt;7. 채점 및 저장&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+&lt;section id=&quot;plan&quot;&gt;
+&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;div class=&quot;goal&quot;&gt;&lt;strong&gt;핵심 목표:&lt;/strong&gt; 학생은 “AI는 데이터를 학습하여 판단하는 기술”이라는 개념을 이해하고, 규칙 기반 프로그램과 학습 기반 프로그램의 차이를 설명할 수 있다.&lt;/div&gt;
+&lt;table class=&quot;rubric&quot;&gt;
+&lt;tr&gt;&lt;th&gt;단계&lt;/th&gt;&lt;th&gt;교수·학습 활동&lt;/th&gt;&lt;th&gt;목표&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;도입&lt;/td&gt;&lt;td&gt;챗봇, 번역기, 이미지 분류 서비스 사용 경험을 질문한다.&lt;/td&gt;&lt;td&gt;AI가 생활 속에서 이미 활용되고 있음을 인식한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;개념 형성&lt;/td&gt;&lt;td&gt;AI, 머신러닝, 딥러닝, 생성형 AI, 데이터와 학습의 관계를 설명한다.&lt;/td&gt;&lt;td&gt;AI의 기본 구조와 주요 용어를 이해한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;비교 탐구&lt;/td&gt;&lt;td&gt;규칙 기반 프로그램과 학습 기반 프로그램의 코드를 비교한다.&lt;/td&gt;&lt;td&gt;명령을 직접 작성하는 방식과 데이터로부터 패턴을 배우는 방식의 차이를 설명한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;적용&lt;/td&gt;&lt;td&gt;챗봇, 이미지 분류, 번역·요약 AI 활용 사례를 분석한다.&lt;/td&gt;&lt;td&gt;AI가 어떤 데이터를 사용하고 어떤 판단을 하는지 파악한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;평가&lt;/td&gt;&lt;td&gt;OX, 5지선다, 코드 서술형 문항을 해결하고 자동 채점 결과를 확인한다.&lt;/td&gt;&lt;td&gt;개념 이해와 코드 해석 능력을 확인한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;concept&quot;&gt;
+&lt;h2&gt;핵심 개념 상세 설명&lt;/h2&gt;
+&lt;div class=&quot;concept-grid&quot;&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;인공지능(AI)&lt;/strong&gt;&lt;p&gt;사람처럼 인식, 판단, 예측, 생성 등의 지능적 작업을 수행하도록 만든 기술이다. 예: 챗봇, 얼굴 인식, 추천 시스템.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;머신러닝(ML)&lt;/strong&gt;&lt;p&gt;사람이 모든 규칙을 직접 쓰지 않고, 데이터에서 패턴을 찾아 예측하거나 분류하는 AI의 한 분야이다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;딥러닝(DL)&lt;/strong&gt;&lt;p&gt;사람의 신경망을 본뜬 인공신경망을 여러 층으로 쌓아 복잡한 패턴을 학습하는 머신러닝 방법이다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;생성형 AI&lt;/strong&gt;&lt;p&gt;학습한 데이터를 바탕으로 글, 그림, 음악, 코드처럼 새로운 결과물을 만들어 내는 AI이다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;데이터&lt;/strong&gt;&lt;p&gt;AI가 학습하는 재료이다. 사진, 문장, 숫자, 음성, 센서값 등이 모두 데이터가 될 수 있다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;학습&lt;/strong&gt;&lt;p&gt;AI가 많은 데이터 속에서 규칙이나 패턴을 찾아 앞으로의 입력에 대해 판단할 수 있게 되는 과정이다.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;notice&quot;&gt;&lt;strong&gt;중요 문장:&lt;/strong&gt; 일반 프로그램은 사람이 규칙을 직접 작성하지만, AI는 데이터를 통해 패턴을 학습하여 판단한다.&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;difference&quot;&gt;
+&lt;h2&gt;AI와 일반 프로그램의 차이&lt;/h2&gt;
+&lt;h3&gt;1. 규칙 기반 프로그램&lt;/h3&gt;
+&lt;p&gt;사람이 “이럴 때는 이렇게 하라”는 조건을 직접 작성한다. 조건이 명확한 문제에 적합하지만, 복잡하고 예외가 많은 문제에는 한계가 있다.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;score = 85
+
+if score &gt;= 90:
+    print(&quot;A&quot;)
+elif score &gt;= 80:
+    print(&quot;B&quot;)
+else:
+    print(&quot;C&quot;)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;위 코드는 사람이 점수 기준을 직접 정해 놓은 규칙 기반 프로그램이다.&lt;/p&gt;
+&lt;h3&gt;2. 학습 기반 프로그램&lt;/h3&gt;
+&lt;p&gt;데이터를 여러 개 보여 주고, 입력과 결과 사이의 관계를 컴퓨터가 스스로 찾아가게 한다.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;# 공부 시간과 합격 여부 데이터
+study_hours = [1, 2, 3, 4, 5]
+pass_result = [0, 0, 1, 1, 1]
+
+# AI는 이런 데이터에서
+# 공부 시간이 많을수록 합격 가능성이 높다는 패턴을 학습할 수 있다.&lt;/code&gt;&lt;/pre&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;code&quot;&gt;
+&lt;h2&gt;개념 예시 코드&lt;/h2&gt;
+&lt;h3&gt;예시 1. 규칙 기반 챗봇&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;user = input(&quot;질문을 입력하세요: &quot;)
+
+if &quot;안녕&quot; in user:
+    print(&quot;안녕하세요!&quot;)
+elif &quot;날씨&quot; in user:
+    print(&quot;오늘 날씨 정보를 확인해 보세요.&quot;)
+else:
+    print(&quot;아직 모르는 질문입니다.&quot;)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;이 챗봇은 사람이 미리 정한 단어가 있을 때만 대답한다.&lt;/p&gt;
+
+&lt;h3&gt;예시 2. 학습 데이터로 판단하는 간단한 AI 흉내&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;data = [
+    [1, &quot;불합격&quot;],
+    [2, &quot;불합격&quot;],
+    [3, &quot;합격&quot;],
+    [4, &quot;합격&quot;],
+    [5, &quot;합격&quot;]
+]
+
+new_hour = 4
+
+if new_hour &gt;= 3:
+    print(&quot;예측: 합격&quot;)
+else:
+    print(&quot;예측: 불합격&quot;)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;실제 AI는 더 많은 데이터를 사용해 기준을 자동으로 찾아간다. 위 코드는 그 개념을 단순화한 예시이다.&lt;/p&gt;
+
+&lt;h3&gt;예시 3. 이미지 분류 개념&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;image_features = {
+    &quot;귀가 뾰족함&quot;: True,
+    &quot;수염이 있음&quot;: True,
+    &quot;멍멍 짖음&quot;: False
+}
+
+if image_features[&quot;귀가 뾰족함&quot;] and image_features[&quot;수염이 있음&quot;]:
+    print(&quot;고양이일 가능성이 높음&quot;)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;이미지 분류 AI는 픽셀, 색, 모양, 질감 등의 특징을 바탕으로 이미지를 분류한다.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;practice&quot;&gt;
+&lt;h2&gt;실습 예시&lt;/h2&gt;
+&lt;div class=&quot;concept-grid&quot;&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;tag&quot;&gt;챗봇&lt;/span&gt;&lt;p&gt;AI 챗봇에게 “AI와 일반 프로그램의 차이를 중학생도 이해할 수 있게 설명해 줘”라고 입력해 본다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;tag&quot;&gt;이미지 분류&lt;/span&gt;&lt;p&gt;고양이, 강아지, 자동차 사진을 분류하는 서비스를 체험하고 어떤 특징으로 판단했는지 토의한다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;tag&quot;&gt;번역·요약&lt;/span&gt;&lt;p&gt;짧은 영어 문장을 번역하거나 긴 글을 요약하게 하여 생성형 AI의 특징을 관찰한다.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;quiz&quot;&gt;
+&lt;h2&gt;평가 문제&lt;/h2&gt;
+&lt;p class=&quot;small&quot;&gt;OX 10문항, 5지선다형 7문항, 코드 서술형 3문항입니다. 서술형은 핵심어 포함 여부로 자동 채점됩니다.&lt;/p&gt;
+
+&lt;h3&gt;Ⅰ. OX 퀴즈 10문항&lt;/h3&gt;
+&lt;div id=&quot;oxArea&quot;&gt;&lt;/div&gt;
+
+&lt;h3&gt;Ⅱ. 5지선다형 7문항&lt;/h3&gt;
+&lt;div id=&quot;mcArea&quot;&gt;&lt;/div&gt;
+
+&lt;h3&gt;Ⅲ. 코드 서술형 3문항&lt;/h3&gt;
+&lt;div id=&quot;shortArea&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;submit&quot;&gt;
+&lt;h2&gt;채점 및 결과 저장&lt;/h2&gt;
+&lt;label&gt;학번 &lt;input type=&quot;text&quot; id=&quot;studentId&quot; placeholder=&quot;예: 1100&quot;&gt;&lt;/label&gt;
+&lt;label&gt;이름 &lt;input type=&quot;text&quot; id=&quot;studentName&quot; placeholder=&quot;예: 인수샘&quot;&gt;&lt;/label&gt;
+&lt;div class=&quot;btns&quot;&gt;
+&lt;button onclick=&quot;gradeQuiz()&quot;&gt;자동 채점하기&lt;/button&gt;
+&lt;button class=&quot;green&quot; onclick=&quot;downloadResult()&quot;&gt;학번_이름_1단원_점수_응시시각.txt 저장&lt;/button&gt;
+&lt;button class=&quot;secondary&quot; onclick=&quot;resetQuiz()&quot;&gt;다시 풀기&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;result&quot; id=&quot;resultBox&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;explain&quot; id=&quot;explainBox&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const oxQuestions = [
+ {q:&#x27;AI는 데이터를 학습하여 판단할 수 있는 기술이다.&#x27;, a:&#x27;O&#x27;, e:&#x27;AI는 데이터를 바탕으로 패턴을 찾아 판단, 예측, 생성 등을 수행한다.&#x27;},
+ {q:&#x27;머신러닝은 AI와 전혀 관계없는 별도의 기술이다.&#x27;, a:&#x27;X&#x27;, e:&#x27;머신러닝은 AI의 한 분야이다.&#x27;},
+ {q:&#x27;딥러닝은 머신러닝의 한 방법으로 볼 수 있다.&#x27;, a:&#x27;O&#x27;, e:&#x27;딥러닝은 인공신경망을 여러 층으로 구성하여 학습하는 머신러닝 방법이다.&#x27;},
+ {q:&#x27;생성형 AI는 글, 그림, 코드 같은 새로운 결과물을 만들 수 있다.&#x27;, a:&#x27;O&#x27;, e:&#x27;생성형 AI는 학습한 패턴을 바탕으로 새로운 콘텐츠를 생성한다.&#x27;},
+ {q:&#x27;규칙 기반 프로그램은 사람이 조건과 규칙을 직접 작성한다.&#x27;, a:&#x27;O&#x27;, e:&#x27;if문 같은 조건을 사람이 직접 설계하는 방식이다.&#x27;},
+ {q:&#x27;AI는 데이터가 전혀 없어도 항상 정확한 판단을 할 수 있다.&#x27;, a:&#x27;X&#x27;, e:&#x27;AI의 판단 성능은 데이터의 양과 품질에 큰 영향을 받는다.&#x27;},
+ {q:&#x27;이미지 분류 AI는 사진 속 특징을 이용해 대상을 구분할 수 있다.&#x27;, a:&#x27;O&#x27;, e:&#x27;색, 모양, 질감, 픽셀 패턴 등 다양한 특징을 활용한다.&#x27;},
+ {q:&#x27;번역 AI와 요약 AI는 AI 활용 사례에 해당한다.&#x27;, a:&#x27;O&#x27;, e:&#x27;언어 데이터를 학습해 번역과 요약 작업을 수행한다.&#x27;},
+ {q:&#x27;일반 프로그램과 AI는 모두 반드시 데이터를 학습해야만 동작한다.&#x27;, a:&#x27;X&#x27;, e:&#x27;일반 프로그램은 사람이 작성한 명령과 규칙만으로도 동작할 수 있다.&#x27;},
+ {q:&#x27;학습 기반 프로그램은 데이터에서 패턴을 찾는 과정이 중요하다.&#x27;, a:&#x27;O&#x27;, e:&#x27;머신러닝은 데이터 속 규칙성과 관계를 찾아 예측이나 분류에 활용한다.&#x27;}
+];
+const mcQuestions = [
+ {q:&#x27;AI를 가장 잘 설명한 것은?&#x27;, opts:[&#x27;계산기처럼 사칙연산만 하는 기계&#x27;,&#x27;데이터를 학습하여 판단하거나 예측하는 기술&#x27;,&#x27;항상 사람보다 완벽한 존재&#x27;,&#x27;인터넷 검색만 하는 프로그램&#x27;,&#x27;키보드 입력을 저장하는 장치&#x27;], a:1, e:&#x27;AI는 데이터를 학습해 인식, 판단, 예측, 생성 등을 수행하는 기술이다.&#x27;},
+ {q:&#x27;머신러닝의 핵심 특징은?&#x27;, opts:[&#x27;사람이 모든 답을 직접 입력한다&#x27;,&#x27;데이터에서 패턴을 학습한다&#x27;,&#x27;전기를 사용하지 않는다&#x27;,&#x27;화면을 크게 만든다&#x27;,&#x27;파일 이름만 바꾼다&#x27;], a:1, e:&#x27;머신러닝은 데이터의 패턴을 학습해 새로운 입력에 대한 판단을 한다.&#x27;},
+ {q:&#x27;딥러닝과 가장 관련 깊은 것은?&#x27;, opts:[&#x27;인공신경망&#x27;,&#x27;종이 사전&#x27;,&#x27;수동 계산표&#x27;,&#x27;전원 버튼&#x27;,&#x27;프린터 잉크&#x27;], a:0, e:&#x27;딥러닝은 여러 층의 인공신경망을 사용한다.&#x27;},
+ {q:&#x27;생성형 AI의 활용 사례로 알맞은 것은?&#x27;, opts:[&#x27;문장 요약 생성&#x27;,&#x27;전등 스위치 끄기&#x27;,&#x27;책상 옮기기&#x27;,&#x27;컴퓨터 전원 차단&#x27;,&#x27;키보드 청소&#x27;], a:0, e:&#x27;생성형 AI는 글, 그림, 코드 등 새로운 결과물을 생성할 수 있다.&#x27;},
+ {q:&#x27;규칙 기반 프로그램의 예로 가장 알맞은 것은?&#x27;, opts:[&#x27;많은 사진을 보고 고양이를 스스로 학습&#x27;,&#x27;if score &gt;= 90 이면 A 출력&#x27;,&#x27;음성 데이터를 학습해 말 인식&#x27;,&#x27;새로운 그림 생성&#x27;,&#x27;사용자 취향 자동 학습&#x27;], a:1, e:&#x27;if 조건문으로 사람이 기준을 직접 만든 것은 규칙 기반 프로그램이다.&#x27;},
+ {q:&#x27;AI 학습에 사용되는 데이터가 될 수 없는 것은?&#x27;, opts:[&#x27;사진&#x27;,&#x27;음성&#x27;,&#x27;문장&#x27;,&#x27;센서값&#x27;,&#x27;아무 정보도 없는 빈 공간&#x27;], a:4, e:&#x27;사진, 음성, 문장, 숫자, 센서값은 데이터가 될 수 있지만 정보가 전혀 없는 빈 공간은 학습 재료가 되기 어렵다.&#x27;},
+ {q:&#x27;AI와 일반 프로그램의 차이를 가장 바르게 설명한 것은?&#x27;, opts:[&#x27;AI는 절대 오류가 없다&#x27;,&#x27;일반 프로그램은 전혀 명령이 없다&#x27;,&#x27;AI는 데이터를 통해 패턴을 학습할 수 있다&#x27;,&#x27;일반 프로그램은 컴퓨터에서 실행되지 않는다&#x27;,&#x27;AI는 데이터 저장만 한다&#x27;], a:2, e:&#x27;AI는 데이터에서 패턴을 학습한다는 점에서 일반 규칙 기반 프로그램과 구별된다.&#x27;}
+];
+const shortQuestions = [
+ {q:&#x27;다음 코드의 빈칸에 들어갈 알맞은 비교 연산자를 쓰고, 출력 결과를 서술하시오.\n\nnew_hour = 4\nif new_hour ____ 3:\n    print(&quot;예측: 합격&quot;)\nelse:\n    print(&quot;예측: 불합격&quot;)&#x27;, keywords:[&#x27;&gt;=&#x27;,&#x27;합격&#x27;], e:&#x27;빈칸은 &gt;= 이 적절하다. new_hour가 4이고 3 이상이므로 출력 결과는 “예측: 합격”이다.&#x27;},
+ {q:&#x27;다음 코드는 규칙 기반 챗봇이다. 빈줄에 들어갈 코드를 쓰고, 왜 규칙 기반인지 설명하시오.\n\nuser = &quot;안녕&quot;\nif &quot;안녕&quot; in user:\n    ____________________\nelse:\n    print(&quot;모르는 질문입니다.&quot;)&#x27;, keywords:[&#x27;print&#x27;,&#x27;안녕하세요&#x27;,&#x27;규칙&#x27;], e:&#x27;예: print(&quot;안녕하세요!&quot;). 특정 단어가 포함되면 정해진 답을 출력하므로 사람이 규칙을 직접 만든 규칙 기반 프로그램이다.&#x27;},
+ {q:&#x27;다음 코드의 출력 결과를 쓰고, 이 코드가 실제 AI라기보다 AI 개념 예시인 이유를 설명하시오.\n\nimage_features = {&quot;귀&quot;: True, &quot;수염&quot;: True}\nif image_features[&quot;귀&quot;] and image_features[&quot;수염&quot;]:\n    print(&quot;고양이&quot;)&#x27;, keywords:[&#x27;고양이&#x27;,&#x27;특징&#x27;,&#x27;단순&#x27;], e:&#x27;출력 결과는 “고양이”이다. 실제 AI처럼 많은 이미지 데이터를 학습한 것이 아니라, 사람이 정한 특징 조건으로 단순 판단하기 때문에 AI 개념을 흉내 낸 예시이다.&#x27;}
+];
+function render(){
+ const ox=document.getElementById(&#x27;oxArea&#x27;);
+ oxQuestions.forEach((item,i)=&gt;{ox.innerHTML+=`&lt;div class=&quot;question&quot;&gt;&lt;div class=&quot;qtitle&quot;&gt;OX-${i+1}. ${item.q}&lt;/div&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;`});
+ const mc=document.getElementById(&#x27;mcArea&#x27;);
+ mcQuestions.forEach((item,i)=&gt;{let html=`&lt;div class=&quot;question&quot;&gt;&lt;div class=&quot;qtitle&quot;&gt;선다-${i+1}. ${item.q}&lt;/div&gt;`; item.opts.forEach((op,j)=&gt;{html+=`&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;mc${i}&quot; value=&quot;${j}&quot;&gt; ${j+1}. ${op}&lt;/label&gt;`}); html+=&#x27;&lt;/div&gt;&#x27;; mc.innerHTML+=html;});
+ const sh=document.getElementById(&#x27;shortArea&#x27;);
+ shortQuestions.forEach((item,i)=&gt;{sh.innerHTML+=`&lt;div class=&quot;question&quot;&gt;&lt;div class=&quot;qtitle&quot;&gt;서술-${i+1}&lt;/div&gt;&lt;pre&gt;&lt;code&gt;${item.q}&lt;/code&gt;&lt;/pre&gt;&lt;textarea id=&quot;short${i}&quot; placeholder=&quot;답안을 입력하세요.&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;`});
+}
+render();
+let lastReport=&#x27;&#x27;;
+function selected(name){const x=document.querySelector(`input[name=&quot;${name}&quot;]:checked`);return x?x.value:null;}
+function gradeQuiz(){
+ let score=0, total=oxQuestions.length+mcQuestions.length+shortQuestions.length;
+ let report=[];
+ report.push(&#x27;AI 1단원 평가 결과&#x27;);
+ report.push(&#x27;--------------------------------&#x27;);
+ oxQuestions.forEach((item,i)=&gt;{const ans=selected(&#x27;ox&#x27;+i);const ok=ans===item.a;if(ok)score++;report.push(`OX-${i+1}: ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 제출:${ans||&#x27;미응답&#x27;} / 정답:${item.a} / 풀이:${item.e}`)});
+ mcQuestions.forEach((item,i)=&gt;{const ans=selected(&#x27;mc&#x27;+i);const ok=Number(ans)===item.a;if(ok)score++;report.push(`선다-${i+1}: ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 제출:${ans?Number(ans)+1:&#x27;미응답&#x27;} / 정답:${item.a+1} / 풀이:${item.e}`)});
+ shortQuestions.forEach((item,i)=&gt;{const ans=document.getElementById(&#x27;short&#x27;+i).value.trim();let count=0;item.keywords.forEach(k=&gt;{if(ans.includes(k))count++;});const ok=count&gt;=2;if(ok)score++;report.push(`서술-${i+1}: ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 핵심어 ${count}/${item.keywords.length}개 포함 / 풀이:${item.e} / 제출:${ans}`)});
+ const percent=Math.round(score/total*100);
+ const now=new Date();
+ const sid=document.getElementById(&#x27;studentId&#x27;).value.trim()||&#x27;학번미입력&#x27;;
+ const name=document.getElementById(&#x27;studentName&#x27;).value.trim()||&#x27;이름미입력&#x27;;
+ report.unshift(`학번: ${sid}`); report.unshift(`이름: ${name}`); report.push(&#x27;--------------------------------&#x27;); report.push(`총점: ${score}/${total}점 (${percent}점 환산)`); report.push(`응시시각: ${now.toLocaleString()}`);
+ lastReport=report.join(&#x27;\n&#x27;);
+ document.getElementById(&#x27;resultBox&#x27;).style.display=&#x27;block&#x27;;
+ document.getElementById(&#x27;resultBox&#x27;).innerHTML=`총점: ${score}/${total}점 · 환산 점수: ${percent}점`;
+ let html=&#x27;&lt;h3&gt;상세 풀이&lt;/h3&gt;&#x27;;
+ oxQuestions.forEach((item,i)=&gt;{html+=`&lt;p&gt;&lt;strong&gt;OX-${i+1}&lt;/strong&gt; 정답: ${item.a}&lt;br&gt;${item.e}&lt;/p&gt;`});
+ mcQuestions.forEach((item,i)=&gt;{html+=`&lt;p&gt;&lt;strong&gt;선다-${i+1}&lt;/strong&gt; 정답: ${item.a+1}. ${item.opts[item.a]}&lt;br&gt;${item.e}&lt;/p&gt;`});
+ shortQuestions.forEach((item,i)=&gt;{html+=`&lt;p&gt;&lt;strong&gt;서술-${i+1}&lt;/strong&gt;&lt;br&gt;${item.e}&lt;/p&gt;`});
+ document.getElementById(&#x27;explainBox&#x27;).style.display=&#x27;block&#x27;;
+ document.getElementById(&#x27;explainBox&#x27;).innerHTML=html;
+}
+function safeFileName(s){return s.replace(/[\\/:*?&quot;&lt;&gt;|\s]+/g,&#x27;_&#x27;);}
+function downloadResult(){
+ if(!lastReport) gradeQuiz();
+ const sid=safeFileName(document.getElementById(&#x27;studentId&#x27;).value.trim()||&#x27;학번미입력&#x27;);
+ const name=safeFileName(document.getElementById(&#x27;studentName&#x27;).value.trim()||&#x27;이름미입력&#x27;);
+ const now=new Date();
+ const stamp=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,&#x27;0&#x27;)}${String(now.getDate()).padStart(2,&#x27;0&#x27;)}_${String(now.getHours()).padStart(2,&#x27;0&#x27;)}${String(now.getMinutes()).padStart(2,&#x27;0&#x27;)}${String(now.getSeconds()).padStart(2,&#x27;0&#x27;)}`;
+ const filename=`${sid}_${name}_1단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:&#x27;text/plain;charset=utf-8&#x27;});
+ const a=document.createElement(&#x27;a&#x27;); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href);
+}
+function resetQuiz(){location.reload();}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</section>
+<section class="unit" id="unit2">
+<iframe id="frame2" title="2단계 컴퓨터와 파이썬 기초" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;2단계 컴퓨터와 파이썬 기초 - 개념기반 목표지향 학습 평가&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:&#x27;Nanum Gothic&#x27;,&#x27;Malgun Gothic&#x27;,Arial,sans-serif;background:#f4f7fb;color:#1f2937;line-height:1.75}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:30px 24px;text-align:center}
+  header h1{margin:0;font-size:32px} header p{margin:8px 0 0;font-size:18px;opacity:.95}
+  .wrap{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1400px;margin:0 auto;padding:20px}
+  nav{position:sticky;top:10px;align-self:start;background:white;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+  nav a{display:block;text-decoration:none;color:#1e40af;padding:10px 12px;border-radius:10px;margin:4px 0;font-weight:700}
+  nav a:hover{background:#eff6ff}
+  main{background:white;border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+  section{margin-bottom:38px;padding-bottom:24px;border-bottom:1px solid #e5e7eb} h2{color:#1d4ed8;font-size:26px;margin-top:0} h3{color:#111827;font-size:21px;margin-top:24px}
+  .goal{background:#ecfeff;border-left:8px solid #0891b2;border-radius:12px;padding:16px;margin:16px 0}.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin:14px 0}
+  .concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#ffffff;border:1px solid #dbeafe;border-radius:14px;padding:16px}.card strong{color:#1d4ed8;font-size:18px}
+  pre{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;font-size:15px;line-height:1.6}.keyword{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:999px;font-weight:700}
+  .student{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:#eff6ff;padding:16px;border-radius:14px;margin-bottom:20px} input[type=text]{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+  .q{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:14px 0}.q-title{font-weight:800;color:#111827;margin-bottom:8px}.choices label{display:block;padding:6px 0}.short{width:100%;min-height:90px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}.blank{width:160px;display:inline-block;margin:0 4px}
+  button{border:0;border-radius:12px;padding:13px 18px;background:#2563eb;color:white;font-weight:800;font-size:16px;cursor:pointer;margin:6px}button:hover{background:#1d4ed8}.btn2{background:#059669}.btn2:hover{background:#047857}.btn3{background:#475569}.btn3:hover{background:#334155}
+  #result{background:#f0fdf4;border:2px solid #86efac;border-radius:14px;padding:18px;margin-top:20px;display:none}.explain{display:none;background:#fffbeb;border-left:6px solid #f59e0b;border-radius:12px;padding:14px;margin-top:10px}.correct{color:#15803d;font-weight:800}.wrong{color:#dc2626;font-weight:800}
+  table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #cbd5e1;padding:10px;text-align:left}th{background:#eff6ff}.rubric td:first-child{font-weight:700;color:#1e40af}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:relative}.blank{width:120px}header h1{font-size:25px}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;h1&gt;2단계. 컴퓨터와 파이썬 기초&lt;/h1&gt;
+  &lt;p&gt;개념기반 목표지향 학습 지도안 · 개념 설명 · 예시 코드 · 자동 채점 평가&lt;/p&gt;
+&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;nav&gt;
+  &lt;a href=&quot;#plan&quot;&gt;학습 지도안&lt;/a&gt;&lt;a href=&quot;#concept&quot;&gt;핵심 개념&lt;/a&gt;&lt;a href=&quot;#code&quot;&gt;예시 코드&lt;/a&gt;&lt;a href=&quot;#practice&quot;&gt;실습 활동&lt;/a&gt;&lt;a href=&quot;#quiz&quot;&gt;평가 문항&lt;/a&gt;&lt;a href=&quot;#essay&quot;&gt;서술형&lt;/a&gt;&lt;a href=&quot;#resultSec&quot;&gt;채점 및 저장&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+&lt;section id=&quot;plan&quot;&gt;
+&lt;h2&gt;Ⅰ. 개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;div class=&quot;goal&quot;&gt;&lt;b&gt;단원 목표&lt;/b&gt;&lt;br&gt;변수, 입력/출력, 조건문, 반복문, 함수, 리스트·딕셔너리를 활용하여 간단한 프로그램을 스스로 작성하고, 문제 해결 과정과 디버깅의 의미를 설명할 수 있다.&lt;/div&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;구분&lt;/th&gt;&lt;th&gt;내용&lt;/th&gt;&lt;th&gt;교수·학습 활동&lt;/th&gt;&lt;th&gt;평가 관점&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;도입&lt;/td&gt;&lt;td&gt;AI 학습을 위한 기본 언어로 Python을 이해&lt;/td&gt;&lt;td&gt;AI 프로그램이 데이터를 처리할 때 코드가 필요한 이유 토의&lt;/td&gt;&lt;td&gt;Python의 역할 설명&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;개념 형성&lt;/td&gt;&lt;td&gt;변수, 입력, 출력, 조건, 반복, 함수, 자료구조&lt;/td&gt;&lt;td&gt;짧은 코드 실행 결과 예측 후 실행&lt;/td&gt;&lt;td&gt;문법 기능 구분&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;탐구&lt;/td&gt;&lt;td&gt;문제 해결 과정과 알고리즘&lt;/td&gt;&lt;td&gt;문제를 작은 단계로 나누고 순서도처럼 설명&lt;/td&gt;&lt;td&gt;절차적 사고&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;실습&lt;/td&gt;&lt;td&gt;이름 입력 인사 프로그램, 점수 판정, 리스트 평균&lt;/td&gt;&lt;td&gt;코드를 작성하고 오류를 고쳐 보기&lt;/td&gt;&lt;td&gt;작성·수정 능력&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;정리&lt;/td&gt;&lt;td&gt;디버깅과 코드 해석&lt;/td&gt;&lt;td&gt;빈칸 코드와 출력 결과 서술&lt;/td&gt;&lt;td&gt;개념 적용 능력&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;h3&gt;핵심 질문&lt;/h3&gt;
+&lt;div class=&quot;box&quot;&gt;컴퓨터가 문제를 해결하려면 왜 &lt;span class=&quot;keyword&quot;&gt;입력 → 처리 → 출력&lt;/span&gt; 과정이 필요할까?&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;concept&quot;&gt;
+&lt;h2&gt;Ⅱ. 개념 상세 설명&lt;/h2&gt;
+&lt;div class=&quot;concept-grid&quot;&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;변수&lt;/strong&gt;&lt;p&gt;값을 저장하는 이름이다. 예: &lt;code&gt;name = &quot;민수&quot;&lt;/code&gt;. 프로그램은 변수를 이용해 데이터를 기억하고 다시 사용한다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;입력/출력&lt;/strong&gt;&lt;p&gt;&lt;code&gt;input()&lt;/code&gt;은 사용자에게 값을 입력받고, &lt;code&gt;print()&lt;/code&gt;는 결과를 화면에 보여 준다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;조건문&lt;/strong&gt;&lt;p&gt;&lt;code&gt;if&lt;/code&gt;, &lt;code&gt;elif&lt;/code&gt;, &lt;code&gt;else&lt;/code&gt;를 사용하여 조건에 따라 다른 명령을 실행한다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;반복문&lt;/strong&gt;&lt;p&gt;&lt;code&gt;for&lt;/code&gt;, &lt;code&gt;while&lt;/code&gt;을 사용하여 같은 일을 여러 번 반복한다. 데이터가 많을 때 매우 중요하다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;함수&lt;/strong&gt;&lt;p&gt;자주 사용하는 명령 묶음이다. &lt;code&gt;def&lt;/code&gt;로 만들며, 재사용성과 가독성을 높인다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;리스트&lt;/strong&gt;&lt;p&gt;여러 값을 순서대로 저장한다. 예: &lt;code&gt;scores = [90, 80, 70]&lt;/code&gt;.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;딕셔너리&lt;/strong&gt;&lt;p&gt;키와 값을 한 쌍으로 저장한다. 예: &lt;code&gt;{&quot;이름&quot;:&quot;민수&quot;, &quot;점수&quot;:90}&lt;/code&gt;.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;strong&gt;디버깅&lt;/strong&gt;&lt;p&gt;프로그램 오류를 찾고 고치는 과정이다. 오류 메시지를 읽고 원인을 추적한다.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;code&quot;&gt;
+&lt;h2&gt;Ⅲ. 개념별 예시 코드&lt;/h2&gt;
+&lt;h3&gt;1. 입력과 출력&lt;/h3&gt;
+&lt;pre&gt;name = input(&quot;이름:&quot;)
+print(&quot;안녕하세요&quot;, name)&lt;/pre&gt;
+&lt;div class=&quot;box&quot;&gt;사용자가 이름을 입력하면, 입력값이 &lt;code&gt;name&lt;/code&gt; 변수에 저장되고 인사 문장이 출력된다.&lt;/div&gt;
+&lt;h3&gt;2. 조건문&lt;/h3&gt;
+&lt;pre&gt;score = 85
+if score &gt;= 90:
+    print(&quot;A&quot;)
+elif score &gt;= 80:
+    print(&quot;B&quot;)
+else:
+    print(&quot;C&quot;)&lt;/pre&gt;
+&lt;h3&gt;3. 반복문&lt;/h3&gt;
+&lt;pre&gt;for i in range(1, 6):
+    print(i)&lt;/pre&gt;
+&lt;h3&gt;4. 함수&lt;/h3&gt;
+&lt;pre&gt;def greet(name):
+    return &quot;안녕하세요 &quot; + name
+
+print(greet(&quot;지아&quot;))&lt;/pre&gt;
+&lt;h3&gt;5. 리스트와 딕셔너리&lt;/h3&gt;
+&lt;pre&gt;scores = [90, 80, 70]
+student = {&quot;이름&quot;: &quot;민수&quot;, &quot;점수&quot;: 90}
+
+print(sum(scores) / len(scores))
+print(student[&quot;이름&quot;])&lt;/pre&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;practice&quot;&gt;
+&lt;h2&gt;Ⅳ. 실습 활동&lt;/h2&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;실습 1.&lt;/b&gt; 이름을 입력받아 인사하는 프로그램을 작성한다.&lt;/div&gt;
+&lt;pre&gt;name = input(&quot;이름:&quot;)
+print(&quot;안녕하세요&quot;, name)&lt;/pre&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;실습 2.&lt;/b&gt; 점수를 입력받아 80점 이상이면 “통과”, 아니면 “다시 도전”을 출력한다.&lt;/div&gt;
+&lt;pre&gt;score = int(input(&quot;점수:&quot;))
+if score &gt;= 80:
+    print(&quot;통과&quot;)
+else:
+    print(&quot;다시 도전&quot;)&lt;/pre&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;실습 3.&lt;/b&gt; 리스트에 저장된 점수의 평균을 구한다.&lt;/div&gt;
+&lt;pre&gt;scores = [100, 90, 80]
+avg = sum(scores) / len(scores)
+print(avg)&lt;/pre&gt;
+&lt;h3&gt;문제 해결 과정&lt;/h3&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;단계&lt;/th&gt;&lt;th&gt;설명&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;문제 이해&lt;/td&gt;&lt;td&gt;무엇을 입력받고 무엇을 출력할지 정한다.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;알고리즘 설계&lt;/td&gt;&lt;td&gt;해결 순서를 단계별로 작성한다.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;코딩&lt;/td&gt;&lt;td&gt;파이썬 문법으로 구현한다.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;테스트&lt;/td&gt;&lt;td&gt;여러 입력값으로 실행한다.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;디버깅&lt;/td&gt;&lt;td&gt;오류를 찾고 수정한다.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;quiz&quot;&gt;
+&lt;h2&gt;Ⅴ. 평가 문항&lt;/h2&gt;
+&lt;div class=&quot;student&quot;&gt;&lt;div&gt;&lt;label&gt;학번&lt;/label&gt;&lt;input id=&quot;sid&quot; type=&quot;text&quot; placeholder=&quot;예: 1100&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;이름&lt;/label&gt;&lt;input id=&quot;sname&quot; type=&quot;text&quot; placeholder=&quot;예: 인수샘&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3&gt;OX 퀴즈 10개&lt;/h3&gt;
+&lt;div id=&quot;oxArea&quot;&gt;&lt;/div&gt;
+&lt;h3&gt;5지선다형 7개&lt;/h3&gt;
+&lt;div id=&quot;mcArea&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;essay&quot;&gt;
+&lt;h2&gt;Ⅵ. 코드 서술형 3개&lt;/h2&gt;
+&lt;div class=&quot;q&quot;&gt;&lt;div class=&quot;q-title&quot;&gt;서술형 1. 빈칸 채우기&lt;/div&gt;&lt;pre&gt;name = &lt;input class=&quot;blank&quot; id=&quot;e1&quot; type=&quot;text&quot; placeholder=&quot;빈칸&quot;&gt;(&quot;이름:&quot;)
+print(&quot;안녕하세요&quot;, name)&lt;/pre&gt;&lt;p&gt;위 코드에서 사용자 입력을 받기 위해 빈칸에 들어갈 파이썬 함수는?&lt;/p&gt;&lt;textarea class=&quot;short&quot; id=&quot;e1desc&quot; placeholder=&quot;설명을 쓰세요.&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;explain&quot; id=&quot;ex_e1&quot;&gt;정답: input. input()은 사용자에게 문자열을 입력받는 함수이다.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;q&quot;&gt;&lt;div class=&quot;q-title&quot;&gt;서술형 2. 빈줄 완성&lt;/div&gt;&lt;pre&gt;score = 75
+if score &gt;= 60:
+    print(&quot;합격&quot;)
+else:
+    &lt;input class=&quot;blank&quot; id=&quot;e2&quot; type=&quot;text&quot; placeholder=&quot;빈줄&quot;&gt;&lt;/pre&gt;&lt;p&gt;점수가 60점 미만일 때 “불합격”을 출력하도록 빈줄을 완성하시오.&lt;/p&gt;&lt;textarea class=&quot;short&quot; id=&quot;e2desc&quot; placeholder=&quot;설명을 쓰세요.&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;explain&quot; id=&quot;ex_e2&quot;&gt;정답: print(&quot;불합격&quot;). else는 조건이 거짓일 때 실행되는 부분이다.&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;q&quot;&gt;&lt;div class=&quot;q-title&quot;&gt;서술형 3. 출력 결과 쓰기&lt;/div&gt;&lt;pre&gt;numbers = [1, 2, 3]
+total = 0
+for n in numbers:
+    total = total + n
+print(total)&lt;/pre&gt;&lt;p&gt;위 코드의 출력 결과와 이유를 쓰시오.&lt;/p&gt;&lt;input class=&quot;blank&quot; id=&quot;e3&quot; type=&quot;text&quot; placeholder=&quot;출력 결과&quot;&gt;&lt;textarea class=&quot;short&quot; id=&quot;e3desc&quot; placeholder=&quot;이유를 쓰세요.&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;explain&quot; id=&quot;ex_e3&quot;&gt;정답: 6. 리스트의 1, 2, 3을 반복하며 total에 더하므로 1+2+3=6이다.&lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;resultSec&quot;&gt;
+&lt;h2&gt;Ⅶ. 채점 및 TXT 저장&lt;/h2&gt;
+&lt;button onclick=&quot;gradeAll()&quot;&gt;채점하기&lt;/button&gt;&lt;button class=&quot;btn2&quot; onclick=&quot;downloadTxt()&quot;&gt;TXT 저장하기&lt;/button&gt;&lt;button class=&quot;btn3&quot; onclick=&quot;showAllExplanations()&quot;&gt;상세 풀이 전체 보기&lt;/button&gt;
+&lt;div id=&quot;result&quot;&gt;&lt;/div&gt;
+&lt;h3&gt;서술형 채점 기준&lt;/h3&gt;
+&lt;table class=&quot;rubric&quot;&gt;&lt;tr&gt;&lt;th&gt;문항&lt;/th&gt;&lt;th&gt;배점&lt;/th&gt;&lt;th&gt;기준&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;서술형 1&lt;/td&gt;&lt;td&gt;5점&lt;/td&gt;&lt;td&gt;input을 정확히 쓰고 입력 함수의 의미를 설명&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;서술형 2&lt;/td&gt;&lt;td&gt;5점&lt;/td&gt;&lt;td&gt;print(&quot;불합격&quot;) 형태를 정확히 작성&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;서술형 3&lt;/td&gt;&lt;td&gt;5점&lt;/td&gt;&lt;td&gt;출력값 6과 반복 누적 원리를 설명&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const ox=[
+ [&#x27;변수는 값을 저장하기 위해 붙이는 이름이다.&#x27;, &#x27;O&#x27;, &#x27;변수는 데이터를 저장하고 다시 사용하기 위한 이름이다.&#x27;],
+ [&#x27;input() 함수는 화면에 결과를 출력하는 함수이다.&#x27;, &#x27;X&#x27;, &#x27;input()은 입력 함수이고, 출력은 print()가 담당한다.&#x27;],
+ [&#x27;print()는 프로그램의 결과를 화면에 보여 줄 수 있다.&#x27;, &#x27;O&#x27;, &#x27;print()는 값을 화면에 출력한다.&#x27;],
+ [&#x27;조건문은 조건에 따라 실행할 명령을 다르게 선택한다.&#x27;, &#x27;O&#x27;, &#x27;if문은 조건의 참/거짓에 따라 분기한다.&#x27;],
+ [&#x27;for문은 반복 작업을 표현할 수 없다.&#x27;, &#x27;X&#x27;, &#x27;for문은 정해진 범위를 반복할 때 사용한다.&#x27;],
+ [&#x27;함수는 코드를 묶어 재사용하기 위해 사용할 수 있다.&#x27;, &#x27;O&#x27;, &#x27;함수는 코드 재사용성과 가독성을 높인다.&#x27;],
+ [&#x27;리스트는 여러 값을 순서대로 저장할 수 있다.&#x27;, &#x27;O&#x27;, &#x27;리스트는 순서가 있는 자료구조이다.&#x27;],
+ [&#x27;딕셔너리는 키와 값의 쌍으로 데이터를 저장한다.&#x27;, &#x27;O&#x27;, &#x27;딕셔너리는 key:value 형태로 데이터를 저장한다.&#x27;],
+ [&#x27;디버깅은 프로그램을 예쁘게 꾸미는 과정이다.&#x27;, &#x27;X&#x27;, &#x27;디버깅은 오류를 찾고 수정하는 과정이다.&#x27;],
+ [&#x27;알고리즘은 문제를 해결하기 위한 절차나 방법이다.&#x27;, &#x27;O&#x27;, &#x27;알고리즘은 문제 해결 순서를 의미한다.&#x27;]
+];
+const mc=[
+ [&#x27;Python에서 변수에 값을 저장하는 올바른 예는?&#x27;, [&#x27;name == &quot;민수&quot;&#x27;,&#x27;name = &quot;민수&quot;&#x27;,&#x27;name : &quot;민수&quot;&#x27;,&#x27;name -&gt; &quot;민수&quot;&#x27;,&#x27;name &lt;= &quot;민수&quot;&#x27;], 1, &#x27;= 기호는 오른쪽 값을 왼쪽 변수에 저장한다.&#x27;],
+ [&#x27;사용자에게 값을 입력받는 함수는?&#x27;, [&#x27;print()&#x27;,&#x27;input()&#x27;,&#x27;range()&#x27;,&#x27;len()&#x27;,&#x27;sum()&#x27;], 1, &#x27;input()은 사용자 입력을 문자열로 받는다.&#x27;],
+ [&#x27;화면에 결과를 출력하는 함수는?&#x27;, [&#x27;show()&#x27;,&#x27;display()&#x27;,&#x27;print()&#x27;,&#x27;input()&#x27;,&#x27;output()&#x27;], 2, &#x27;print()가 화면 출력 함수이다.&#x27;],
+ [&#x27;조건문에 사용하는 대표 키워드는?&#x27;, [&#x27;for&#x27;,&#x27;def&#x27;,&#x27;if&#x27;,&#x27;list&#x27;,&#x27;dict&#x27;], 2, &#x27;if는 조건에 따라 실행 여부를 결정한다.&#x27;],
+ [&#x27;1부터 5까지 반복 출력할 때 적절한 구조는?&#x27;, [&#x27;조건문&#x27;,&#x27;반복문&#x27;,&#x27;주석&#x27;,&#x27;문자열&#x27;,&#x27;오류&#x27;], 1, &#x27;반복문은 같은 작업을 여러 번 수행한다.&#x27;],
+ [&#x27;함수를 정의할 때 사용하는 키워드는?&#x27;, [&#x27;make&#x27;,&#x27;function&#x27;,&#x27;def&#x27;,&#x27;return&#x27;,&#x27;class&#x27;], 2, &#x27;파이썬 함수 정의는 def로 시작한다.&#x27;],
+ [&#x27;{&quot;이름&quot;:&quot;민수&quot;, &quot;점수&quot;:90} 자료구조의 이름은?&#x27;, [&#x27;리스트&#x27;,&#x27;튜플&#x27;,&#x27;문자열&#x27;,&#x27;딕셔너리&#x27;,&#x27;정수&#x27;], 3, &#x27;키와 값의 쌍은 딕셔너리이다.&#x27;]
+];
+function render(){
+ let oxHtml=&#x27;&#x27;; ox.forEach((q,i)=&gt;{oxHtml+=`&lt;div class=&quot;q&quot;&gt;&lt;div class=&quot;q-title&quot;&gt;OX ${i+1}. ${q[0]}&lt;/div&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;O&quot;&gt; O&lt;/label&gt; &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;div class=&quot;explain&quot; id=&quot;ex_ox${i}&quot;&gt;정답: ${q[1]} - ${q[2]}&lt;/div&gt;&lt;/div&gt;`}); document.getElementById(&#x27;oxArea&#x27;).innerHTML=oxHtml;
+ let mcHtml=&#x27;&#x27;; mc.forEach((q,i)=&gt;{mcHtml+=`&lt;div class=&quot;q&quot;&gt;&lt;div class=&quot;q-title&quot;&gt;선다 ${i+1}. ${q[0]}&lt;/div&gt;&lt;div class=&quot;choices&quot;&gt;`; q[1].forEach((c,j)=&gt;{mcHtml+=`&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;mc${i}&quot; value=&quot;${j}&quot;&gt; ${j+1}. ${c}&lt;/label&gt;`}); mcHtml+=`&lt;/div&gt;&lt;div class=&quot;explain&quot; id=&quot;ex_mc${i}&quot;&gt;정답: ${q[2]+1}번 - ${q[3]}&lt;/div&gt;&lt;/div&gt;`}); document.getElementById(&#x27;mcArea&#x27;).innerHTML=mcHtml;
+}
+render();
+let lastReport=&#x27;&#x27;;
+function valRadio(name){let r=document.querySelector(`input[name=&quot;${name}&quot;]:checked`);return r?r.value:null}
+function norm(s){return (s||&#x27;&#x27;).replace(/\s/g,&#x27;&#x27;).replace(/&#x27;/g,&#x27;&quot;&#x27;).toLowerCase()}
+function gradeAll(){
+ let score=0,total=10*3+7*5+15; let lines=[]; lines.push(&#x27;2단원 컴퓨터와 파이썬 기초 평가 결과&#x27;);
+ lines.push(&#x27;학번: &#x27;+(sid.value||&#x27;미입력&#x27;)); lines.push(&#x27;이름: &#x27;+(sname.value||&#x27;미입력&#x27;)); lines.push(&#x27;응시시각: &#x27;+new Date().toLocaleString()); lines.push(&#x27;&#x27;);
+ ox.forEach((q,i)=&gt;{let a=valRadio(&#x27;ox&#x27;+i);let ok=a===q[1];if(ok)score+=3;lines.push(`OX${i+1}: 제출=${a||&#x27;미응답&#x27;} / 정답=${q[1]} / ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 풀이=${q[2]}`);document.getElementById(&#x27;ex_ox&#x27;+i).style.display=&#x27;block&#x27;});
+ mc.forEach((q,i)=&gt;{let a=valRadio(&#x27;mc&#x27;+i);let ok=Number(a)===q[2];if(ok)score+=5;lines.push(`선다${i+1}: 제출=${a?Number(a)+1:&#x27;미응답&#x27;} / 정답=${q[2]+1} / ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 풀이=${q[3]}`);document.getElementById(&#x27;ex_mc&#x27;+i).style.display=&#x27;block&#x27;});
+ let e1ok=norm(e1.value)===&#x27;input&#x27;; if(e1ok)score+=5; document.getElementById(&#x27;ex_e1&#x27;).style.display=&#x27;block&#x27;; lines.push(`서술형1: 제출=${e1.value} / 정답=input / ${e1ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 설명=${e1desc.value}`);
+ let e2n=norm(e2.value); let e2ok=e2n===&#x27;print(&quot;불합격&quot;)&#x27;||e2n===&#x27;print(불합격)&#x27;; if(e2ok)score+=5; document.getElementById(&#x27;ex_e2&#x27;).style.display=&#x27;block&#x27;; lines.push(`서술형2: 제출=${e2.value} / 정답=print(&quot;불합격&quot;) / ${e2ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 설명=${e2desc.value}`);
+ let e3ok=norm(e3.value)===&#x27;6&#x27;; if(e3ok)score+=5; document.getElementById(&#x27;ex_e3&#x27;).style.display=&#x27;block&#x27;; lines.push(`서술형3: 제출=${e3.value} / 정답=6 / ${e3ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 설명=${e3desc.value}`);
+ lines.push(&#x27;&#x27;); lines.push(`총점: ${score} / ${total}`); lines.push(&#x27;상세 풀이: 화면의 각 문항 아래 풀이 참조&#x27;); lastReport=lines.join(&#x27;\n&#x27;);
+ result.style.display=&#x27;block&#x27;; result.innerHTML=`&lt;h3&gt;채점 결과&lt;/h3&gt;&lt;p&gt;&lt;b&gt;총점: ${score} / ${total}&lt;/b&gt;&lt;/p&gt;&lt;p&gt;상세 풀이가 각 문항 아래에 표시되었습니다.&lt;/p&gt;`;
+}
+function showAllExplanations(){document.querySelectorAll(&#x27;.explain&#x27;).forEach(e=&gt;e.style.display=&#x27;block&#x27;)}
+function downloadTxt(){
+ if(!lastReport) gradeAll();
+ const id=(sid.value||&#x27;학번&#x27;).trim(); const name=(sname.value||&#x27;이름&#x27;).trim(); const now=new Date();
+ const pad=n=&gt;String(n).padStart(2,&#x27;0&#x27;); const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+ const filename=`${id}_${name}_2단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:&#x27;text/plain;charset=utf-8&#x27;}); const a=document.createElement(&#x27;a&#x27;); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</section>
+<section class="unit" id="unit3">
+<iframe id="frame3" title="3단계 데이터와 수학 기초" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+&lt;title&gt;AI 3단계 데이터와 수학 기초 학습평가&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:&#x27;Nanum Gothic&#x27;,&#x27;Malgun Gothic&#x27;,Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.7}
+  header{background:linear-gradient(135deg,#1d4ed8,#0f766e);color:#fff;padding:32px 22px;text-align:center}
+  header h1{margin:0;font-size:30px} header p{margin:10px 0 0;font-size:17px;opacity:.95}
+  .wrap{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1280px;margin:0 auto;padding:20px}
+  nav{position:sticky;top:12px;align-self:start;background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 25px rgba(15,23,42,.08)}
+  nav a{display:block;text-decoration:none;color:#1e3a8a;padding:10px 12px;border-radius:10px;margin:5px 0;font-weight:700}
+  nav a:hover{background:#e0f2fe}
+  main{min-width:0}.card{background:#fff;border-radius:20px;padding:24px;margin-bottom:20px;box-shadow:0 8px 25px rgba(15,23,42,.08)}
+  h2{color:#0f766e;border-left:8px solid #0f766e;padding-left:12px;margin-top:0} h3{color:#1d4ed8;margin-top:26px}
+  .goal{background:#ecfeff;border:1px solid #67e8f9;padding:16px;border-radius:14px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px}.tag{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:999px;padding:4px 10px;margin:3px;font-size:13px;font-weight:700}
+  pre{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;font-size:14px;line-height:1.55} code{font-family:Consolas,monospace}.q{border:1px solid #dbeafe;background:#f8fbff;border-radius:14px;padding:16px;margin:14px 0}.q b{color:#0f172a}.choice{display:block;margin:7px 0;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid #e5e7eb}.choice:hover{background:#f0f9ff}.answer{display:none;background:#fefce8;border-left:6px solid #eab308;padding:12px;border-radius:10px;margin-top:10px}.result{font-size:20px;font-weight:900;color:#dc2626}.btn{border:0;border-radius:12px;padding:12px 18px;margin:6px;cursor:pointer;font-weight:800;background:#1d4ed8;color:#fff}.btn.secondary{background:#0f766e}.btn.gray{background:#475569} input[type=text]{padding:11px;border:1px solid #cbd5e1;border-radius:10px;width:230px;max-width:100%} textarea{width:100%;min-height:80px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-family:inherit}.rubric{font-size:14px;color:#475569;background:#f1f5f9;padding:10px;border-radius:10px}.correct{color:#15803d;font-weight:900}.wrong{color:#b91c1c;font-weight:900} table{border-collapse:collapse;width:100%;background:#fff} th,td{border:1px solid #cbd5e1;padding:10px;text-align:center} th{background:#e0f2fe}@media(max-width:850px){.wrap{grid-template-columns:1fr}nav{position:static}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;h1&gt;3단계. 데이터와 수학 기초&lt;/h1&gt;
+  &lt;p&gt;AI는 수학과 데이터를 바탕으로 동작합니다.&lt;/p&gt;
+&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;nav&gt;
+  &lt;a href=&quot;#plan&quot;&gt;학습 지도안&lt;/a&gt;&lt;a href=&quot;#concept&quot;&gt;개념 설명&lt;/a&gt;&lt;a href=&quot;#code&quot;&gt;예시 코드&lt;/a&gt;&lt;a href=&quot;#quiz&quot;&gt;평가 문항&lt;/a&gt;&lt;a href=&quot;#essay&quot;&gt;서술형&lt;/a&gt;&lt;a href=&quot;#submit&quot;&gt;채점·저장&lt;/a&gt;&lt;a href=&quot;#solutions&quot;&gt;상세 풀이&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+&lt;section id=&quot;plan&quot; class=&quot;card&quot;&gt;
+&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;div class=&quot;goal&quot;&gt;목표: 데이터를 숫자로 이해하고, 평균·분산·확률·그래프·표 형태 데이터를 이용해 간단한 분석을 수행한다.&lt;/div&gt;
+&lt;h3&gt;핵심 개념&lt;/h3&gt;
+&lt;span class=&quot;tag&quot;&gt;비율&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;함수&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;좌표와 그래프&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;확률·통계&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;평균·분산&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;행렬&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;CSV&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;표 데이터&lt;/span&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;div class=&quot;mini&quot;&gt;&lt;b&gt;도입&lt;/b&gt;&lt;br&gt;AI가 숫자 데이터로 세상을 이해한다는 점을 성적, 기온, 이미지 픽셀 예로 확인한다.&lt;/div&gt;
+&lt;div class=&quot;mini&quot;&gt;&lt;b&gt;개념 형성&lt;/b&gt;&lt;br&gt;평균은 대표값, 분산은 흩어진 정도, 그래프는 데이터 변화와 관계를 시각적으로 보여 준다는 개념을 학습한다.&lt;/div&gt;
+&lt;div class=&quot;mini&quot;&gt;&lt;b&gt;탐구 활동&lt;/b&gt;&lt;br&gt;학생 성적 표와 기온 데이터를 이용해 평균, 분산, 최고값, 최저값을 계산한다.&lt;/div&gt;
+&lt;div class=&quot;mini&quot;&gt;&lt;b&gt;정리 평가&lt;/b&gt;&lt;br&gt;데이터 분석 코드의 빈칸과 출력 결과를 설명하며 AI 학습의 기초가 데이터 처리임을 정리한다.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id=&quot;concept&quot; class=&quot;card&quot;&gt;
+&lt;h2&gt;개념 상세 설명&lt;/h2&gt;
+&lt;h3&gt;1. 비율과 함수&lt;/h3&gt;&lt;p&gt;비율은 전체 중 일부가 차지하는 정도입니다. 예를 들어 30명 중 24명이 과제를 제출했다면 제출률은 24/30 = 0.8, 즉 80%입니다. 함수는 입력을 넣으면 일정한 규칙에 따라 출력이 나오는 관계입니다. AI 모델도 입력 데이터가 들어오면 예측 결과를 출력한다는 점에서 함수처럼 이해할 수 있습니다.&lt;/p&gt;
+&lt;h3&gt;2. 좌표와 그래프&lt;/h3&gt;&lt;p&gt;좌표는 데이터를 위치로 표현하는 방법입니다. x축에 시간, y축에 기온을 두면 기온 변화 그래프를 만들 수 있습니다. 그래프를 보면 숫자 목록만 볼 때보다 증가, 감소, 이상값을 쉽게 파악할 수 있습니다.&lt;/p&gt;
+&lt;h3&gt;3. 확률·통계&lt;/h3&gt;&lt;p&gt;확률은 어떤 일이 일어날 가능성을 수로 나타낸 것입니다. 통계는 여러 데이터를 요약하고 해석하는 방법입니다. AI는 많은 데이터에서 패턴을 찾기 때문에 확률과 통계의 기초 개념이 중요합니다.&lt;/p&gt;
+&lt;h3&gt;4. 평균과 분산&lt;/h3&gt;&lt;p&gt;평균은 데이터의 중심을 나타내는 대표값입니다. 분산은 각 데이터가 평균에서 얼마나 떨어져 있는지의 평균적인 정도입니다. 평균이 같아도 분산이 크면 데이터가 넓게 퍼져 있고, 분산이 작으면 데이터가 평균 주변에 모여 있습니다.&lt;/p&gt;
+&lt;h3&gt;5. 기초 행렬&lt;/h3&gt;&lt;p&gt;행렬은 숫자를 행과 열로 배열한 구조입니다. 표 데이터, 이미지 픽셀, 인공지능 모델의 가중치도 행렬 형태로 표현할 수 있습니다.&lt;/p&gt;
+&lt;h3&gt;6. CSV와 표 형태 데이터&lt;/h3&gt;&lt;p&gt;CSV는 쉼표로 구분된 텍스트 데이터 파일입니다. 이름, 점수, 날짜, 기온처럼 행과 열로 구성된 데이터를 저장할 때 자주 사용됩니다.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id=&quot;code&quot; class=&quot;card&quot;&gt;
+&lt;h2&gt;예시 코드&lt;/h2&gt;
+&lt;h3&gt;예시 1. 학생 성적 분석&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;scores = [80, 90, 70, 100, 60]
+avg = sum(scores) / len(scores)
+variance = sum((x - avg) ** 2 for x in scores) / len(scores)
+
+print(&quot;평균:&quot;, avg)
+print(&quot;분산:&quot;, variance)
+print(&quot;최고점:&quot;, max(scores))&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;예시 2. 표 형태 데이터 분석&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;students = [
+    {&quot;name&quot;: &quot;민수&quot;, &quot;score&quot;: 85},
+    {&quot;name&quot;: &quot;지아&quot;, &quot;score&quot;: 92},
+    {&quot;name&quot;: &quot;하준&quot;, &quot;score&quot;: 78}
+]
+
+for s in students:
+    if s[&quot;score&quot;] &gt;= 90:
+        print(s[&quot;name&quot;], &quot;우수&quot;)
+    else:
+        print(s[&quot;name&quot;], &quot;보통&quot;)&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;예시 3. CSV 파일 읽기 기초&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;import csv
+
+with open(&quot;weather.csv&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    reader = csv.reader(f)
+    for row in reader:
+        print(row)&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;예시 4. 기온 데이터 분석&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;temps = [12, 15, 17, 16, 20, 22, 21]
+print(&quot;평균 기온:&quot;, sum(temps) / len(temps))
+print(&quot;가장 높은 기온:&quot;, max(temps))
+print(&quot;가장 낮은 기온:&quot;, min(temps))&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;날짜&lt;/th&gt;&lt;th&gt;기온&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;월&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;화&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;수&lt;/td&gt;&lt;td&gt;17&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;목&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;금&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/section&gt;
+&lt;section id=&quot;quiz&quot; class=&quot;card&quot;&gt;
+&lt;h2&gt;OX 퀴즈 10개&lt;/h2&gt;
+&lt;div id=&quot;oxBox&quot;&gt;&lt;/div&gt;
+&lt;h2&gt;5지선다형 7개&lt;/h2&gt;
+&lt;div id=&quot;mcBox&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id=&quot;essay&quot; class=&quot;card&quot;&gt;
+&lt;h2&gt;코드 기반 서술형 3개&lt;/h2&gt;
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;서술형 1. 빈칸 채우기&lt;/b&gt;&lt;pre&gt;&lt;code&gt;scores = [70, 80, 90]
+avg = sum(scores) / ______(scores)
+print(avg)&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;빈칸에 들어갈 코드를 쓰고, 출력 결과를 설명하세요.&lt;/p&gt;&lt;textarea id=&quot;e1&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;rubric&quot;&gt;기준 답안: len / 평균을 구하기 위해 데이터 개수로 나눔 / 출력 80.0&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;서술형 2. 빈줄 코드 작성&lt;/b&gt;&lt;pre&gt;&lt;code&gt;temps = [10, 12, 15, 13]
+# 아래 빈줄에 가장 높은 기온을 출력하는 코드를 작성하시오.
+
+&lt;/code&gt;&lt;/pre&gt;&lt;textarea id=&quot;e2&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;rubric&quot;&gt;기준 답안: print(max(temps)) 또는 최고 기온을 구하는 동등한 코드&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;서술형 3. 출력 결과 설명&lt;/b&gt;&lt;pre&gt;&lt;code&gt;data = [2, 4, 6, 8]
+mean = sum(data) / len(data)
+print(mean)&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;출력 결과와 그 이유를 설명하세요.&lt;/p&gt;&lt;textarea id=&quot;e3&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;rubric&quot;&gt;기준 답안: 5.0 / 합계 20을 데이터 개수 4로 나누었기 때문&lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id=&quot;submit&quot; class=&quot;card&quot;&gt;
+&lt;h2&gt;채점 및 TXT 저장&lt;/h2&gt;
+&lt;p&gt;학번과 이름을 입력한 뒤 채점하세요. 서술형은 기준어 포함 여부로 보조 채점되며, 교사가 최종 확인할 수 있습니다.&lt;/p&gt;
+&lt;p&gt;&lt;input id=&quot;sid&quot; type=&quot;text&quot; placeholder=&quot;학번&quot;&gt; &lt;input id=&quot;sname&quot; type=&quot;text&quot; placeholder=&quot;이름&quot;&gt;&lt;/p&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;grade()&quot;&gt;자동 채점&lt;/button&gt;&lt;button class=&quot;btn secondary&quot; onclick=&quot;downloadTxt()&quot;&gt;학번_이름_3단원_점수_응시시각.txt 저장&lt;/button&gt;&lt;button class=&quot;btn gray&quot; onclick=&quot;showSolutions()&quot;&gt;상세 풀이 보기&lt;/button&gt;
+&lt;div id=&quot;result&quot; class=&quot;result&quot;&gt;&lt;/div&gt;&lt;div id=&quot;feedback&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id=&quot;solutions&quot; class=&quot;card&quot;&gt;
+&lt;h2&gt;상세 풀이&lt;/h2&gt;&lt;div id=&quot;solutionBox&quot;&gt;채점 후 또는 버튼을 누르면 상세 풀이가 표시됩니다.&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;&lt;/div&gt;
+&lt;script&gt;
+const ox=[
+[&#x27;AI는 데이터를 숫자나 기호로 표현하여 패턴을 찾을 수 있다.&#x27;,&#x27;O&#x27;,&#x27;AI는 텍스트, 이미지, 소리 등도 내부적으로 숫자 데이터로 바꾸어 처리한다.&#x27;],
+[&#x27;평균은 데이터가 얼마나 흩어져 있는지 직접 나타내는 값이다.&#x27;,&#x27;X&#x27;,&#x27;평균은 중심을 나타내고, 흩어진 정도는 분산이나 표준편차로 나타낸다.&#x27;],
+[&#x27;분산이 클수록 데이터가 평균 주변에 더 촘촘히 모여 있다는 뜻이다.&#x27;,&#x27;X&#x27;,&#x27;분산이 클수록 평균에서 멀리 떨어진 값이 많다는 뜻이다.&#x27;],
+[&#x27;CSV는 쉼표로 값을 구분하는 데이터 파일 형식이다.&#x27;,&#x27;O&#x27;,&#x27;CSV는 Comma-Separated Values의 약자로 표 형태 데이터를 저장할 때 사용된다.&#x27;],
+[&#x27;표 형태 데이터는 행과 열로 구성된다.&#x27;,&#x27;O&#x27;,&#x27;학생 성적표처럼 한 행은 한 대상, 열은 속성을 나타내는 경우가 많다.&#x27;],
+[&#x27;그래프는 데이터의 변화나 관계를 시각적으로 이해하게 해 준다.&#x27;,&#x27;O&#x27;,&#x27;기온 변화, 성적 비교, 확률 분포 등을 직관적으로 볼 수 있다.&#x27;],
+[&#x27;행렬은 숫자를 한 줄로만 나열한 구조이다.&#x27;,&#x27;X&#x27;,&#x27;행렬은 행과 열을 가진 2차원 배열 구조이다.&#x27;],
+[&#x27;확률은 어떤 일이 일어날 가능성을 수로 표현한 것이다.&#x27;,&#x27;O&#x27;,&#x27;예측 모델의 결과도 확률값으로 나타나는 경우가 많다.&#x27;],
+[&#x27;데이터 수집 과정에서는 데이터의 출처와 신뢰성을 확인할 필요가 없다.&#x27;,&#x27;X&#x27;,&#x27;잘못된 데이터는 잘못된 분석과 AI 판단으로 이어질 수 있다.&#x27;],
+[&#x27;함수는 입력과 출력의 관계를 나타내며 AI 모델 이해에도 도움이 된다.&#x27;,&#x27;O&#x27;,&#x27;AI 모델은 입력을 받아 예측값을 출력하는 함수처럼 볼 수 있다.&#x27;]
+];
+const mc=[
+[&#x27;다음 중 데이터의 중심을 나타내는 대표값으로 가장 적절한 것은?&#x27;,[&#x27;분산&#x27;,&#x27;평균&#x27;,&#x27;CSV&#x27;,&#x27;행렬&#x27;,&#x27;좌표&#x27;],1,&#x27;평균은 여러 데이터의 중심을 대표하는 값이다.&#x27;],
+[&#x27;CSV 파일에 대한 설명으로 옳은 것은?&#x27;,[&#x27;이미지만 저장한다&#x27;,&#x27;쉼표로 값을 구분한다&#x27;,&#x27;파이썬에서 사용할 수 없다&#x27;,&#x27;항상 그래프만 저장한다&#x27;,&#x27;반드시 인터넷 연결이 필요하다&#x27;],1,&#x27;CSV는 쉼표로 구분된 표 형태 텍스트 데이터이다.&#x27;],
+[&#x27;[10, 20, 30]의 평균은?&#x27;,[&#x27;10&#x27;,&#x27;15&#x27;,&#x27;20&#x27;,&#x27;25&#x27;,&#x27;30&#x27;],2,&#x27;(10+20+30)/3 = 20이다.&#x27;],
+[&#x27;분산이 의미하는 것은?&#x27;,[&#x27;데이터의 총합&#x27;,&#x27;데이터 개수&#x27;,&#x27;데이터가 평균에서 흩어진 정도&#x27;,&#x27;데이터 파일 이름&#x27;,&#x27;데이터의 문자 수&#x27;],2,&#x27;분산은 각 값이 평균에서 얼마나 떨어져 있는지를 나타낸다.&#x27;],
+[&#x27;표 형태 데이터에서 열(column)이 주로 의미하는 것은?&#x27;,[&#x27;하나의 대상&#x27;,&#x27;속성 또는 변수&#x27;,&#x27;파일 확장자&#x27;,&#x27;그래프 제목&#x27;,&#x27;출력 명령&#x27;],1,&#x27;열은 이름, 점수, 날짜, 기온처럼 데이터의 속성을 나타낸다.&#x27;],
+[&#x27;기온의 시간 변화 파악에 가장 적절한 표현 방법은?&#x27;,[&#x27;무작위 숫자&#x27;,&#x27;꺾은선 그래프&#x27;,&#x27;압축 파일&#x27;,&#x27;비밀번호&#x27;,&#x27;단일 문자&#x27;],1,&#x27;시간 순서에 따른 변화는 꺾은선 그래프가 적절하다.&#x27;],
+[&#x27;AI 학습에서 데이터가 중요한 이유로 가장 적절한 것은?&#x27;,[&#x27;데이터 없이도 항상 정확히 판단하기 때문&#x27;,&#x27;데이터에서 패턴을 찾아 판단 기준을 만들기 때문&#x27;,&#x27;데이터는 결과와 무관하기 때문&#x27;,&#x27;데이터는 코드를 느리게만 하기 때문&#x27;,&#x27;데이터는 화면 장식이기 때문&#x27;],1,&#x27;AI는 많은 데이터에서 패턴을 학습하여 새로운 입력을 판단한다.&#x27;]
+];
+function render(){
+ let oxHtml=&#x27;&#x27;; ox.forEach((q,i)=&gt;{oxHtml+=`&lt;div class=&quot;q&quot;&gt;&lt;b&gt;OX ${i+1}.&lt;/b&gt; ${q[0]}&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;div class=&quot;answer&quot; id=&quot;oxA${i}&quot;&gt;정답: ${q[1]}&lt;br&gt;${q[2]}&lt;/div&gt;&lt;/div&gt;`}); document.getElementById(&#x27;oxBox&#x27;).innerHTML=oxHtml;
+ let mcHtml=&#x27;&#x27;; mc.forEach((q,i)=&gt;{mcHtml+=`&lt;div class=&quot;q&quot;&gt;&lt;b&gt;객관식 ${i+1}.&lt;/b&gt; ${q[0]}`; q[1].forEach((c,j)=&gt;{mcHtml+=`&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc${i}&quot; value=&quot;${j}&quot;&gt; ${j+1}. ${c}&lt;/label&gt;`}); mcHtml+=`&lt;div class=&quot;answer&quot; id=&quot;mcA${i}&quot;&gt;정답: ${q[2]+1}번&lt;br&gt;${q[3]}&lt;/div&gt;&lt;/div&gt;`}); document.getElementById(&#x27;mcBox&#x27;).innerHTML=mcHtml;
+}
+render(); let lastReport=&#x27;&#x27;;
+function val(name){let r=document.querySelector(`input[name=&quot;${name}&quot;]:checked`);return r?r.value:null}
+function essayScore(){let score=0, detail=[]; const a1=document.getElementById(&#x27;e1&#x27;).value.toLowerCase(); const a2=document.getElementById(&#x27;e2&#x27;).value.toLowerCase(); const a3=document.getElementById(&#x27;e3&#x27;).value.toLowerCase();
+ if(a1.includes(&#x27;len&#x27;) &amp;&amp; (a1.includes(&#x27;80&#x27;)||a1.includes(&#x27;80.0&#x27;))){score++; detail.push(&#x27;서술형1: 정답 요소 포함&#x27;);}else detail.push(&#x27;서술형1: len, 평균, 80.0 설명 필요&#x27;);
+ if(a2.includes(&#x27;max&#x27;) &amp;&amp; a2.includes(&#x27;temps&#x27;)){score++; detail.push(&#x27;서술형2: 정답 요소 포함&#x27;);}else detail.push(&#x27;서술형2: print(max(temps)) 필요&#x27;);
+ if((a3.includes(&#x27;5&#x27;)||a3.includes(&#x27;5.0&#x27;)) &amp;&amp; (a3.includes(&#x27;20&#x27;)||a3.includes(&#x27;4&#x27;)||a3.includes(&#x27;평균&#x27;))){score++; detail.push(&#x27;서술형3: 정답 요소 포함&#x27;);}else detail.push(&#x27;서술형3: 20/4=5.0 설명 필요&#x27;);
+ return {score,detail};}
+function grade(){let total=20, score=0, lines=[]; for(let i=0;i&lt;ox.length;i++){let a=val(&#x27;ox&#x27;+i); if(a===ox[i][1]){score++;lines.push(`OX${i+1}: 정답`)}else lines.push(`OX${i+1}: 오답 / 정답 ${ox[i][1]}`)} for(let i=0;i&lt;mc.length;i++){let a=val(&#x27;mc&#x27;+i); if(Number(a)===mc[i][2]){score++;lines.push(`객관식${i+1}: 정답`)}else lines.push(`객관식${i+1}: 오답 / 정답 ${mc[i][2]+1}번`)} const es=essayScore(); score+=es.score; lines=lines.concat(es.detail); const sid=document.getElementById(&#x27;sid&#x27;).value||&#x27;학번미입력&#x27;; const name=document.getElementById(&#x27;sname&#x27;).value||&#x27;이름미입력&#x27;; const now=new Date(); const stamp=now.toLocaleString(&#x27;ko-KR&#x27;); document.getElementById(&#x27;result&#x27;).innerHTML=`총점: ${score} / ${total}점`; document.getElementById(&#x27;feedback&#x27;).innerHTML=&#x27;&lt;pre&gt;&#x27;+lines.join(&#x27;\n&#x27;)+&#x27;&lt;/pre&gt;&#x27;; lastReport=`${sid}_${name}_3단원_${score}점_${stamp}\n\n[채점 결과]\n${lines.join(&#x27;\n&#x27;)}\n\n[상세 풀이]\n${makeSolutionText()}`; showSolutions();}
+function makeSolutionText(){let s=&#x27;&#x27;; ox.forEach((q,i)=&gt;s+=`OX${i+1}. 정답 ${q[1]} - ${q[2]}\n`); mc.forEach((q,i)=&gt;s+=`객관식${i+1}. 정답 ${q[2]+1}번 - ${q[3]}\n`); s+=&#x27;서술형1. len(scores), 출력 80.0, 평균은 합계를 개수로 나눈 값이다.\n&#x27;; s+=&#x27;서술형2. print(max(temps)), max 함수는 리스트의 최댓값을 구한다.\n&#x27;; s+=&#x27;서술형3. 출력 5.0, 합계 20을 개수 4로 나눈 평균이다.\n&#x27;; return s;}
+function showSolutions(){let html=&#x27;&#x27;; ox.forEach((q,i)=&gt;{document.getElementById(&#x27;oxA&#x27;+i).style.display=&#x27;block&#x27;; html+=`&lt;p&gt;&lt;b&gt;OX ${i+1}&lt;/b&gt; 정답 ${q[1]}: ${q[2]}&lt;/p&gt;`}); mc.forEach((q,i)=&gt;{document.getElementById(&#x27;mcA&#x27;+i).style.display=&#x27;block&#x27;; html+=`&lt;p&gt;&lt;b&gt;객관식 ${i+1}&lt;/b&gt; 정답 ${q[2]+1}번: ${q[3]}&lt;/p&gt;`}); html+=`&lt;p&gt;&lt;b&gt;서술형 1&lt;/b&gt; len(scores), 출력 80.0. 평균은 전체 합계를 데이터 개수로 나누어 구한다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;서술형 2&lt;/b&gt; print(max(temps)). max 함수는 리스트에서 가장 큰 값을 반환한다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;서술형 3&lt;/b&gt; 출력은 5.0이다. 2+4+6+8=20이고 20/4=5.0이다.&lt;/p&gt;`; document.getElementById(&#x27;solutionBox&#x27;).innerHTML=html;}
+function downloadTxt(){if(!lastReport) grade(); const sid=(document.getElementById(&#x27;sid&#x27;).value||&#x27;학번&#x27;).replace(/\s+/g,&#x27;&#x27;); const name=(document.getElementById(&#x27;sname&#x27;).value||&#x27;이름&#x27;).replace(/\s+/g,&#x27;&#x27;); const now=new Date(); const y=now.getFullYear(), m=String(now.getMonth()+1).padStart(2,&#x27;0&#x27;), d=String(now.getDate()).padStart(2,&#x27;0&#x27;), hh=String(now.getHours()).padStart(2,&#x27;0&#x27;), mm=String(now.getMinutes()).padStart(2,&#x27;0&#x27;); const filename=`${sid}_${name}_3단원_점수_${y}${m}${d}_${hh}${mm}.txt`; const blob=new Blob([lastReport],{type:&#x27;text/plain;charset=utf-8&#x27;}); const a=document.createElement(&#x27;a&#x27;); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href);}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</section>
+<section class="unit" id="unit4">
+<iframe id="frame4" title="4단계 데이터 분석과 시각화" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;AI 4단계 데이터 분석과 시각화 학습평가&lt;/title&gt;
+&lt;style&gt;
+ body{font-family:&#x27;Nanum Gothic&#x27;,&#x27;Malgun Gothic&#x27;,sans-serif;margin:0;background:#f4f7fb;color:#1f2937;line-height:1.7}
+ header{background:linear-gradient(135deg,#2563eb,#0f766e);color:white;padding:34px 24px;text-align:center}
+ header h1{margin:0;font-size:30px} header p{margin:8px 0 0;font-size:16px}
+ .wrap{max-width:1200px;margin:0 auto;padding:24px}
+ .grid{display:grid;grid-template-columns:260px 1fr;gap:20px}
+ nav{position:sticky;top:10px;align-self:start;background:white;border-radius:18px;padding:18px;box-shadow:0 8px 20px #0001}
+ nav a{display:block;text-decoration:none;color:#0f172a;padding:10px 12px;border-radius:12px;margin:4px 0;font-weight:700}
+ nav a:hover{background:#e0f2fe;color:#0369a1}
+ section{background:white;border-radius:20px;margin-bottom:20px;padding:24px;box-shadow:0 8px 20px #0001}
+ h2{color:#1d4ed8;border-left:7px solid #14b8a6;padding-left:12px} h3{color:#0f766e}
+ .card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:12px 0}
+ pre{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;font-size:14px;line-height:1.55}
+ code{font-family:Consolas,monospace}.tag{display:inline-block;background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:999px;font-weight:700;margin:3px}
+ .q{border:1px solid #dbe3ef;border-radius:16px;padding:16px;margin:14px 0;background:#fff}
+ .q-title{font-weight:800;color:#111827}.choices label{display:block;margin:7px 0;padding:8px 10px;border-radius:10px;background:#f8fafc;cursor:pointer}
+ textarea,input[type=text]{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:15px}
+ textarea{min-height:80px}.btn{border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:800;cursor:pointer;margin:6px;background:#2563eb;color:white}.btn.secondary{background:#0f766e}.btn.gray{background:#475569}
+ #result{font-size:20px;font-weight:900;color:#dc2626}.explain{display:none;background:#fefce8;border-left:6px solid #eab308;padding:12px;border-radius:10px;margin-top:10px}
+ table{border-collapse:collapse;width:100%;margin:10px 0} th,td{border:1px solid #cbd5e1;padding:9px;text-align:center} th{background:#eff6ff}
+ .pill{background:#ecfeff;border:1px solid #67e8f9;border-radius:14px;padding:14px;margin:8px 0}
+ @media(max-width:820px){.grid{grid-template-columns:1fr}nav{position:relative}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;4단계. 데이터 분석과 시각화&lt;/h1&gt;
+&lt;p&gt;pandas · matplotlib로 데이터에서 의미를 찾는 AI 기초 학습&lt;/p&gt;
+&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;grid&quot;&gt;
+&lt;nav&gt;
+&lt;a href=&quot;#plan&quot;&gt;학습 지도안&lt;/a&gt;&lt;a href=&quot;#concept&quot;&gt;개념 상세설명&lt;/a&gt;&lt;a href=&quot;#code&quot;&gt;예시 코드&lt;/a&gt;&lt;a href=&quot;#quiz&quot;&gt;평가 문항&lt;/a&gt;&lt;a href=&quot;#submit&quot;&gt;채점·저장&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+&lt;section id=&quot;plan&quot;&gt;&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;구분&lt;/th&gt;&lt;th&gt;내용&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;핵심 개념&lt;/td&gt;&lt;td&gt;데이터 정리, 결측치 처리, 평균, 상관관계, 그래프 작성, 데이터 해석&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;일반화&lt;/td&gt;&lt;td&gt;데이터 분석은 원자료를 정리하고 수치·그래프로 표현하여 숨은 의미를 발견하는 과정이다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;목표&lt;/td&gt;&lt;td&gt;pandas와 matplotlib를 활용하여 데이터에서 의미를 찾을 수 있다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;탐구 질문&lt;/td&gt;&lt;td&gt;결측치가 있으면 분석 결과가 왜 달라질까? 평균과 상관관계는 무엇을 알려 줄까? 그래프는 왜 필요한가?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;학습 흐름&lt;/td&gt;&lt;td&gt;문제 인식 → 데이터 확인 → 결측치 처리 → 통계량 계산 → 시각화 → 해석과 발표&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;수행 과제&lt;/td&gt;&lt;td&gt;야구 기록, 학교 설문, 날씨 데이터를 분석하여 핵심 결과를 그래프로 표현한다.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/section&gt;
+&lt;section id=&quot;concept&quot;&gt;&lt;h2&gt;개념 상세설명&lt;/h2&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;1. pandas&lt;/h3&gt;&lt;p&gt;pandas는 표 형태 데이터를 다루는 파이썬 라이브러리이다. 행과 열로 이루어진 자료를 DataFrame이라고 하며, CSV 파일 읽기, 열 선택, 평균 계산, 결측치 처리 등에 사용된다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;2. matplotlib&lt;/h3&gt;&lt;p&gt;matplotlib는 데이터를 그래프로 표현하는 라이브러리이다. 막대그래프는 비교, 선그래프는 변화, 산점도는 두 변수의 관계를 볼 때 유용하다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;3. 데이터 정리&lt;/h3&gt;&lt;p&gt;분석하기 전에 열 이름, 자료형, 이상한 값, 빠진 값을 확인해야 한다. 잘못된 데이터는 잘못된 결론을 만들 수 있다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;4. 결측치 처리&lt;/h3&gt;&lt;p&gt;결측치는 비어 있는 값이다. 삭제하거나 평균·중앙값 등으로 채울 수 있다. 어떤 방법을 선택하는지는 분석 목적에 따라 달라진다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;5. 평균과 상관관계&lt;/h3&gt;&lt;p&gt;평균은 데이터의 대표값이고, 상관관계는 두 변수가 함께 변하는 정도이다. 상관계수가 1에 가까우면 양의 관계, -1에 가까우면 음의 관계, 0에 가까우면 약한 관계를 뜻한다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;6. 그래프 작성&lt;/h3&gt;&lt;p&gt;숫자 표만 보면 패턴을 발견하기 어렵다. 그래프를 사용하면 변화, 차이, 분포, 관계를 직관적으로 파악할 수 있다.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id=&quot;code&quot;&gt;&lt;h2&gt;개념 예시 코드&lt;/h2&gt;
+&lt;h3&gt;예시 1. 학생 성적 분석&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;import pandas as pd
+
+scores = pd.DataFrame({
+    &#x27;이름&#x27;: [&#x27;민수&#x27;, &#x27;지아&#x27;, &#x27;하준&#x27;, &#x27;서연&#x27;],
+    &#x27;수학&#x27;: [90, 85, 70, 95],
+    &#x27;정보&#x27;: [88, 92, 75, 98]
+})
+
+scores[&#x27;평균&#x27;] = scores[[&#x27;수학&#x27;, &#x27;정보&#x27;]].mean(axis=1)
+print(scores)
+print(&#x27;정보 평균:&#x27;, scores[&#x27;정보&#x27;].mean())&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;예시 2. 결측치 처리&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;import pandas as pd
+
+weather = pd.DataFrame({
+    &#x27;날짜&#x27;: [&#x27;월&#x27;, &#x27;화&#x27;, &#x27;수&#x27;, &#x27;목&#x27;],
+    &#x27;기온&#x27;: [22, None, 25, 24]
+})
+
+avg_temp = weather[&#x27;기온&#x27;].mean()
+weather[&#x27;기온&#x27;] = weather[&#x27;기온&#x27;].fillna(avg_temp)
+print(weather)&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;예시 3. 상관관계와 산점도&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;import pandas as pd
+import matplotlib.pyplot as plt
+
+baseball = pd.DataFrame({
+    &#x27;타율&#x27;: [0.250, 0.280, 0.310, 0.330],
+    &#x27;득점&#x27;: [45, 60, 75, 82]
+})
+
+print(baseball.corr())
+plt.scatter(baseball[&#x27;타율&#x27;], baseball[&#x27;득점&#x27;])
+plt.xlabel(&#x27;Batting Average&#x27;)
+plt.ylabel(&#x27;Runs&#x27;)
+plt.title(&#x27;Baseball Data&#x27;)
+plt.show()&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;예시 4. 학교 설문 분석&lt;/h3&gt;&lt;pre&gt;&lt;code&gt;import pandas as pd
+import matplotlib.pyplot as plt
+
+survey = pd.DataFrame({
+    &#x27;과목&#x27;: [&#x27;정보&#x27;, &#x27;수학&#x27;, &#x27;과학&#x27;, &#x27;영어&#x27;],
+    &#x27;선호도&#x27;: [35, 28, 31, 20]
+})
+
+plt.bar(survey[&#x27;과목&#x27;], survey[&#x27;선호도&#x27;])
+plt.title(&#x27;학교 설문 결과&#x27;)
+plt.show()&lt;/code&gt;&lt;/pre&gt;
+&lt;/section&gt;
+&lt;section id=&quot;quiz&quot;&gt;&lt;h2&gt;평가 문항&lt;/h2&gt;
+&lt;div class=&quot;pill&quot;&gt;&lt;b&gt;입력 정보&lt;/b&gt;&lt;br&gt;학번 &lt;input id=&quot;studentId&quot; type=&quot;text&quot; placeholder=&quot;예: 1100&quot;&gt; 이름 &lt;input id=&quot;studentName&quot; type=&quot;text&quot; placeholder=&quot;예: 인수샘&quot;&gt;&lt;/div&gt;
+&lt;h3&gt;OX 퀴즈 10개&lt;/h3&gt;&lt;div id=&quot;oxArea&quot;&gt;&lt;/div&gt;
+&lt;h3&gt;5지선다형 7개&lt;/h3&gt;&lt;div id=&quot;mcArea&quot;&gt;&lt;/div&gt;
+&lt;h3&gt;서술형 3개: 코드 빈칸·빈줄·출력결과&lt;/h3&gt;&lt;div id=&quot;shortArea&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id=&quot;submit&quot;&gt;&lt;h2&gt;채점 및 TXT 저장&lt;/h2&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;gradeQuiz()&quot;&gt;채점하기&lt;/button&gt;&lt;button class=&quot;btn secondary&quot; onclick=&quot;downloadTxt()&quot;&gt;TXT 저장&lt;/button&gt;&lt;button class=&quot;btn gray&quot; onclick=&quot;showAllExplanations()&quot;&gt;상세풀이 모두 보기&lt;/button&gt;
+&lt;p id=&quot;result&quot;&gt;아직 채점하지 않았습니다.&lt;/p&gt;&lt;div id=&quot;feedback&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+const oxQuestions=[
+[&#x27;pandas는 표 형태 데이터를 다루는 데 자주 사용된다.&#x27;,&#x27;O&#x27;,&#x27;pandas의 DataFrame은 행과 열로 구성된 표 데이터를 다룬다.&#x27;],
+[&#x27;matplotlib는 주로 데이터베이스를 만드는 라이브러리이다.&#x27;,&#x27;X&#x27;,&#x27;matplotlib는 그래프와 시각화를 위한 라이브러리이다.&#x27;],
+[&#x27;결측치는 데이터에서 값이 비어 있거나 빠진 상태를 말한다.&#x27;,&#x27;O&#x27;,&#x27;NaN, None처럼 값이 없는 경우를 결측치라고 한다.&#x27;],
+[&#x27;결측치는 항상 삭제해야 하며 다른 방법은 없다.&#x27;,&#x27;X&#x27;,&#x27;삭제, 평균 대체, 중앙값 대체 등 다양한 방법이 있다.&#x27;],
+[&#x27;평균은 데이터의 대표적인 경향을 나타낼 수 있다.&#x27;,&#x27;O&#x27;,&#x27;평균은 전체 값을 합해 개수로 나눈 대표값이다.&#x27;],
+[&#x27;상관관계는 두 변수의 관계를 파악하는 데 사용된다.&#x27;,&#x27;O&#x27;,&#x27;예를 들어 공부 시간과 점수의 관계를 볼 수 있다.&#x27;],
+[&#x27;상관계수가 높으면 반드시 원인과 결과 관계가 있다는 뜻이다.&#x27;,&#x27;X&#x27;,&#x27;상관관계가 인과관계를 반드시 의미하지는 않는다.&#x27;],
+[&#x27;막대그래프는 여러 범주의 값을 비교할 때 유용하다.&#x27;,&#x27;O&#x27;,&#x27;과목별 선호도, 반별 평균 비교에 적합하다.&#x27;],
+[&#x27;선그래프는 시간에 따른 변화를 표현할 때 유용하다.&#x27;,&#x27;O&#x27;,&#x27;기온 변화, 매출 변화처럼 순서가 있는 데이터에 적합하다.&#x27;],
+[&#x27;AI 학습 전 데이터 분석 과정은 필요하지 않다.&#x27;,&#x27;X&#x27;,&#x27;좋은 AI 모델을 만들기 위해 데이터 이해와 정리가 중요하다.&#x27;]
+];
+const mcQuestions=[
+{q:&#x27;pandas에서 표 형태 데이터를 표현하는 대표 구조는?&#x27;,c:[&#x27;list&#x27;,&#x27;tuple&#x27;,&#x27;DataFrame&#x27;,&#x27;set&#x27;,&#x27;str&#x27;],a:2,e:&#x27;DataFrame은 행과 열로 구성된 표 형태 데이터 구조이다.&#x27;},
+{q:&#x27;CSV 파일의 특징으로 가장 알맞은 것은?&#x27;,c:[&#x27;이미지 파일이다&#x27;,&#x27;쉼표 등으로 값을 구분한 텍스트 데이터이다&#x27;,&#x27;실행 파일이다&#x27;,&#x27;음성 파일이다&#x27;,&#x27;압축 파일만 의미한다&#x27;],a:1,e:&#x27;CSV는 Comma-Separated Values의 약자로 표 데이터를 저장하는 형식이다.&#x27;},
+{q:&#x27;결측치를 평균값으로 채울 때 주로 사용하는 pandas 함수는?&#x27;,c:[&#x27;fillna()&#x27;,&#x27;plot()&#x27;,&#x27;corr()&#x27;,&#x27;print()&#x27;,&#x27;input()&#x27;],a:0,e:&#x27;fillna()는 비어 있는 값을 지정한 값으로 채운다.&#x27;},
+{q:&#x27;두 변수의 관계 정도를 확인할 때 사용하는 분석은?&#x27;,c:[&#x27;정렬&#x27;,&#x27;상관관계&#x27;,&#x27;문자열 결합&#x27;,&#x27;파일 삭제&#x27;,&#x27;반복문&#x27;],a:1,e:&#x27;상관관계는 두 수치형 변수가 함께 변하는 정도를 나타낸다.&#x27;},
+{q:&#x27;시간에 따른 기온 변화를 표현하기에 가장 적합한 그래프는?&#x27;,c:[&#x27;선그래프&#x27;,&#x27;원그래프&#x27;,&#x27;막대그래프만 가능&#x27;,&#x27;표만 가능&#x27;,&#x27;코드 주석&#x27;],a:0,e:&#x27;시간 순서가 있는 변화는 선그래프로 표현하면 흐름을 보기 쉽다.&#x27;},
+{q:&#x27;학교 설문에서 과목별 선호 인원을 비교할 때 적절한 그래프는?&#x27;,c:[&#x27;막대그래프&#x27;,&#x27;산점도&#x27;,&#x27;함수 정의&#x27;,&#x27;딕셔너리 삭제&#x27;,&#x27;입력문&#x27;],a:0,e:&#x27;범주별 수량 비교에는 막대그래프가 적합하다.&#x27;},
+{q:&#x27;데이터 분석의 올바른 흐름은?&#x27;,c:[&#x27;그래프 작성→데이터 삭제→해석 없음&#x27;,&#x27;데이터 확인→정리→분석→시각화→해석&#x27;,&#x27;출력만 하기&#x27;,&#x27;파일 이름 바꾸기&#x27;,&#x27;코드 숨기기&#x27;],a:1,e:&#x27;분석은 데이터를 확인하고 정리한 뒤 통계와 시각화를 통해 해석하는 과정이다.&#x27;}
+];
+const shortQuestions=[
+{q:&#x27;다음 코드의 빈칸에 들어갈 알맞은 코드를 쓰시오.&#x27;,code:&quot;import pandas as pd\n\ndf = pd.DataFrame({&#x27;점수&#x27;:[80, 90, 100]})\nprint(df[&#x27;점수&#x27;].____())&quot;,ans:[&#x27;mean&#x27;],e:&#x27;평균을 구하는 pandas 메서드는 mean()이다. 출력은 90.0이다.&#x27;},
+{q:&#x27;다음 코드에서 결측치를 평균으로 채우는 빈 줄 코드를 쓰시오.&#x27;,code:&quot;import pandas as pd\n\ndf = pd.DataFrame({&#x27;기온&#x27;:[20, None, 24]})\navg = df[&#x27;기온&#x27;].mean()\n____________________________\nprint(df)&quot;,ans:[&quot;df[&#x27;기온&#x27;] = df[&#x27;기온&#x27;].fillna(avg)&quot;,&#x27;fillna&#x27;],e:&quot;df[&#x27;기온&#x27;] = df[&#x27;기온&#x27;].fillna(avg)처럼 작성하면 None이 평균 22.0으로 대체된다.&quot;},
+{q:&#x27;다음 코드의 출력 결과를 서술하시오.&#x27;,code:&quot;import pandas as pd\n\ndf = pd.DataFrame({&#x27;이름&#x27;:[&#x27;민수&#x27;,&#x27;지아&#x27;], &#x27;점수&#x27;:[80, 100]})\nprint(df[&#x27;점수&#x27;].mean())&quot;,ans:[&#x27;90&#x27;,&#x27;90.0&#x27;],e:&#x27;80과 100의 평균은 90.0이므로 90.0이 출력된다.&#x27;}
+];
+function render(){
+ oxArea.innerHTML=oxQuestions.map((x,i)=&gt;`&lt;div class=&#x27;q&#x27;&gt;&lt;div class=&#x27;q-title&#x27;&gt;OX ${i+1}. ${x[0]}&lt;/div&gt;&lt;label&gt;&lt;input type=&#x27;radio&#x27; name=&#x27;ox${i}&#x27; value=&#x27;O&#x27;&gt; O&lt;/label&gt; &lt;label&gt;&lt;input type=&#x27;radio&#x27; name=&#x27;ox${i}&#x27; value=&#x27;X&#x27;&gt; X&lt;/label&gt;&lt;div class=&#x27;explain&#x27; id=&#x27;ex_ox${i}&#x27;&gt;정답: ${x[1]}&lt;br&gt;${x[2]}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+ mcArea.innerHTML=mcQuestions.map((m,i)=&gt;`&lt;div class=&#x27;q&#x27;&gt;&lt;div class=&#x27;q-title&#x27;&gt;객관식 ${i+1}. ${m.q}&lt;/div&gt;&lt;div class=&#x27;choices&#x27;&gt;${m.c.map((c,j)=&gt;`&lt;label&gt;&lt;input type=&#x27;radio&#x27; name=&#x27;mc${i}&#x27; value=&#x27;${j}&#x27;&gt; ${j+1}. ${c}&lt;/label&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&#x27;explain&#x27; id=&#x27;ex_mc${i}&#x27;&gt;정답: ${m.a+1}번&lt;br&gt;${m.e}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+ shortArea.innerHTML=shortQuestions.map((s,i)=&gt;`&lt;div class=&#x27;q&#x27;&gt;&lt;div class=&#x27;q-title&#x27;&gt;서술형 ${i+1}. ${s.q}&lt;/div&gt;&lt;pre&gt;&lt;code&gt;${s.code}&lt;/code&gt;&lt;/pre&gt;&lt;textarea id=&#x27;sh${i}&#x27; placeholder=&#x27;답을 입력하세요&#x27;&gt;&lt;/textarea&gt;&lt;div class=&#x27;explain&#x27; id=&#x27;ex_sh${i}&#x27;&gt;예시 정답: ${s.ans[0]}&lt;br&gt;${s.e}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+}
+let lastReport=&#x27;&#x27;;
+function val(name){let el=document.querySelector(`input[name=${name}]:checked`);return el?el.value:&#x27;&#x27;}
+function norm(s){return (s||&#x27;&#x27;).replace(/\s/g,&#x27;&#x27;).toLowerCase()}
+function gradeQuiz(){
+ let score=0,total=oxQuestions.length+mcQuestions.length+shortQuestions.length;let lines=[];
+ oxQuestions.forEach((x,i)=&gt;{let ok=val(&#x27;ox&#x27;+i)===x[1];if(ok)score++;document.getElementById(&#x27;ex_ox&#x27;+i).style.display=&#x27;block&#x27;;lines.push(`OX${i+1}: ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 정답 ${x[1]} / ${x[2]}`)});
+ mcQuestions.forEach((m,i)=&gt;{let ok=val(&#x27;mc&#x27;+i)==m.a;if(ok)score++;document.getElementById(&#x27;ex_mc&#x27;+i).style.display=&#x27;block&#x27;;lines.push(`객관식${i+1}: ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 정답 ${m.a+1}번 / ${m.e}`)});
+ shortQuestions.forEach((s,i)=&gt;{let user=norm(document.getElementById(&#x27;sh&#x27;+i).value);let ok=s.ans.some(a=&gt;user.includes(norm(a)));if(ok)score++;document.getElementById(&#x27;ex_sh&#x27;+i).style.display=&#x27;block&#x27;;lines.push(`서술형${i+1}: ${ok?&#x27;정답&#x27;:&#x27;확인 필요&#x27;} / 예시정답 ${s.ans[0]} / ${s.e}`)});
+ let percent=Math.round(score/total*100);result.textContent=`점수: ${score}/${total}문항 (${percent}점)`;
+ feedback.innerHTML=`&lt;div class=&#x27;card&#x27;&gt;&lt;b&gt;상세 결과&lt;/b&gt;&lt;br&gt;${lines.join(&#x27;&lt;br&gt;&#x27;)}&lt;/div&gt;`;
+ const sid=studentId.value||&#x27;학번미입력&#x27;, name=studentName.value||&#x27;이름미입력&#x27;, now=new Date().toLocaleString();
+ lastReport=`학번: ${sid}\n이름: ${name}\n단원: 4단원 데이터 분석과 시각화\n응시시각: ${now}\n점수: ${score}/${total} (${percent}점)\n\n[상세 풀이]\n${lines.join(&#x27;\n&#x27;)}`;
+}
+function showAllExplanations(){document.querySelectorAll(&#x27;.explain&#x27;).forEach(e=&gt;e.style.display=&#x27;block&#x27;)}
+function downloadTxt(){if(!lastReport)gradeQuiz();let sid=studentId.value||&#x27;학번&#x27;, name=studentName.value||&#x27;이름&#x27;;let t=new Date();let stamp=`${t.getFullYear()}${String(t.getMonth()+1).padStart(2,&#x27;0&#x27;)}${String(t.getDate()).padStart(2,&#x27;0&#x27;)}_${String(t.getHours()).padStart(2,&#x27;0&#x27;)}${String(t.getMinutes()).padStart(2,&#x27;0&#x27;)}`;let filename=`${sid}_${name}_4단원_점수_${stamp}.txt`;let blob=new Blob([lastReport],{type:&#x27;text/plain;charset=utf-8&#x27;});let a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(blob);a.download=filename;a.click();URL.revokeObjectURL(a.href)}
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</section>
+<section class="unit" id="unit5">
+<iframe id="frame5" title="5단계 머신러닝 기초" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;AI 5단계 머신러닝 기초 학습평가&lt;/title&gt;
+&lt;style&gt;
+ body{font-family:&#x27;Malgun Gothic&#x27;,&#x27;Nanum Gothic&#x27;,sans-serif;background:#f4f7fb;margin:0;color:#222;line-height:1.7}
+ header{background:linear-gradient(135deg,#263238,#1976d2);color:white;padding:28px;text-align:center}
+ main{max-width:1180px;margin:auto;padding:24px}
+ section{background:white;margin:18px 0;padding:24px;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+ h1,h2,h3{margin-top:0}.tag{display:inline-block;background:#e3f2fd;color:#0d47a1;padding:4px 10px;border-radius:999px;margin:3px;font-weight:bold}
+ pre{background:#1e1e1e;color:#f8f8f2;padding:16px;border-radius:12px;overflow:auto;white-space:pre-wrap} code{font-family:Consolas,monospace}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{border:1px solid #dbe5f0;border-radius:14px;padding:16px;background:#fbfdff}
+ .q{border-top:1px solid #eee;padding:16px 0}.q-title{font-weight:bold;color:#1565c0}.choices label{display:block;margin:6px 0;padding:8px;border-radius:8px;background:#f7f9fc}
+ input[type=text],input[type=number],textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #bbb;border-radius:8px;font-size:15px} textarea{min-height:90px}
+ button{border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:bold;cursor:pointer;background:#1976d2;color:white;margin:6px 4px}button.secondary{background:#546e7a}.result{font-size:20px;font-weight:bold;color:#d32f2f}.answer{display:none;background:#fff8e1;border-left:6px solid #ffb300;padding:12px;margin-top:10px;border-radius:8px}.correct{color:#2e7d32;font-weight:bold}.wrong{color:#c62828;font-weight:bold}
+ table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #ddd;padding:9px}th{background:#e3f2fd}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;5단계. 머신러닝 기초&lt;/h1&gt;&lt;p&gt;학습(training) · 예측(prediction) · 모델(model) · 지도/비지도/강화학습 · scikit-learn&lt;/p&gt;&lt;/header&gt;
+&lt;main&gt;
+&lt;section&gt;
+&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;구분&lt;/th&gt;&lt;th&gt;내용&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;핵심 개념&lt;/td&gt;&lt;td&gt;머신러닝은 데이터를 이용해 모델이 규칙을 스스로 찾고, 새로운 입력에 대해 예측하거나 분류하는 기술이다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;학습 목표&lt;/td&gt;&lt;td&gt;머신러닝 모델의 학습과 예측 과정을 설명하고, 간단한 모델을 훈련시켜 결과를 해석할 수 있다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;탐구 질문&lt;/td&gt;&lt;td&gt;사람이 규칙을 직접 만들지 않아도 컴퓨터는 어떻게 판단할 수 있을까?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;수업 흐름&lt;/td&gt;&lt;td&gt;개념 이해 → 데이터 준비 → 모델 선택 → 학습 → 예측 → 결과 해석 → 평가&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;평가 기준&lt;/td&gt;&lt;td&gt;학습/예측/모델의 의미, 학습 종류 구분, 알고리즘 특징, 코드 빈칸 완성, 출력 결과 해석&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;핵심 개념 상세 설명&lt;/h2&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;학습(training)&lt;/h3&gt;&lt;p&gt;입력 데이터와 정답 또는 패턴을 바탕으로 모델 내부의 규칙을 조정하는 과정이다. 예: 공부시간과 시험점수 데이터를 이용해 점수 예측 규칙을 찾는다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;예측(prediction)&lt;/h3&gt;&lt;p&gt;학습된 모델에 새로운 데이터를 넣어 결과를 추정하는 과정이다. 예: 6시간 공부한 학생의 예상 점수를 구한다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;모델(model)&lt;/h3&gt;&lt;p&gt;데이터에서 찾은 규칙을 이용해 판단하는 수학적 구조 또는 프로그램이다. 선형회귀, 의사결정나무, KNN 등이 있다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;지도학습&lt;/h3&gt;&lt;p&gt;정답이 있는 데이터로 학습한다. 예: 꽃의 길이와 너비를 보고 품종을 맞히는 분류, 공부시간으로 점수를 예측하는 회귀.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;비지도학습&lt;/h3&gt;&lt;p&gt;정답 없이 데이터의 구조나 비슷한 그룹을 찾는다. 예: 고객을 소비 패턴에 따라 군집화한다.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;강화학습&lt;/h3&gt;&lt;p&gt;행동에 따른 보상과 벌점을 통해 더 좋은 행동 전략을 학습한다. 예: 게임 AI, 로봇 제어.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;span class=&quot;tag&quot;&gt;선형회귀&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;의사결정나무&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;KNN&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;군집화&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;scikit-learn&lt;/span&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;예시 코드 1. 시험점수 예측 - 선형회귀&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;from sklearn.linear_model import LinearRegression
+
+X = [[1], [2], [3], [4], [5]]   # 공부 시간
+y = [50, 60, 70, 80, 90]       # 시험 점수
+
+model = LinearRegression()
+model.fit(X, y)
+
+print(model.predict([[6]]))&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;설명: 공부 시간이 늘어날수록 점수가 증가하는 경향을 모델이 학습한다. 새로운 입력 6시간에 대해 예상 점수를 예측한다.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;예시 코드 2. 꽃 분류 - 의사결정나무&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+model = DecisionTreeClassifier(random_state=0)
+model.fit(X, y)
+
+print(model.predict([X[0]]))&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;설명: 꽃받침과 꽃잎의 길이·너비 데이터를 이용해 품종을 분류한다.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;예시 코드 3. 영화 추천 기초 - 유사도 사고&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;users = {
+    &quot;A&quot;: [5, 4, 0],
+    &quot;B&quot;: [5, 5, 1],
+    &quot;C&quot;: [1, 0, 5]
+}
+
+def distance(a, b):
+    return sum((x - y) ** 2 for x, y in zip(a, b))
+
+print(distance(users[&quot;A&quot;], users[&quot;B&quot;]))&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;설명: 두 사용자의 영화 평점 차이가 작을수록 취향이 비슷하다고 볼 수 있다. 이는 KNN과 추천 시스템의 기초 사고와 연결된다.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;학생 정보&lt;/h2&gt;
+&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;학번&lt;/label&gt;&lt;input id=&quot;studentId&quot; placeholder=&quot;예: 1100&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;이름&lt;/label&gt;&lt;input id=&quot;studentName&quot; placeholder=&quot;예: 인수샘&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;form id=&quot;quizForm&quot;&gt;
+&lt;section&gt;&lt;h2&gt;OX 퀴즈 10개&lt;/h2&gt;&lt;div id=&quot;oxArea&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;5지선다형 7개&lt;/h2&gt;&lt;div id=&quot;mcArea&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;서술형 3개&lt;/h2&gt;&lt;div id=&quot;saArea&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;/form&gt;
+&lt;section&gt;
+&lt;button onclick=&quot;gradeQuiz()&quot;&gt;채점하기&lt;/button&gt;&lt;button class=&quot;secondary&quot; onclick=&quot;downloadTxt()&quot;&gt;TXT 저장&lt;/button&gt;&lt;button class=&quot;secondary&quot; onclick=&quot;showAllAnswers()&quot;&gt;상세 풀이 모두 보기&lt;/button&gt;
+&lt;p id=&quot;scoreBox&quot; class=&quot;result&quot;&gt;&lt;/p&gt;&lt;div id=&quot;detailBox&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const ox=[
+[&#x27;머신러닝은 데이터를 통해 규칙을 학습하는 방법이다.&#x27;,&#x27;O&#x27;,&#x27;머신러닝은 사람이 모든 규칙을 직접 작성하지 않고 데이터에서 패턴을 찾는다.&#x27;],
+[&#x27;지도학습은 정답이 없는 데이터만 사용한다.&#x27;,&#x27;X&#x27;,&#x27;지도학습은 정답 또는 라벨이 있는 데이터를 사용한다.&#x27;],
+[&#x27;예측은 학습된 모델에 새로운 데이터를 넣어 결과를 추정하는 과정이다.&#x27;,&#x27;O&#x27;,&#x27;학습 후 새로운 입력값에 대해 결과를 구하는 것이 예측이다.&#x27;],
+[&#x27;선형회귀는 분류 문제에만 사용된다.&#x27;,&#x27;X&#x27;,&#x27;선형회귀는 주로 연속적인 수치를 예측하는 회귀 알고리즘이다.&#x27;],
+[&#x27;의사결정나무는 질문을 단계적으로 나누어 판단할 수 있다.&#x27;,&#x27;O&#x27;,&#x27;조건에 따라 가지를 나누며 분류나 회귀를 수행한다.&#x27;],
+[&#x27;KNN은 가까운 이웃 데이터를 참고하여 판단한다.&#x27;,&#x27;O&#x27;,&#x27;KNN은 새 데이터와 가까운 기존 데이터의 라벨을 참고한다.&#x27;],
+[&#x27;군집화는 대표적인 비지도학습 방법이다.&#x27;,&#x27;O&#x27;,&#x27;군집화는 정답 없이 비슷한 데이터끼리 묶는다.&#x27;],
+[&#x27;강화학습은 보상 개념과 관련이 없다.&#x27;,&#x27;X&#x27;,&#x27;강화학습은 행동에 대한 보상을 통해 전략을 개선한다.&#x27;],
+[&#x27;scikit-learn은 파이썬 머신러닝 라이브러리이다.&#x27;,&#x27;O&#x27;,&#x27;scikit-learn은 다양한 머신러닝 알고리즘과 평가 도구를 제공한다.&#x27;],
+[&#x27;모델은 학습한 규칙을 바탕으로 예측을 수행한다.&#x27;,&#x27;O&#x27;,&#x27;모델은 데이터에서 찾은 패턴을 이용해 판단한다.&#x27;]
+];
+const mc=[
+[&#x27;머신러닝에서 training의 의미로 가장 적절한 것은?&#x27;,[&#x27;화면을 꾸미는 과정&#x27;,&#x27;데이터로 모델이 규칙을 배우는 과정&#x27;,&#x27;파일을 삭제하는 과정&#x27;,&#x27;컴퓨터 전원을 켜는 과정&#x27;,&#x27;정답을 숨기는 과정&#x27;],1,&#x27;학습은 데이터를 이용해 모델 내부 규칙을 조정하는 과정이다.&#x27;],
+[&#x27;정답이 있는 데이터로 학습하는 방법은?&#x27;,[&#x27;비지도학습&#x27;,&#x27;지도학습&#x27;,&#x27;강화학습&#x27;,&#x27;압축학습&#x27;,&#x27;무작위학습&#x27;],1,&#x27;지도학습은 라벨 또는 정답을 이용한다.&#x27;],
+[&#x27;공부 시간으로 시험 점수를 예측하는 문제에 어울리는 알고리즘은?&#x27;,[&#x27;선형회귀&#x27;,&#x27;K-means 군집화&#x27;,&#x27;파일 정렬&#x27;,&#x27;문자열 슬라이싱&#x27;,&#x27;이미지 회전&#x27;],0,&#x27;연속적인 점수를 예측하므로 회귀 문제이다.&#x27;],
+[&#x27;꽃의 길이와 너비를 보고 품종을 맞히는 문제는?&#x27;,[&#x27;분류&#x27;,&#x27;압축&#x27;,&#x27;암호화&#x27;,&#x27;렌더링&#x27;,&#x27;복사&#x27;],0,&#x27;품종처럼 정해진 범주를 맞히는 문제는 분류이다.&#x27;],
+[&#x27;비지도학습의 대표 예는?&#x27;,[&#x27;정답 있는 시험 채점&#x27;,&#x27;고객 군집화&#x27;,&#x27;점수 예측&#x27;,&#x27;라벨 분류&#x27;,&#x27;정답표 비교&#x27;],1,&#x27;군집화는 정답 없이 비슷한 그룹을 찾는다.&#x27;],
+[&#x27;KNN에서 중요한 기준은?&#x27;,[&#x27;파일명 길이&#x27;,&#x27;가까운 이웃 데이터&#x27;,&#x27;화면 밝기&#x27;,&#x27;키보드 종류&#x27;,&#x27;인터넷 속도&#x27;],1,&#x27;KNN은 거리상 가까운 이웃을 참고한다.&#x27;],
+[&#x27;강화학습의 핵심 요소는?&#x27;,[&#x27;보상&#x27;,&#x27;셀 색깔&#x27;,&#x27;CSV 확장자&#x27;,&#x27;글자 크기&#x27;,&#x27;프린터&#x27;],0,&#x27;강화학습은 행동 결과로 받은 보상을 통해 학습한다.&#x27;]
+];
+const sa=[
+{q:&#x27;다음 코드의 빈칸을 채우시오.\n\nfrom sklearn.linear_model import LinearRegression\nmodel = LinearRegression()\nmodel.____(X, y)&#x27;,ans:[&#x27;fit&#x27;],exp:&#x27;fit()은 입력 X와 정답 y를 이용해 모델을 학습시키는 메서드이다.&#x27;},
+{q:&#x27;다음 코드에서 빈줄에 들어갈 코드를 쓰시오.\n\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = DecisionTreeClassifier()\n# 빈줄: X, y로 모델 학습\nprint(model.predict([[5.1, 3.5, 1.4, 0.2]]))&#x27;,ans:[&#x27;model.fit(X, y)&#x27;,&#x27;fit&#x27;],exp:&#x27;예측 전에 model.fit(X, y)로 학습을 해야 한다.&#x27;},
+{q:&#x27;다음 코드의 출력 결과를 서술하시오.\n\nusers = {&quot;A&quot;:[5,4], &quot;B&quot;:[5,5]}\nprint(sum((x-y)**2 for x,y in zip(users[&quot;A&quot;], users[&quot;B&quot;])))&#x27;,ans:[&#x27;1&#x27;],exp:&#x27;(5-5)^2 + (4-5)^2 = 0 + 1 = 1이다.&#x27;}
+];
+function init(){
+ oxArea.innerHTML=ox.map((o,i)=&gt;`&lt;div class=&#x27;q&#x27;&gt;&lt;div class=&#x27;q-title&#x27;&gt;OX ${i+1}. ${o[0]}&lt;/div&gt;&lt;label&gt;&lt;input type=&#x27;radio&#x27; name=&#x27;ox${i}&#x27; value=&#x27;O&#x27;&gt; O&lt;/label&gt; &lt;label&gt;&lt;input type=&#x27;radio&#x27; name=&#x27;ox${i}&#x27; value=&#x27;X&#x27;&gt; X&lt;/label&gt;&lt;div class=&#x27;answer&#x27; id=&#x27;oxA${i}&#x27;&gt;정답: ${o[1]}&lt;br&gt;풀이: ${o[2]}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+ mcArea.innerHTML=mc.map((m,i)=&gt;`&lt;div class=&#x27;q&#x27;&gt;&lt;div class=&#x27;q-title&#x27;&gt;객관식 ${i+1}. ${m[0]}&lt;/div&gt;&lt;div class=&#x27;choices&#x27;&gt;${m[1].map((c,j)=&gt;`&lt;label&gt;&lt;input type=&#x27;radio&#x27; name=&#x27;mc${i}&#x27; value=&#x27;${j}&#x27;&gt; ${j+1}. ${c}&lt;/label&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&#x27;answer&#x27; id=&#x27;mcA${i}&#x27;&gt;정답: ${m[2]+1}. ${m[1][m[2]]}&lt;br&gt;풀이: ${m[3]}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+ saArea.innerHTML=sa.map((s,i)=&gt;`&lt;div class=&#x27;q&#x27;&gt;&lt;div class=&#x27;q-title&#x27;&gt;서술형 ${i+1}&lt;/div&gt;&lt;pre&gt;${s.q}&lt;/pre&gt;&lt;textarea id=&#x27;sa${i}&#x27; placeholder=&#x27;답안을 입력하세요&#x27;&gt;&lt;/textarea&gt;&lt;div class=&#x27;answer&#x27; id=&#x27;saA${i}&#x27;&gt;예시 정답: ${s.ans[0]}&lt;br&gt;풀이: ${s.exp}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+}
+let lastReport=&#x27;&#x27;;
+function getRadio(name){let el=document.querySelector(`input[name=&quot;${name}&quot;]:checked`);return el?el.value:&#x27;&#x27;;}
+function gradeQuiz(){
+ let score=0,total=ox.length+mc.length+sa.length, lines=[];
+ lines.push(&#x27;AI 5단계 머신러닝 기초 평가 결과&#x27;); lines.push(&#x27;학번: &#x27;+studentId.value); lines.push(&#x27;이름: &#x27;+studentName.value); lines.push(&#x27;응시시각: &#x27;+new Date().toLocaleString()); lines.push(&#x27;&#x27;);
+ ox.forEach((o,i)=&gt;{let a=getRadio(&#x27;ox&#x27;+i), ok=a===o[1]; if(ok)score++; lines.push(`OX ${i+1}: ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 내 답:${a||&#x27;미응답&#x27;} / 정답:${o[1]} / 풀이:${o[2]}`); document.getElementById(&#x27;oxA&#x27;+i).style.display=&#x27;block&#x27;;});
+ mc.forEach((m,i)=&gt;{let a=getRadio(&#x27;mc&#x27;+i), ok=Number(a)===m[2]; if(ok)score++; lines.push(`객관식 ${i+1}: ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / 내 답:${a?Number(a)+1:&#x27;미응답&#x27;} / 정답:${m[2]+1} / 풀이:${m[3]}`); document.getElementById(&#x27;mcA&#x27;+i).style.display=&#x27;block&#x27;;});
+ sa.forEach((s,i)=&gt;{let a=document.getElementById(&#x27;sa&#x27;+i).value.trim().toLowerCase().replace(/\s+/g,&#x27; &#x27;); let ok=s.ans.some(x=&gt;a.includes(x.toLowerCase())); if(ok)score++; lines.push(`서술형 ${i+1}: ${ok?&#x27;정답&#x27;:&#x27;확인 필요&#x27;} / 내 답:${document.getElementById(&#x27;sa&#x27;+i).value} / 예시정답:${s.ans[0]} / 풀이:${s.exp}`); document.getElementById(&#x27;saA&#x27;+i).style.display=&#x27;block&#x27;;});
+ let percent=Math.round(score/total*100); scoreBox.textContent=`점수: ${score} / ${total} (${percent}점)`; lines.push(&#x27;&#x27;); lines.push(`총점: ${score}/${total} (${percent}점)`); lastReport=lines.join(&#x27;\n&#x27;); detailBox.innerHTML=&#x27;&lt;pre&gt;&#x27;+lastReport+&#x27;&lt;/pre&gt;&#x27;;
+}
+function showAllAnswers(){document.querySelectorAll(&#x27;.answer&#x27;).forEach(x=&gt;x.style.display=&#x27;block&#x27;);}
+function downloadTxt(){ if(!lastReport) gradeQuiz(); let id=studentId.value||&#x27;학번&#x27;; let name=studentName.value||&#x27;이름&#x27;; let now=new Date(); let stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,&#x27;0&#x27;)+String(now.getDate()).padStart(2,&#x27;0&#x27;)+&#x27;_&#x27;+String(now.getHours()).padStart(2,&#x27;0&#x27;)+String(now.getMinutes()).padStart(2,&#x27;0&#x27;); let filename=`${id}_${name}_5단원_점수_${stamp}.txt`; let blob=new Blob([lastReport],{type:&#x27;text/plain;charset=utf-8&#x27;}); let a=document.createElement(&#x27;a&#x27;); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href);}
+init();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</section>
+<section class="unit" id="unit6">
+<iframe id="frame6" title="6단계 딥러닝 기초" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;AI 6단계 - 딥러닝 기초 학습평가&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box} body{font-family:&#x27;Nanum Gothic&#x27;,&#x27;Malgun Gothic&#x27;,Arial,sans-serif;margin:0;background:#f4f7fb;color:#1f2937;line-height:1.7} header{background:linear-gradient(135deg,#312e81,#7c3aed);color:white;padding:34px 28px;text-align:center} header h1{margin:0;font-size:32px} header p{margin:8px 0 0;font-size:18px}.wrap{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1280px;margin:0 auto;padding:20px}.side{position:sticky;top:10px;align-self:start;background:white;border-radius:18px;box-shadow:0 8px 24px #0001;padding:18px}.side a{display:block;text-decoration:none;color:#312e81;padding:10px;border-radius:10px;margin:4px 0;font-weight:700}.side a:hover{background:#ede9fe}.card{background:white;border-radius:20px;box-shadow:0 8px 24px #0001;padding:26px;margin-bottom:22px}.card h2{color:#4c1d95;border-left:8px solid #8b5cf6;padding-left:12px}.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.pill{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;padding:14px}.code{background:#111827;color:#e5e7eb;padding:16px;border-radius:14px;white-space:pre-wrap;overflow:auto;font-family:Consolas,monospace}.q{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}.q.correct{border-color:#22c55e;background:#f0fdf4}.q.wrong{border-color:#ef4444;background:#fef2f2}.explain{display:none;margin-top:10px;background:#fff7ed;border-left:5px solid #fb923c;padding:10px;border-radius:8px}.show .explain{display:block}button{border:0;border-radius:12px;padding:12px 18px;margin:6px;background:#7c3aed;color:white;font-weight:800;cursor:pointer}button:hover{background:#5b21b6}input[type=text]{padding:10px;border:1px solid #cbd5e1;border-radius:10px;width:220px}.answer{width:100%;min-height:70px;border:1px solid #cbd5e1;border-radius:10px;padding:10px}.scorebox{font-size:22px;font-weight:900;color:#4c1d95;background:#f5f3ff;border-radius:16px;padding:18px;margin:12px 0}.tag{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:4px 10px;margin:2px;font-size:13px;font-weight:700}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:10px}th{background:#ede9fe}@media(max-width:800px){.wrap{grid-template-columns:1fr}.side{position:static}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;6단계. 딥러닝 기초&lt;/h1&gt;&lt;p&gt;신경망의 학습 원리 이해 · 인공신경망 · 손실함수 · 역전파 · MNIST · 이미지 분류&lt;/p&gt;&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;nav class=&quot;side&quot;&gt;
+&lt;a href=&quot;#plan&quot;&gt;학습 지도안&lt;/a&gt;&lt;a href=&quot;#concept&quot;&gt;개념 설명&lt;/a&gt;&lt;a href=&quot;#code&quot;&gt;예시 코드&lt;/a&gt;&lt;a href=&quot;#ox&quot;&gt;OX 퀴즈&lt;/a&gt;&lt;a href=&quot;#mc&quot;&gt;5지선다형&lt;/a&gt;&lt;a href=&quot;#written&quot;&gt;서술형&lt;/a&gt;&lt;a href=&quot;#result&quot;&gt;채점·저장&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+&lt;section class=&quot;card&quot; id=&quot;plan&quot;&gt;&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;div class=&quot;goal&quot;&gt;&lt;div class=&quot;pill&quot;&gt;&lt;b&gt;핵심 개념&lt;/b&gt;&lt;br&gt;인공신경망, 뉴런, 가중치, 손실함수, 역전파&lt;/div&gt;&lt;div class=&quot;pill&quot;&gt;&lt;b&gt;목표&lt;/b&gt;&lt;br&gt;신경망이 데이터를 입력받아 예측하고, 오차를 줄이며 학습하는 원리 이해&lt;/div&gt;&lt;div class=&quot;pill&quot;&gt;&lt;b&gt;탐구 질문&lt;/b&gt;&lt;br&gt;컴퓨터는 어떻게 숫자 이미지를 보고 0~9를 구분할까?&lt;/div&gt;&lt;div class=&quot;pill&quot;&gt;&lt;b&gt;수업 산출물&lt;/b&gt;&lt;br&gt;퀴즈 풀이 결과 및 상세 풀이 TXT 저장&lt;/div&gt;&lt;/div&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;단계&lt;/th&gt;&lt;th&gt;교수·학습 활동&lt;/th&gt;&lt;th&gt;평가 관점&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;도입&lt;/td&gt;&lt;td&gt;머신러닝과 딥러닝의 차이를 이미지 분류 사례로 비교&lt;/td&gt;&lt;td&gt;딥러닝이 신경망 기반 학습임을 설명&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;개념 형성&lt;/td&gt;&lt;td&gt;뉴런, 가중치, 활성화, 손실함수, 역전파 개념 정리&lt;/td&gt;&lt;td&gt;각 용어의 역할 구분&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;실습&lt;/td&gt;&lt;td&gt;MNIST 손글씨 숫자 인식 코드 구조 분석&lt;/td&gt;&lt;td&gt;입력층·은닉층·출력층의 흐름 이해&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;정리&lt;/td&gt;&lt;td&gt;학습 결과가 좋아지는 이유를 손실 감소 관점에서 설명&lt;/td&gt;&lt;td&gt;오차 수정 과정 설명&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/section&gt;
+&lt;section class=&quot;card&quot; id=&quot;concept&quot;&gt;&lt;h2&gt;개념 상세설명&lt;/h2&gt;
+&lt;p&gt;&lt;span class=&quot;tag&quot;&gt;인공신경망&lt;/span&gt; 사람의 뇌 신경망에서 아이디어를 얻은 계산 구조입니다. 입력값을 받아 여러 층을 거치며 특징을 추출하고 결과를 예측합니다.&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;tag&quot;&gt;뉴런&lt;/span&gt; 입력값에 가중치를 곱하고 더한 뒤 활성화 함수를 적용하여 다음 층으로 값을 전달하는 작은 계산 단위입니다.&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;tag&quot;&gt;가중치&lt;/span&gt; 입력값이 결과에 얼마나 영향을 주는지를 나타내는 숫자입니다. 학습은 결국 좋은 가중치를 찾는 과정입니다.&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;tag&quot;&gt;손실함수&lt;/span&gt; 모델의 예측값과 실제 정답 사이의 차이를 숫자로 표현합니다. 손실이 작을수록 예측이 정확합니다.&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;tag&quot;&gt;역전파&lt;/span&gt; 출력에서 발생한 오차를 뒤쪽 층에서 앞쪽 층으로 전달하며 가중치를 수정하는 방법입니다.&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;tag&quot;&gt;TensorFlow·PyTorch&lt;/span&gt; 신경망 모델을 만들고 학습시키기 위한 대표적인 딥러닝 라이브러리입니다.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;card&quot; id=&quot;code&quot;&gt;&lt;h2&gt;개념 예시 코드&lt;/h2&gt;
+&lt;h3&gt;1. 아주 단순한 뉴런 계산&lt;/h3&gt;&lt;div class=&quot;code&quot;&gt;x = 2
+weight = 0.5
+bias = 1
+output = x * weight + bias
+print(output)  # 2.0&lt;/div&gt;
+&lt;h3&gt;2. 손실 계산&lt;/h3&gt;&lt;div class=&quot;code&quot;&gt;real = 10
+pred = 7
+loss = (real - pred) ** 2
+print(loss)  # 9&lt;/div&gt;
+&lt;h3&gt;3. TensorFlow MNIST 구조 예시&lt;/h3&gt;&lt;div class=&quot;code&quot;&gt;import tensorflow as tf
+
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+x_train = x_train / 255.0
+x_test = x_test / 255.0
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Flatten(input_shape=(28, 28)),
+    tf.keras.layers.Dense(128, activation=&#x27;relu&#x27;),
+    tf.keras.layers.Dense(10, activation=&#x27;softmax&#x27;)
+])
+
+model.compile(optimizer=&#x27;adam&#x27;,
+              loss=&#x27;sparse_categorical_crossentropy&#x27;,
+              metrics=[&#x27;accuracy&#x27;])
+model.fit(x_train, y_train, epochs=3)
+print(model.evaluate(x_test, y_test))&lt;/div&gt;
+&lt;h3&gt;4. PyTorch 신경망 구조 예시&lt;/h3&gt;&lt;div class=&quot;code&quot;&gt;import torch
+import torch.nn as nn
+
+model = nn.Sequential(
+    nn.Linear(784, 128),
+    nn.ReLU(),
+    nn.Linear(128, 10)
+)
+
+sample = torch.randn(1, 784)
+output = model(sample)
+print(output.shape)  # torch.Size([1, 10])&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;card&quot; id=&quot;ox&quot;&gt;&lt;h2&gt;OX 퀴즈 10개&lt;/h2&gt;&lt;div id=&quot;oxBox&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;card&quot; id=&quot;mc&quot;&gt;&lt;h2&gt;5지선다형 7개&lt;/h2&gt;&lt;div id=&quot;mcBox&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;card&quot; id=&quot;written&quot;&gt;&lt;h2&gt;코드 서술형 3개&lt;/h2&gt;&lt;div id=&quot;wrBox&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;card&quot; id=&quot;result&quot;&gt;&lt;h2&gt;채점·TXT 저장&lt;/h2&gt;&lt;p&gt;학번과 이름을 입력한 뒤 채점하세요. 서술형은 핵심어 포함 여부로 자동 채점됩니다.&lt;/p&gt;&lt;input id=&quot;studentId&quot; type=&quot;text&quot; placeholder=&quot;학번&quot;&gt;&lt;input id=&quot;studentName&quot; type=&quot;text&quot; placeholder=&quot;이름&quot;&gt;&lt;br&gt;&lt;button onclick=&quot;gradeAll()&quot;&gt;채점하기&lt;/button&gt;&lt;button onclick=&quot;downloadTxt()&quot;&gt;TXT 저장&lt;/button&gt;&lt;div id=&quot;score&quot; class=&quot;scorebox&quot;&gt;아직 채점하지 않았습니다.&lt;/div&gt;&lt;div id=&quot;detail&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;/main&gt;&lt;/div&gt;
+&lt;script&gt;
+const ox=[
+[&#x27;딥러닝은 인공신경망을 이용한 머신러닝 방법 중 하나이다.&#x27;,&#x27;O&#x27;,&#x27;딥러닝은 여러 층의 신경망을 이용해 데이터의 특징을 학습하는 방법입니다.&#x27;],
+[&#x27;가중치는 학습 중에 전혀 변하지 않는 고정값이다.&#x27;,&#x27;X&#x27;,&#x27;가중치는 손실을 줄이기 위해 학습 과정에서 계속 수정됩니다.&#x27;],
+[&#x27;손실함수는 예측값과 실제값의 차이를 수치화한다.&#x27;,&#x27;O&#x27;,&#x27;손실함수는 모델이 얼마나 틀렸는지 숫자로 나타냅니다.&#x27;],
+[&#x27;역전파는 오차 정보를 이용하여 가중치를 수정하는 과정이다.&#x27;,&#x27;O&#x27;,&#x27;역전파는 출력층의 오차를 앞쪽 층으로 전달하며 가중치를 조정합니다.&#x27;],
+[&#x27;MNIST는 주로 손글씨 숫자 인식 실습에 사용된다.&#x27;,&#x27;O&#x27;,&#x27;MNIST는 0부터 9까지의 손글씨 숫자 이미지 데이터셋입니다.&#x27;],
+[&#x27;출력층의 뉴런 수는 분류하려는 클래스 수와 관련이 없다.&#x27;,&#x27;X&#x27;,&#x27;10개 숫자를 분류한다면 출력층은 보통 10개 뉴런을 가집니다.&#x27;],
+[&#x27;활성화 함수는 신경망에 비선형성을 부여한다.&#x27;,&#x27;O&#x27;,&#x27;ReLU 같은 활성화 함수는 복잡한 패턴 학습을 가능하게 합니다.&#x27;],
+[&#x27;TensorFlow와 PyTorch는 딥러닝 모델 구현에 사용되는 라이브러리이다.&#x27;,&#x27;O&#x27;,&#x27;두 라이브러리 모두 신경망 설계와 학습에 널리 사용됩니다.&#x27;],
+[&#x27;학습 횟수인 epoch는 데이터를 한 번도 사용하지 않는다는 뜻이다.&#x27;,&#x27;X&#x27;,&#x27;epoch는 전체 학습 데이터를 한 번 학습에 사용하는 단위입니다.&#x27;],
+[&#x27;이미지 데이터는 보통 픽셀값이라는 숫자 데이터로 표현된다.&#x27;,&#x27;O&#x27;,&#x27;컴퓨터는 이미지를 색상이나 밝기를 나타내는 숫자 배열로 처리합니다.&#x27;]
+];
+const mc=[
+[&#x27;딥러닝에서 학습의 핵심 목적은?&#x27;, [&#x27;파일 이름 바꾸기&#x27;,&#x27;좋은 가중치 찾기&#x27;,&#x27;프린터 연결&#x27;,&#x27;화면 밝기 조절&#x27;,&#x27;키보드 입력 막기&#x27;],1,&#x27;학습은 손실을 줄이는 방향으로 가중치를 조정하는 과정입니다.&#x27;],
+[&#x27;MNIST 데이터셋의 대표 용도는?&#x27;, [&#x27;날씨 예보&#x27;,&#x27;손글씨 숫자 인식&#x27;,&#x27;음악 작곡&#x27;,&#x27;주식 거래&#x27;,&#x27;문서 압축&#x27;],1,&#x27;MNIST는 0~9 손글씨 숫자 이미지 분류 실습에 자주 사용됩니다.&#x27;],
+[&#x27;손실함수의 역할로 가장 알맞은 것은?&#x27;, [&#x27;데이터 삭제&#x27;,&#x27;오차 측정&#x27;,&#x27;파일 저장&#x27;,&#x27;컴퓨터 종료&#x27;,&#x27;마우스 이동&#x27;],1,&#x27;손실함수는 예측값과 실제값의 차이를 계산합니다.&#x27;],
+[&#x27;역전파에 대한 설명으로 옳은 것은?&#x27;, [&#x27;오차를 이용해 가중치를 조정한다&#x27;,&#x27;이미지를 흑백으로만 바꾼다&#x27;,&#x27;학습을 중지한다&#x27;,&#x27;데이터를 무작위로 삭제한다&#x27;,&#x27;출력만 예쁘게 꾸민다&#x27;],0,&#x27;역전파는 오차를 거꾸로 전달해 각 층의 가중치를 수정합니다.&#x27;],
+[&#x27;이미지 분류에서 출력층 뉴런 수를 정할 때 가장 관련 깊은 것은?&#x27;, [&#x27;모니터 크기&#x27;,&#x27;분류할 클래스 수&#x27;,&#x27;컴퓨터 색상&#x27;,&#x27;파일 확장자&#x27;,&#x27;키보드 배열&#x27;],1,&#x27;분류 대상이 10종류라면 출력층도 보통 10개 노드를 사용합니다.&#x27;],
+[&#x27;ReLU와 같은 활성화 함수가 필요한 이유는?&#x27;, [&#x27;비선형 패턴 학습&#x27;,&#x27;파일 압축&#x27;,&#x27;인터넷 연결&#x27;,&#x27;문서 번역&#x27;,&#x27;데이터베이스 삭제&#x27;],0,&#x27;활성화 함수가 있어야 복잡한 비선형 관계를 학습할 수 있습니다.&#x27;],
+[&#x27;PyTorch에서 신경망 층을 만들 때 자주 쓰는 모듈은?&#x27;, [&#x27;torch.nn&#x27;,&#x27;os.path&#x27;,&#x27;random.choice&#x27;,&#x27;csv.writer&#x27;,&#x27;time.sleep&#x27;],0,&#x27;torch.nn은 Linear, ReLU 등 신경망 구성 요소를 제공합니다.&#x27;]
+];
+const wr=[
+{title:&#x27;빈칸 문제&#x27;, code:&#x27;x = 3\nweight = 2\nbias = 1\noutput = x * ______ + bias\nprint(output)&#x27;, ask:&#x27;출력 결과가 7이 되도록 빈칸에 들어갈 코드를 쓰시오.&#x27;, keys:[&#x27;weight&#x27;], exp:&#x27;x * weight + bias = 3 * 2 + 1 = 7입니다.&#x27;},
+{title:&#x27;빈줄 문제&#x27;, code:&#x27;real = 5\npred = 2\n# 빈줄: 제곱 오차를 loss에 저장\nprint(loss)&#x27;, ask:&#x27;제곱 오차를 계산하는 빈줄 코드를 쓰시오.&#x27;, keys:[&#x27;loss&#x27;,&#x27;real&#x27;,&#x27;pred&#x27;,&#x27;**&#x27;], exp:&#x27;loss = (real - pred) ** 2 형태로 작성하면 제곱 오차 9가 계산됩니다.&#x27;},
+{title:&#x27;출력 결과 문제&#x27;, code:&#x27;classes = [&quot;고양이&quot;, &quot;강아지&quot;, &quot;새&quot;]\nprint(len(classes))&#x27;, ask:&#x27;출력 결과를 쓰고, 딥러닝 분류 문제에서 이 값이 의미하는 바를 설명하시오.&#x27;, keys:[&#x27;3&#x27;,&#x27;클래스&#x27;,&#x27;출력층&#x27;], exp:&#x27;출력은 3입니다. 세 가지 클래스를 분류하므로 출력층 뉴런 수도 3개로 설계할 수 있습니다.&#x27;}
+];
+function render(){
+ document.getElementById(&#x27;oxBox&#x27;).innerHTML=ox.map((q,i)=&gt;`&lt;div class=&#x27;q&#x27; id=&#x27;oxq${i}&#x27;&gt;&lt;b&gt;OX ${i+1}.&lt;/b&gt; ${q[0]}&lt;br&gt;&lt;label&gt;&lt;input name=&#x27;ox${i}&#x27; type=&#x27;radio&#x27; value=&#x27;O&#x27;&gt; O&lt;/label&gt; &lt;label&gt;&lt;input name=&#x27;ox${i}&#x27; type=&#x27;radio&#x27; value=&#x27;X&#x27;&gt; X&lt;/label&gt;&lt;div class=&#x27;explain&#x27;&gt;정답: ${q[1]}&lt;br&gt;${q[2]}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+ document.getElementById(&#x27;mcBox&#x27;).innerHTML=mc.map((q,i)=&gt;`&lt;div class=&#x27;q&#x27; id=&#x27;mcq${i}&#x27;&gt;&lt;b&gt;객관식 ${i+1}.&lt;/b&gt; ${q[0]}&lt;br&gt;${q[1].map((c,j)=&gt;`&lt;label&gt;&lt;input name=&#x27;mc${i}&#x27; type=&#x27;radio&#x27; value=&#x27;${j}&#x27;&gt; ${j+1}. ${c}&lt;/label&gt;&lt;br&gt;`).join(&#x27;&#x27;)}&lt;div class=&#x27;explain&#x27;&gt;정답: ${q[2]+1}번&lt;br&gt;${q[3]}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+ document.getElementById(&#x27;wrBox&#x27;).innerHTML=wr.map((q,i)=&gt;`&lt;div class=&#x27;q&#x27; id=&#x27;wrq${i}&#x27;&gt;&lt;b&gt;서술형 ${i+1}. ${q.title}&lt;/b&gt;&lt;div class=&#x27;code&#x27;&gt;${q.code}&lt;/div&gt;&lt;p&gt;${q.ask}&lt;/p&gt;&lt;textarea class=&#x27;answer&#x27; id=&#x27;wr${i}&#x27;&gt;&lt;/textarea&gt;&lt;div class=&#x27;explain&#x27;&gt;예시 답안: ${q.exp}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+}
+let last=&#x27;&#x27;;
+function gradeAll(){let score=0,total=20,lines=[];
+ ox.forEach((q,i)=&gt;{let v=document.querySelector(`input[name=ox${i}]:checked`);let box=document.getElementById(&#x27;oxq&#x27;+i);box.classList.add(&#x27;show&#x27;);let ok=v&amp;&amp;v.value===q[1];box.classList.toggle(&#x27;correct&#x27;,ok);box.classList.toggle(&#x27;wrong&#x27;,!ok);if(ok)score++;lines.push(`OX ${i+1}: ${v?v.value:&#x27;미응답&#x27;} / 정답 ${q[1]} / ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / ${q[2]}`)});
+ mc.forEach((q,i)=&gt;{let v=document.querySelector(`input[name=mc${i}]:checked`);let box=document.getElementById(&#x27;mcq&#x27;+i);box.classList.add(&#x27;show&#x27;);let ok=v&amp;&amp;Number(v.value)===q[2];box.classList.toggle(&#x27;correct&#x27;,ok);box.classList.toggle(&#x27;wrong&#x27;,!ok);if(ok)score++;lines.push(`객관식 ${i+1}: ${v?Number(v.value)+1:&#x27;미응답&#x27;} / 정답 ${q[2]+1} / ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;} / ${q[3]}`)});
+ wr.forEach((q,i)=&gt;{let ans=document.getElementById(&#x27;wr&#x27;+i).value.trim();let low=ans.toLowerCase();let ok=q.keys.every(k=&gt;low.includes(String(k).toLowerCase()));let box=document.getElementById(&#x27;wrq&#x27;+i);box.classList.add(&#x27;show&#x27;);box.classList.toggle(&#x27;correct&#x27;,ok);box.classList.toggle(&#x27;wrong&#x27;,!ok);if(ok)score++;lines.push(`서술형 ${i+1}: ${ans||&#x27;미응답&#x27;} / ${ok?&#x27;정답&#x27;:&#x27;부분 또는 오답&#x27;} / ${q.exp}`)});
+ const now=new Date();const sid=document.getElementById(&#x27;studentId&#x27;).value||&#x27;학번미입력&#x27;;const name=document.getElementById(&#x27;studentName&#x27;).value||&#x27;이름미입력&#x27;;
+ document.getElementById(&#x27;score&#x27;).innerText=`${sid} ${name} 점수: ${score} / ${total}점`;
+ last=`AI 6단계 딥러닝 기초 평가 결과\n학번: ${sid}\n이름: ${name}\n점수: ${score}/${total}\n응시시각: ${now.toLocaleString()}\n\n[상세 풀이 및 정오답]\n`+lines.join(&#x27;\n&#x27;);
+ document.getElementById(&#x27;detail&#x27;).innerHTML=&#x27;&lt;pre class=&quot;code&quot;&gt;&#x27;+last.replaceAll(&#x27;&lt;&#x27;,&#x27;&amp;lt;&#x27;)+&#x27;&lt;/pre&gt;&#x27;;
+}
+function downloadTxt(){if(!last)gradeAll();const sid=document.getElementById(&#x27;studentId&#x27;).value||&#x27;학번&#x27;;const name=document.getElementById(&#x27;studentName&#x27;).value||&#x27;이름&#x27;;const now=new Date();const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,&#x27;0&#x27;)+String(now.getDate()).padStart(2,&#x27;0&#x27;)+&#x27;_&#x27;+String(now.getHours()).padStart(2,&#x27;0&#x27;)+String(now.getMinutes()).padStart(2,&#x27;0&#x27;);const blob=new Blob([last],{type:&#x27;text/plain;charset=utf-8&#x27;});const a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(blob);a.download=`${sid}_${name}_6단원_점수_응시시각_${stamp}.txt`;a.click();URL.revokeObjectURL(a.href)}
+render();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</section>
+<section class="unit" id="unit7">
+<iframe id="frame7" title="7단계 컴퓨터 비전·음성·자연어 처리" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;AI 7단계. 컴퓨터 비전과 음성·자연어 처리&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;font-family:&#x27;Nanum Gothic&#x27;,&#x27;Malgun Gothic&#x27;,Arial,sans-serif;background:#f4f7fb;color:#1f2937;}
+header{background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:white;padding:30px 24px;text-align:center;}
+header h1{margin:0;font-size:32px} header p{font-size:17px;opacity:.95}
+.wrap{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1320px;margin:0 auto;padding:20px;}
+nav{position:sticky;top:10px;height:max-content;background:white;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+nav a{display:block;text-decoration:none;color:#1d4ed8;font-weight:700;padding:10px;border-radius:10px;margin:4px 0} nav a:hover{background:#eef2ff}
+section{background:white;border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+h2{color:#1d4ed8;border-left:8px solid #7c3aed;padding-left:12px} h3{color:#374151}
+.card{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:12px 0;background:#fbfdff}
+.goal{background:#eef2ff;border-left:6px solid #4f46e5}
+code,pre{font-family:Consolas,monospace} pre{background:#111827;color:#e5e7eb;padding:16px;border-radius:14px;overflow:auto;line-height:1.55}
+.quiz{border:1px solid #dbeafe;border-radius:14px;padding:14px;margin:10px 0;background:#f8fbff}
+.option{display:block;margin:7px 0;padding:8px;border-radius:8px;background:#fff;border:1px solid #e5e7eb}
+input[type=text]{padding:10px;border:1px solid #cbd5e1;border-radius:10px;width:min(360px,90%)}
+textarea{width:96%;min-height:70px;padding:10px;border-radius:10px;border:1px solid #cbd5e1}
+button{background:#2563eb;color:white;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;margin:6px} button:hover{background:#1d4ed8}
+.result{font-size:20px;font-weight:800;color:#dc2626} .answer{display:none;background:#fefce8;border-left:5px solid #facc15;padding:12px;margin-top:8px;border-radius:8px}
+.badge{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:5px 10px;font-weight:800;margin:2px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr} nav{position:relative}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;AI 7단계. 컴퓨터 비전과 음성·자연어 처리&lt;/h1&gt;&lt;p&gt;목표: 사람의 시각·언어를 처리하는 AI 구현 원리 이해&lt;/p&gt;&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;nav&gt;
+&lt;a href=&quot;#plan&quot;&gt;학습 지도안&lt;/a&gt;&lt;a href=&quot;#concept&quot;&gt;개념 설명&lt;/a&gt;&lt;a href=&quot;#code&quot;&gt;예시 코드&lt;/a&gt;&lt;a href=&quot;#quiz&quot;&gt;평가 문제&lt;/a&gt;&lt;a href=&quot;#submit&quot;&gt;채점·저장&lt;/a&gt;&lt;a href=&quot;#explain&quot;&gt;상세 풀이&lt;/a&gt;
+&lt;/nav&gt;&lt;main&gt;
+&lt;section id=&quot;plan&quot;&gt;&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;div class=&quot;card goal&quot;&gt;&lt;b&gt;핵심 개념 질문&lt;/b&gt;&lt;br&gt;AI는 어떻게 이미지, 말, 글을 데이터로 바꾸어 이해하고 판단하는가?&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;b&gt;학습 목표&lt;/b&gt;&lt;ol&gt;&lt;li&gt;컴퓨터 비전, 자연어처리, 음성 AI의 차이를 설명한다.&lt;/li&gt;&lt;li&gt;이미지 분류와 객체 탐지의 차이를 예로 설명한다.&lt;/li&gt;&lt;li&gt;STT, NLP, TTS가 연결된 음성 비서 구조를 이해한다.&lt;/li&gt;&lt;li&gt;간단한 키워드 기반 감정 분석 코드를 작성한다.&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;b&gt;수업 흐름&lt;/b&gt;&lt;ol&gt;&lt;li&gt;도입: 사진 분류 앱, 번역기, 음성 비서 사용 경험 나누기&lt;/li&gt;&lt;li&gt;개념 탐구: CV·NLP·STT·TTS 핵심 용어 비교&lt;/li&gt;&lt;li&gt;코드 실습: 사진 분류, 뉴스 감정 분석, 음성 명령 처리&lt;/li&gt;&lt;li&gt;평가: OX, 객관식, 코드 서술형 풀이&lt;/li&gt;&lt;li&gt;정리: AI 응용 기술의 데이터 입력·처리·출력 구조 도식화&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id=&quot;concept&quot;&gt;&lt;h2&gt;개념 상세 설명&lt;/h2&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;컴퓨터 비전(CV)&lt;/h3&gt;&lt;p&gt;컴퓨터가 이미지와 영상을 입력으로 받아 사물, 사람, 장면, 글자 등을 인식하고 판단하는 AI 분야입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 사진 속 고양이와 강아지를 구분하거나 CCTV 영상에서 사람을 탐지합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;이미지 인식&lt;/h3&gt;&lt;p&gt;이미지 전체가 무엇을 나타내는지 분류하는 기술입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 사진 한 장을 입력하면 “꽃”, “자동차”, “손글씨 숫자 7”처럼 라벨을 예측합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;객체 탐지&lt;/h3&gt;&lt;p&gt;이미지 안에서 물체의 종류와 위치를 함께 찾는 기술입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 도로 사진에서 자동차, 신호등, 보행자의 위치를 박스로 표시합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;얼굴 인식&lt;/h3&gt;&lt;p&gt;얼굴의 특징을 분석하여 사람을 식별하거나 얼굴 여부를 판별하는 기술입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 스마트폰 잠금 해제, 출입 시스템 등에 활용됩니다. 개인정보 보호가 중요합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;자연어처리(NLP)&lt;/h3&gt;&lt;p&gt;사람의 말과 글을 컴퓨터가 이해하고 생성하도록 하는 AI 분야입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 감정 분석, 번역, 요약, 챗봇이 대표 사례입니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;감정 분석&lt;/h3&gt;&lt;p&gt;문장이나 글에 담긴 긍정·부정·중립 감정을 분류하는 기술입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; “수업이 재미있었다”는 긍정으로, “설명이 어려웠다”는 부정으로 판단할 수 있습니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;번역과 요약&lt;/h3&gt;&lt;p&gt;한 언어를 다른 언어로 바꾸거나 긴 글의 핵심 내용을 짧게 정리하는 기술입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 영어 뉴스를 한국어로 번역하고 핵심 문장을 요약합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;챗봇&lt;/h3&gt;&lt;p&gt;사용자의 질문을 이해하고 적절한 답변을 생성하는 대화형 AI입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 학교 안내 챗봇, 학습 도우미 챗봇, 상담 챗봇 등이 있습니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;음성 인식(STT)&lt;/h3&gt;&lt;p&gt;사람의 음성을 문자로 변환하는 기술입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 음성 메모를 텍스트로 바꾸거나 음성 명령을 인식합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;음성 합성(TTS)&lt;/h3&gt;&lt;p&gt;문자를 사람의 음성처럼 읽어 주는 기술입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;예시:&lt;/b&gt; 전자책 읽기, 안내 방송, 접근성 도구에 사용됩니다.&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;code&quot;&gt;&lt;h2&gt;예시 코드&lt;/h2&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;사진 분류 앱 기초 예제&lt;/h3&gt;&lt;pre&gt;# 사진 분류 흐름을 단순화한 예제
+labels = [&amp;quot;고양이&amp;quot;, &amp;quot;강아지&amp;quot;, &amp;quot;자동차&amp;quot;]
+image_feature = &amp;quot;귀가 뾰족하고 수염이 있음&amp;quot;
+
+if &amp;quot;수염&amp;quot; in image_feature:
+    result = labels[0]
+else:
+    result = &amp;quot;알 수 없음&amp;quot;
+
+print(&amp;quot;분류 결과:&amp;quot;, result)&lt;/pre&gt;&lt;p&gt;실제 이미지 분류 모델은 픽셀 값을 수치 데이터로 바꾸어 학습하지만, 이 예제는 특징을 기준으로 분류하는 흐름을 단순화한 것입니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;뉴스 감정 분석 기초 예제&lt;/h3&gt;&lt;pre&gt;news = &amp;quot;새로운 기술이 학생들의 학습을 돕고 있다&amp;quot;
+positive_words = [&amp;quot;돕고&amp;quot;, &amp;quot;성장&amp;quot;, &amp;quot;성공&amp;quot;, &amp;quot;개선&amp;quot;]
+negative_words = [&amp;quot;문제&amp;quot;, &amp;quot;위험&amp;quot;, &amp;quot;감소&amp;quot;, &amp;quot;실패&amp;quot;]
+
+score = 0
+for word in positive_words:
+    if word in news:
+        score += 1
+for word in negative_words:
+    if word in news:
+        score -= 1
+
+if score &amp;gt; 0:
+    print(&amp;quot;긍정&amp;quot;)
+elif score &amp;lt; 0:
+    print(&amp;quot;부정&amp;quot;)
+else:
+    print(&amp;quot;중립&amp;quot;)&lt;/pre&gt;&lt;p&gt;감정 분석은 문장 속 단어, 문맥, 표현을 분석하여 감정을 판단합니다. 실제 AI는 대량의 문장 데이터를 학습합니다.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h3&gt;음성 비서 흐름 예제&lt;/h3&gt;&lt;pre&gt;# STT 결과가 이미 문자로 변환되었다고 가정
+command = &amp;quot;오늘 날씨 알려줘&amp;quot;
+
+if &amp;quot;날씨&amp;quot; in command:
+    answer = &amp;quot;오늘은 맑고 기온은 24도입니다.&amp;quot;
+elif &amp;quot;시간&amp;quot; in command:
+    answer = &amp;quot;현재 시간은 오전 9시입니다.&amp;quot;
+else:
+    answer = &amp;quot;명령을 이해하지 못했습니다.&amp;quot;
+
+print(&amp;quot;AI 비서:&amp;quot;, answer)
+# 실제 시스템에서는 answer를 TTS로 읽어 줄 수 있음&lt;/pre&gt;&lt;p&gt;음성 비서는 STT로 음성을 문자로 바꾸고, NLP로 의도를 파악한 뒤, TTS로 답변을 읽어 주는 구조입니다.&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;quiz&quot;&gt;&lt;h2&gt;평가 문제&lt;/h2&gt;&lt;p&gt;&lt;span class=&quot;badge&quot;&gt;OX 10문항&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;5지선다형 7문항&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;서술형 3문항&lt;/span&gt;&lt;/p&gt;&lt;h3&gt;1. OX 퀴즈&lt;/h3&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-1. 컴퓨터 비전은 이미지와 영상을 처리하는 AI 분야이다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox1&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox1&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-2. 객체 탐지는 이미지 전체의 종류만 예측하고 위치는 찾지 않는다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox2&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox2&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-3. 얼굴 인식 기술은 개인정보 보호 문제와 관련될 수 있다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox3&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox3&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-4. NLP는 숫자 계산만 다루는 AI 분야이다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox4&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox4&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-5. 감정 분석은 문장 속 긍정·부정·중립 감정을 판단할 수 있다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox5&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox5&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-6. STT는 문자를 음성으로 바꾸는 기술이다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox6&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox6&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-7. TTS는 텍스트를 음성으로 읽어 주는 기술이다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox7&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox7&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-8. 챗봇은 사용자의 문장을 이해하고 답변을 생성하는 AI 응용이다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox8&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox8&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-9. 번역 AI는 자연어처리의 대표 사례이다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox9&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox9&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;OX-10. 이미지 분류와 객체 탐지는 완전히 같은 작업이며 차이가 없다.&lt;/b&gt;&lt;br&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox10&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;ox10&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;&lt;/div&gt;&lt;h3&gt;2. 5지선다형 문제&lt;/h3&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;객관식-1. 이미지 안에서 자동차의 위치를 박스로 표시하는 기술은?&lt;/b&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc1&quot; value=&quot;0&quot;&gt; 1. 감정 분석&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc1&quot; value=&quot;1&quot;&gt; 2. 객체 탐지&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc1&quot; value=&quot;2&quot;&gt; 3. 음성 합성&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc1&quot; value=&quot;3&quot;&gt; 4. 번역&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;객관식-2. 사람의 음성을 문자로 변환하는 기술은?&lt;/b&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc2&quot; value=&quot;0&quot;&gt; 1. TTS&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc2&quot; value=&quot;1&quot;&gt; 2. STT&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc2&quot; value=&quot;2&quot;&gt; 3. CNN&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc2&quot; value=&quot;3&quot;&gt; 4. KNN&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;객관식-3. 문자를 음성으로 읽어 주는 기술은?&lt;/b&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc3&quot; value=&quot;0&quot;&gt; 1. TTS&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc3&quot; value=&quot;1&quot;&gt; 2. STT&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc3&quot; value=&quot;2&quot;&gt; 3. 객체 탐지&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc3&quot; value=&quot;3&quot;&gt; 4. 군집화&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;객관식-4. 자연어처리의 대표 활용 사례가 아닌 것은?&lt;/b&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc4&quot; value=&quot;0&quot;&gt; 1. 번역&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc4&quot; value=&quot;1&quot;&gt; 2. 요약&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc4&quot; value=&quot;2&quot;&gt; 3. 챗봇&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc4&quot; value=&quot;3&quot;&gt; 4. 픽셀 밝기만 이용한 이미지 회전&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;객관식-5. 리뷰 문장 “정말 만족스럽다”를 긍정으로 분류하는 기술은?&lt;/b&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc5&quot; value=&quot;0&quot;&gt; 1. 감정 분석&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc5&quot; value=&quot;1&quot;&gt; 2. 얼굴 인식&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc5&quot; value=&quot;2&quot;&gt; 3. 객체 탐지&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc5&quot; value=&quot;3&quot;&gt; 4. 음성 합성&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;객관식-6. 사진 전체가 고양이인지 강아지인지 구분하는 작업은?&lt;/b&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc6&quot; value=&quot;0&quot;&gt; 1. 이미지 분류&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc6&quot; value=&quot;1&quot;&gt; 2. 강화학습&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc6&quot; value=&quot;2&quot;&gt; 3. 음성 인식&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc6&quot; value=&quot;3&quot;&gt; 4. 문장 요약&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;객관식-7. 음성 비서의 일반적인 처리 흐름으로 가장 적절한 것은?&lt;/b&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc7&quot; value=&quot;0&quot;&gt; 1. TTS→객체 탐지→분산&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc7&quot; value=&quot;1&quot;&gt; 2. STT→NLP→TTS&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc7&quot; value=&quot;2&quot;&gt; 3. CSV→회귀→군집&lt;/label&gt;&lt;label class=&quot;option&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;mc7&quot; value=&quot;3&quot;&gt; 4. 얼굴 인식→번역→평균&lt;/label&gt;&lt;/div&gt;&lt;h3&gt;3. 코드 서술형&lt;/h3&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;서술형-1. 빈칸 문제: 감정 분석&lt;/b&gt;&lt;pre&gt;sentence = &amp;quot;수업이 정말 재미있었다&amp;quot;
+positive = [&amp;quot;재미&amp;quot;, &amp;quot;좋&amp;quot;, &amp;quot;만족&amp;quot;]
+score = 0
+for word in positive:
+    if word in sentence:
+        score += ____
+print(score)&lt;/pre&gt;
+&lt;p&gt;정답을 쓰세요.&lt;/p&gt;&lt;textarea id=&quot;sa1&quot; placeholder=&quot;빈칸/빈줄/출력 결과를 서술하세요.&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;서술형-2. 빈줄 문제: 음성 명령 처리&lt;/b&gt;&lt;pre&gt;command = &amp;quot;음악 재생&amp;quot;
+
+if &amp;quot;음악&amp;quot; in command:
+    __________________________
+else:
+    result = &amp;quot;알 수 없는 명령&amp;quot;
+
+print(result)&lt;/pre&gt;
+&lt;p&gt;정답을 쓰세요.&lt;/p&gt;&lt;textarea id=&quot;sa2&quot; placeholder=&quot;빈칸/빈줄/출력 결과를 서술하세요.&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;div class=&quot;quiz&quot;&gt;&lt;b&gt;서술형-3. 출력 결과 서술형: 이미지 분류&lt;/b&gt;&lt;pre&gt;labels = {0: &amp;quot;고양이&amp;quot;, 1: &amp;quot;강아지&amp;quot;}
+prediction = 1
+print(&amp;quot;예측:&amp;quot;, labels[prediction])&lt;/pre&gt;
+&lt;p&gt;정답을 쓰세요.&lt;/p&gt;&lt;textarea id=&quot;sa3&quot; placeholder=&quot;빈칸/빈줄/출력 결과를 서술하세요.&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;submit&quot;&gt;&lt;h2&gt;채점 및 TXT 저장&lt;/h2&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;p&gt;학번과 이름을 입력한 뒤 채점하세요. 결과는 &lt;b&gt;학번_이름_7단원_점수_응시시각.txt&lt;/b&gt; 파일로 저장됩니다.&lt;/p&gt;
+&lt;input id=&quot;studentId&quot; type=&quot;text&quot; placeholder=&quot;학번 예: 1101&quot;&gt; &lt;input id=&quot;studentName&quot; type=&quot;text&quot; placeholder=&quot;이름 예: 인수샘&quot;&gt;&lt;br&gt;
+&lt;button onclick=&quot;gradeQuiz()&quot;&gt;채점하기&lt;/button&gt;&lt;button onclick=&quot;downloadTxt()&quot;&gt;TXT 저장하기&lt;/button&gt;&lt;button onclick=&quot;showAnswers()&quot;&gt;상세 풀이 보기&lt;/button&gt;
+&lt;p class=&quot;result&quot; id=&quot;scoreBox&quot;&gt;아직 채점하지 않았습니다.&lt;/p&gt;&lt;pre id=&quot;reportBox&quot;&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section id=&quot;explain&quot;&gt;&lt;h2&gt;상세 풀이&lt;/h2&gt;&lt;div id=&quot;answers&quot;&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-1 정답: O&lt;/b&gt;&lt;br&gt;컴퓨터 비전은 사진, 영상, 카메라 입력을 분석하여 사물이나 장면을 인식합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-2 정답: X&lt;/b&gt;&lt;br&gt;객체 탐지는 물체의 종류와 위치를 함께 찾습니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-3 정답: O&lt;/b&gt;&lt;br&gt;얼굴 정보는 민감한 생체 정보이므로 수집과 활용에 주의해야 합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-4 정답: X&lt;/b&gt;&lt;br&gt;NLP는 사람의 언어, 즉 말과 글을 처리합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-5 정답: O&lt;/b&gt;&lt;br&gt;감정 분석은 리뷰, 뉴스, 댓글 등의 정서를 분류합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-6 정답: X&lt;/b&gt;&lt;br&gt;STT는 Speech To Text로 음성을 문자로 바꾸는 기술입니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-7 정답: O&lt;/b&gt;&lt;br&gt;TTS는 Text To Speech로 문자를 음성으로 합성합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-8 정답: O&lt;/b&gt;&lt;br&gt;챗봇은 자연어처리와 생성 기술을 활용합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-9 정답: O&lt;/b&gt;&lt;br&gt;번역은 언어를 이해하고 다른 언어로 표현하는 NLP 응용입니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;OX-10 정답: X&lt;/b&gt;&lt;br&gt;이미지 분류는 전체 이미지의 라벨을 예측하고, 객체 탐지는 물체의 위치까지 찾습니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;객관식-1 정답: 2. 객체 탐지&lt;/b&gt;&lt;br&gt;객체 탐지는 물체의 종류와 위치를 함께 찾습니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;객관식-2 정답: 2. STT&lt;/b&gt;&lt;br&gt;STT는 Speech To Text입니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;객관식-3 정답: 1. TTS&lt;/b&gt;&lt;br&gt;TTS는 Text To Speech입니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;객관식-4 정답: 4. 픽셀 밝기만 이용한 이미지 회전&lt;/b&gt;&lt;br&gt;이미지 회전은 언어 처리보다 이미지 처리에 가깝습니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;객관식-5 정답: 1. 감정 분석&lt;/b&gt;&lt;br&gt;감정 분석은 문장의 정서를 판단합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;객관식-6 정답: 1. 이미지 분류&lt;/b&gt;&lt;br&gt;이미지 분류는 이미지 전체의 범주를 예측합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;객관식-7 정답: 2. STT→NLP→TTS&lt;/b&gt;&lt;br&gt;음성 비서는 음성을 문자로 바꾸고, 의미를 이해한 뒤, 음성으로 답합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;서술형-1 예시 정답: 1&lt;/b&gt;&lt;br&gt;긍정 단어가 포함되면 점수를 1 증가시켜야 합니다. “재미”가 포함되어 출력은 1입니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;서술형-2 예시 정답: result = &amp;quot;음악을 재생합니다&amp;quot;&lt;/b&gt;&lt;br&gt;조건이 참일 때 result에 적절한 응답 문장을 저장해야 합니다.&lt;/div&gt;&lt;div class=&quot;answer&quot;&gt;&lt;b&gt;서술형-3 예시 정답: 예측: 강아지&lt;/b&gt;&lt;br&gt;prediction 값이 1이므로 딕셔너리 labels에서 1번 값인 “강아지”가 출력됩니다.&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;/main&gt;&lt;/div&gt;
+&lt;script&gt;
+const oxAnswers = [&quot;O&quot;, &quot;X&quot;, &quot;O&quot;, &quot;X&quot;, &quot;O&quot;, &quot;X&quot;, &quot;O&quot;, &quot;O&quot;, &quot;O&quot;, &quot;X&quot;];
+const mcAnswers = [1, 1, 0, 3, 0, 0, 1];
+const saKeywords = [
+  [&quot;1&quot;],
+  [&quot;result&quot;, &quot;음악&quot;, &quot;재생&quot;],
+  [&quot;예측&quot;, &quot;강아지&quot;]
+];
+let lastReport = &quot;&quot;;
+function nowString(){ const d=new Date(); const p=n=&gt;String(n).padStart(2,&#x27;0&#x27;); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`; }
+function gradeQuiz(){
+ let total=20, score=0, lines=[];
+ const sid=document.getElementById(&#x27;studentId&#x27;).value.trim()||&#x27;학번미입력&#x27;;
+ const name=document.getElementById(&#x27;studentName&#x27;).value.trim()||&#x27;이름미입력&#x27;;
+ lines.push(`학번: ${sid}`); lines.push(`이름: ${name}`); lines.push(`단원: 7단원 컴퓨터 비전과 음성·자연어 처리`); lines.push(`응시시각: ${nowString()}`); lines.push(&#x27;&#x27;);
+ for(let i=1;i&lt;=10;i++){ const v=document.querySelector(`input[name=ox${i}]:checked`); const ok=v &amp;&amp; v.value===oxAnswers[i-1]; if(ok) score++; lines.push(`OX-${i}: ${v?v.value:&#x27;미응답&#x27;} / 정답 ${oxAnswers[i-1]} / ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;}`); }
+ for(let i=1;i&lt;=7;i++){ const v=document.querySelector(`input[name=mc${i}]:checked`); const ok=v &amp;&amp; Number(v.value)===mcAnswers[i-1]; if(ok) score++; lines.push(`객관식-${i}: ${v?Number(v.value)+1:&#x27;미응답&#x27;} / 정답 ${mcAnswers[i-1]+1} / ${ok?&#x27;정답&#x27;:&#x27;오답&#x27;}`); }
+ for(let i=1;i&lt;=3;i++){ const txt=document.getElementById(`sa${i}`).value.trim(); const ok=saKeywords[i-1].every(k=&gt;txt.includes(k)); if(ok) score++; lines.push(`서술형-${i}: ${txt||&#x27;미응답&#x27;} / ${ok?&#x27;정답 처리&#x27;:&#x27;오답 또는 부분점검 필요&#x27;}`); }
+ lines.push(&#x27;&#x27;); lines.push(`총점: ${score} / ${total}`); lines.push(`환산점수: ${Math.round(score/total*100)}점`);
+ lastReport = lines.join(&#x27;
+&#x27;); document.getElementById(&#x27;scoreBox&#x27;).textContent=`총점 ${score}/${total}점, 환산 ${Math.round(score/total*100)}점`;
+ document.getElementById(&#x27;reportBox&#x27;).textContent=lastReport;
+}
+function downloadTxt(){ if(!lastReport) gradeQuiz(); const sid=document.getElementById(&#x27;studentId&#x27;).value.trim()||&#x27;학번미입력&#x27;; const name=document.getElementById(&#x27;studentName&#x27;).value.trim()||&#x27;이름미입력&#x27;; const filename=`${sid}_${name}_7단원_점수_${nowString()}.txt`; const blob=new Blob([lastReport],{type:&#x27;text/plain;charset=utf-8&#x27;}); const a=document.createElement(&#x27;a&#x27;); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href); }
+function showAnswers(){ document.querySelectorAll(&#x27;.answer&#x27;).forEach(x=&gt;x.style.display=&#x27;block&#x27;); }
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</section>
+<section class="unit" id="unit8">
+<iframe id="frame8" title="8단계 생성형 AI와 LLM" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;AI 8단계 생성형 AI와 LLM 학습평가&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{font-family:&#x27;Malgun Gothic&#x27;,Arial,sans-serif;margin:0;background:#f4f7fb;color:#1f2937}
+header{background:linear-gradient(135deg,#312e81,#7c3aed);color:white;padding:28px;text-align:center}
+.container{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav{background:#111827;color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+nav a{display:block;color:white;text-decoration:none;padding:10px 12px;margin:7px 0;border-radius:10px;background:#1f2937}
+nav a:hover{background:#4c1d95}
+main{padding:26px;max-width:1200px}
+section{background:white;margin-bottom:24px;padding:24px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+h2{color:#4c1d95;border-left:8px solid #7c3aed;padding-left:12px}
+h3{color:#374151}
+.code{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:12px;white-space:pre-wrap;font-family:Consolas,monospace;line-height:1.5}
+.tip{background:#eef2ff;border-left:6px solid #6366f1;padding:14px;border-radius:10px}
+.question{border:1px solid #ddd;border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}
+.correct{color:#047857;font-weight:bold}
+.wrong{color:#dc2626;font-weight:bold}
+button{background:#6d28d9;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin:6px}
+button:hover{background:#4c1d95}
+input[type=text]{padding:10px;border:1px solid #bbb;border-radius:8px;margin:5px;width:220px}
+textarea{width:100%;min-height:90px;border:1px solid #bbb;border-radius:10px;padding:10px}
+.resultBox{background:#fefce8;border:2px solid #facc15;border-radius:14px;padding:18px;margin-top:18px}
+.explain{display:none;background:#f0fdf4;border-left:5px solid #22c55e;padding:12px;border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#ede9fe}
+@media(max-width:800px){.container{grid-template-columns:1fr}nav{height:auto;position:relative}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;8단계. 생성형 AI와 LLM&lt;/h1&gt;
+&lt;p&gt;Transformer · LLM · 프롬프트 엔지니어링 · RAG · AI Agent&lt;/p&gt;
+&lt;/header&gt;
+&lt;div class=&quot;container&quot;&gt;
+&lt;nav&gt;
+&lt;a href=&quot;#plan&quot;&gt;학습 지도안&lt;/a&gt;
+&lt;a href=&quot;#concept&quot;&gt;개념 상세 설명&lt;/a&gt;
+&lt;a href=&quot;#code&quot;&gt;예시 코드&lt;/a&gt;
+&lt;a href=&quot;#quiz&quot;&gt;평가 문항&lt;/a&gt;
+&lt;a href=&quot;#result&quot;&gt;채점 및 저장&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+&lt;section id=&quot;plan&quot;&gt;
+&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;구분&lt;/th&gt;&lt;th&gt;내용&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;핵심 개념&lt;/td&gt;&lt;td&gt;생성형 AI는 학습한 데이터의 패턴을 바탕으로 새로운 글, 이미지, 코드, 대화 결과를 만들어 내는 AI이다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;핵심 질문&lt;/td&gt;&lt;td&gt;LLM은 어떻게 문장을 생성하며, 좋은 답변을 얻기 위해 사용자는 무엇을 설계해야 하는가?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;학습 목표&lt;/td&gt;&lt;td&gt;Transformer, LLM, 프롬프트, RAG, AI Agent의 구조와 활용 방법을 설명하고 간단한 AI 튜터 흐름을 설계한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;도입&lt;/td&gt;&lt;td&gt;AI 글쓰기 도우미, 이미지 생성, 챗봇 사용 경험을 공유하고 생성형 AI와 검색 엔진의 차이를 토의한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;전개&lt;/td&gt;&lt;td&gt;Transformer의 attention 개념, LLM의 다음 토큰 예측, 프롬프트 작성 원칙, RAG의 검색 보강, Agent의 계획·도구 사용을 학습한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;정리&lt;/td&gt;&lt;td&gt;생성형 AI 활용 시 정확성, 출처 확인, 개인정보 보호, 저작권과 편향 문제를 함께 점검한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;평가&lt;/td&gt;&lt;td&gt;OX 10문항, 5지선다형 7문항, 코드 서술형 3문항으로 개념 이해와 코드 해석 능력을 평가한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;concept&quot;&gt;
+&lt;h2&gt;개념 상세 설명&lt;/h2&gt;
+&lt;h3&gt;1. Transformer&lt;/h3&gt;
+&lt;p&gt;Transformer는 문장 안의 단어들이 서로 어떤 관련을 가지는지 계산하는 attention 구조를 사용한다. 예를 들어 “철수가 영희에게 책을 주었다”에서 “주었다”는 철수, 영희, 책과 모두 관련된다.&lt;/p&gt;
+&lt;h3&gt;2. LLM&lt;/h3&gt;
+&lt;p&gt;LLM(Large Language Model)은 매우 많은 텍스트를 학습하여 다음에 올 가능성이 높은 토큰을 예측한다. 단순히 외운 문장을 꺼내는 것이 아니라 문맥에 맞는 답변을 생성한다.&lt;/p&gt;
+&lt;h3&gt;3. 프롬프트 엔지니어링&lt;/h3&gt;
+&lt;p&gt;프롬프트는 AI에게 주는 지시문이다. 역할, 목표, 조건, 출력 형식을 명확히 줄수록 결과의 품질이 좋아진다.&lt;/p&gt;
+&lt;div class=&quot;tip&quot;&gt;예: “너는 고등학교 정보 교사야. 생성형 AI를 중학생도 이해할 수 있게 표 없이 설명해 줘.”&lt;/div&gt;
+&lt;h3&gt;4. RAG&lt;/h3&gt;
+&lt;p&gt;RAG(Retrieval-Augmented Generation)는 외부 문서나 데이터베이스에서 관련 정보를 검색한 뒤, 그 정보를 바탕으로 답변을 생성하는 방식이다. 최신 자료나 학교 내부 문서처럼 모델이 원래 알지 못하는 내용을 다룰 때 유용하다.&lt;/p&gt;
+&lt;h3&gt;5. AI Agent&lt;/h3&gt;
+&lt;p&gt;AI Agent는 목표를 받고 스스로 계획을 세우며 필요한 도구를 사용해 작업을 수행하는 AI 시스템이다. 예를 들어 “수업 자료 만들기”라는 목표를 받으면 자료 검색, 요약, 문항 생성, 파일 저장 단계를 수행할 수 있다.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;code&quot;&gt;
+&lt;h2&gt;개념 예시 코드&lt;/h2&gt;
+&lt;h3&gt;예시 1. 간단한 프롬프트 템플릿&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;topic = &quot;생성형 AI&quot;
+level = &quot;고등학생&quot;
+
+prompt = f&quot;&quot;&quot;
+너는 친절한 정보 교사야.
+대상: {level}
+주제: {topic}
+조건: 쉬운 예시 2개를 포함하여 설명해 줘.
+&quot;&quot;&quot;
+
+print(prompt)&lt;/div&gt;
+
+&lt;h3&gt;예시 2. RAG의 기본 흐름 흉내 내기&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;documents = {
+    &quot;LLM&quot;: &quot;LLM은 많은 텍스트를 학습하여 문장을 생성하는 언어 모델이다.&quot;,
+    &quot;RAG&quot;: &quot;RAG는 검색한 자료를 바탕으로 답변을 생성하는 방식이다.&quot;,
+    &quot;Agent&quot;: &quot;AI Agent는 목표를 달성하기 위해 계획하고 도구를 사용할 수 있다.&quot;
+}
+
+question = &quot;RAG가 뭐야?&quot;
+keyword = &quot;RAG&quot;
+
+context = documents[keyword]
+answer = f&quot;질문: {question}\n근거: {context}\n답변: RAG는 관련 자료를 먼저 찾아 그 내용을 바탕으로 대답하는 방법입니다.&quot;
+
+print(answer)&lt;/div&gt;
+
+&lt;h3&gt;예시 3. AI 튜터 응답 규칙 설계&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;student_answer = &quot;LLM은 큰 언어 모델입니다.&quot;
+
+if &quot;언어&quot; in student_answer and &quot;모델&quot; in student_answer:
+    feedback = &quot;좋습니다. 다음에는 &#x27;다음 토큰 예측&#x27;도 함께 설명해 보세요.&quot;
+else:
+    feedback = &quot;LLM은 텍스트를 학습하여 문장을 생성하는 대규모 언어 모델입니다.&quot;
+
+print(feedback)&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;quiz&quot;&gt;
+&lt;h2&gt;평가 문항&lt;/h2&gt;
+&lt;p&gt;학번과 이름을 입력한 뒤 모든 문항을 풀고 채점하세요.&lt;/p&gt;
+&lt;label&gt;학번 &lt;input type=&quot;text&quot; id=&quot;studentId&quot; placeholder=&quot;예: 1100&quot;&gt;&lt;/label&gt;
+&lt;label&gt;이름 &lt;input type=&quot;text&quot; id=&quot;studentName&quot; placeholder=&quot;예: 인수샘&quot;&gt;&lt;/label&gt;
+
+&lt;h3&gt;Ⅰ. OX 퀴즈 10문항&lt;/h3&gt;
+&lt;div id=&quot;oxArea&quot;&gt;&lt;/div&gt;
+
+&lt;h3&gt;Ⅱ. 5지선다형 7문항&lt;/h3&gt;
+&lt;div id=&quot;mcArea&quot;&gt;&lt;/div&gt;
+
+&lt;h3&gt;Ⅲ. 코드 서술형 3문항&lt;/h3&gt;
+&lt;div id=&quot;shortArea&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;result&quot;&gt;
+&lt;h2&gt;채점 및 TXT 저장&lt;/h2&gt;
+&lt;button onclick=&quot;grade()&quot;&gt;채점하기&lt;/button&gt;
+&lt;button onclick=&quot;downloadTxt()&quot;&gt;학번_이름_8단원_점수_응시시각.txt 저장&lt;/button&gt;
+&lt;button onclick=&quot;showAllExplanations()&quot;&gt;상세 풀이 모두 보기&lt;/button&gt;
+&lt;div id=&quot;scoreBox&quot; class=&quot;resultBox&quot;&gt;아직 채점하지 않았습니다.&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const oxQuestions = [
+ {q:&quot;생성형 AI는 글, 이미지, 코드 등을 새롭게 생성할 수 있다.&quot;, a:&quot;O&quot;, e:&quot;생성형 AI는 학습한 패턴을 바탕으로 새로운 결과물을 생성한다.&quot;},
+ {q:&quot;LLM은 Large Language Model의 약자이다.&quot;, a:&quot;O&quot;, e:&quot;LLM은 대규모 언어 모델을 뜻한다.&quot;},
+ {q:&quot;Transformer는 문장 속 단어 관계를 전혀 고려하지 않는다.&quot;, a:&quot;X&quot;, e:&quot;Transformer는 attention을 통해 단어 사이의 관련성을 계산한다.&quot;},
+ {q:&quot;프롬프트가 구체적일수록 원하는 답변을 얻기 쉬워진다.&quot;, a:&quot;O&quot;, e:&quot;역할, 조건, 형식, 예시를 명확히 줄수록 결과 품질이 좋아진다.&quot;},
+ {q:&quot;RAG는 검색 없이 무조건 모델 내부 지식만 사용한다.&quot;, a:&quot;X&quot;, e:&quot;RAG는 외부 문서 검색 결과를 생성 과정에 함께 사용한다.&quot;},
+ {q:&quot;AI Agent는 목표를 달성하기 위해 도구를 사용할 수 있다.&quot;, a:&quot;O&quot;, e:&quot;Agent는 계획 수립, 도구 사용, 실행 과정을 포함할 수 있다.&quot;},
+ {q:&quot;이미지 생성 모델도 생성형 AI의 한 종류이다.&quot;, a:&quot;O&quot;, e:&quot;텍스트뿐 아니라 이미지, 음악, 영상 생성 모델도 생성형 AI에 포함된다.&quot;},
+ {q:&quot;LLM의 답변은 항상 사실이므로 검증이 필요 없다.&quot;, a:&quot;X&quot;, e:&quot;LLM은 그럴듯하지만 틀린 답을 만들 수 있어 검증이 필요하다.&quot;},
+ {q:&quot;프롬프트 엔지니어링은 AI에게 더 좋은 지시를 설계하는 과정이다.&quot;, a:&quot;O&quot;, e:&quot;프롬프트 엔지니어링은 목표에 맞는 입력 지시문을 설계하는 활동이다.&quot;},
+ {q:&quot;생성형 AI 사용 시 개인정보 보호와 저작권을 고려해야 한다.&quot;, a:&quot;O&quot;, e:&quot;민감한 정보 입력, 저작권 자료 사용, 편향 문제를 주의해야 한다.&quot;}
+];
+
+const mcQuestions = [
+ {q:&quot;다음 중 생성형 AI의 예로 가장 알맞은 것은?&quot;, opts:[&quot;계산기&quot;,&quot;문서 분쇄기&quot;,&quot;AI 글쓰기 도우미&quot;,&quot;전기 스위치&quot;,&quot;마우스&quot;], a:2, e:&quot;AI 글쓰기 도우미는 새로운 문장을 생성하므로 생성형 AI이다.&quot;},
+ {q:&quot;Transformer의 핵심 구조로 가장 알맞은 것은?&quot;, opts:[&quot;Attention&quot;,&quot;Bubble sort&quot;,&quot;Stack&quot;,&quot;HTML tag&quot;,&quot;File compression&quot;], a:0, e:&quot;Transformer는 attention 메커니즘을 핵심으로 한다.&quot;},
+ {q:&quot;LLM이 주로 수행하는 기본 원리에 가까운 것은?&quot;, opts:[&quot;다음 토큰 예측&quot;,&quot;하드디스크 포맷&quot;,&quot;픽셀 직접 삭제&quot;,&quot;전원 공급&quot;,&quot;키보드 연결&quot;], a:0, e:&quot;LLM은 문맥을 바탕으로 다음에 올 토큰을 예측하며 문장을 생성한다.&quot;},
+ {q:&quot;좋은 프롬프트에 포함되면 좋은 요소가 아닌 것은?&quot;, opts:[&quot;역할&quot;,&quot;목표&quot;,&quot;출력 형식&quot;,&quot;모호한 지시&quot;,&quot;조건&quot;], a:3, e:&quot;모호한 지시는 결과의 일관성을 떨어뜨린다.&quot;},
+ {q:&quot;RAG가 특히 유용한 상황은?&quot;, opts:[&quot;외부 문서 기반 답변&quot;,&quot;모니터 밝기 조절&quot;,&quot;키보드 청소&quot;,&quot;전선 연결&quot;,&quot;단순 덧셈&quot;], a:0, e:&quot;RAG는 관련 문서를 검색하여 근거 기반 답변을 만들 때 유용하다.&quot;},
+ {q:&quot;AI Agent의 특징으로 가장 알맞은 것은?&quot;, opts:[&quot;목표 달성을 위해 계획하고 도구를 사용한다&quot;,&quot;항상 오프라인으로만 작동한다&quot;,&quot;문장을 절대 생성하지 않는다&quot;,&quot;데이터를 저장할 수 없다&quot;,&quot;조건문을 금지한다&quot;], a:0, e:&quot;Agent는 목표를 바탕으로 계획, 실행, 도구 사용을 할 수 있다.&quot;},
+ {q:&quot;생성형 AI 활용 시 가장 바람직한 태도는?&quot;, opts:[&quot;결과를 검토하고 출처를 확인한다&quot;,&quot;개인정보를 마음껏 입력한다&quot;,&quot;답변을 무조건 사실로 믿는다&quot;,&quot;저작권을 무시한다&quot;,&quot;편향 가능성을 보지 않는다&quot;], a:0, e:&quot;생성형 AI 결과는 검토, 출처 확인, 윤리적 사용이 중요하다.&quot;}
+];
+
+const shortQuestions = [
+ {q:`다음 코드의 빈칸을 채우세요.\n\ntopic = &quot;LLM&quot;\nprompt = f&quot;너는 정보 교사야. 주제는 {____}이야.&quot;\nprint(prompt)`, keywords:[&quot;topic&quot;], e:&quot;f-string 안에서 변수 topic을 중괄호에 넣어야 값이 문자열에 삽입된다.&quot;},
+ {q:`다음 코드의 출력 결과를 쓰세요.\n\ndocuments = {&quot;RAG&quot;:&quot;검색 자료를 바탕으로 답변&quot;}\nkeyword = &quot;RAG&quot;\nprint(documents[keyword])`, keywords:[&quot;검색&quot;,&quot;자료&quot;,&quot;답변&quot;], e:&quot;keyword가 &#x27;RAG&#x27;이므로 documents[&#x27;RAG&#x27;]의 값이 출력된다.&quot;},
+ {q:`다음 코드에서 빈 줄에 들어갈 조건문을 쓰세요.\n\nanswer = &quot;LLM은 언어 모델입니다.&quot;\n# 빈 줄\n    print(&quot;핵심 단어가 포함되었습니다.&quot;)\nelse:\n    print(&quot;다시 설명해 보세요.&quot;)`, keywords:[&quot;if&quot;,&quot;언어&quot;,&quot;모델&quot;,&quot;in&quot;,&quot;and&quot;], e:&quot;예: if &#x27;언어&#x27; in answer and &#x27;모델&#x27; in answer: 처럼 두 핵심 단어 포함 여부를 검사할 수 있다.&quot;}
+];
+
+function makeQuiz(){
+ let oxHtml=&quot;&quot;;
+ oxQuestions.forEach((it,i)=&gt;{
+  oxHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;OX ${i+1}.&lt;/b&gt; ${it.q}&lt;br&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;
+  &lt;div class=&quot;explain&quot; id=&quot;ex_ox${i}&quot;&gt;정답: ${it.a}&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;oxArea&quot;).innerHTML=oxHtml;
+
+ let mcHtml=&quot;&quot;;
+ mcQuestions.forEach((it,i)=&gt;{
+  mcHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;객관식 ${i+1}.&lt;/b&gt; ${it.q}&lt;br&gt;`;
+  it.opts.forEach((op,j)=&gt;{
+   mcHtml += `&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;mc${i}&quot; value=&quot;${j}&quot;&gt; ${j+1}. ${op}&lt;/label&gt;&lt;br&gt;`;
+  });
+  mcHtml += `&lt;div class=&quot;explain&quot; id=&quot;ex_mc${i}&quot;&gt;정답: ${it.a+1}번&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;mcArea&quot;).innerHTML=mcHtml;
+
+ let shHtml=&quot;&quot;;
+ shortQuestions.forEach((it,i)=&gt;{
+  shHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;서술형 ${i+1}.&lt;/b&gt;&lt;div class=&quot;code&quot;&gt;${it.q}&lt;/div&gt;
+  &lt;textarea id=&quot;sh${i}&quot; placeholder=&quot;답안을 입력하세요.&quot;&gt;&lt;/textarea&gt;
+  &lt;div class=&quot;explain&quot; id=&quot;ex_sh${i}&quot;&gt;채점 기준 핵심어: ${it.keywords.join(&quot;, &quot;)}&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;shortArea&quot;).innerHTML=shHtml;
+}
+
+let lastReport = &quot;&quot;;
+
+function grade(){
+ let score=0, total=0, detail=[];
+ oxQuestions.forEach((it,i)=&gt;{
+  total+=5;
+  let v=document.querySelector(`input[name=&quot;ox${i}&quot;]:checked`);
+  let ok=v &amp;&amp; v.value===it.a;
+  if(ok) score+=5;
+  detail.push(`OX ${i+1}: ${v?v.value:&quot;미응답&quot;} / 정답 ${it.a} / ${ok?&quot;정답&quot;:&quot;오답&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_ox${i}`).style.display=&quot;block&quot;;
+ });
+ mcQuestions.forEach((it,i)=&gt;{
+  total+=5;
+  let v=document.querySelector(`input[name=&quot;mc${i}&quot;]:checked`);
+  let ok=v &amp;&amp; Number(v.value)===it.a;
+  if(ok) score+=5;
+  detail.push(`객관식 ${i+1}: ${v?Number(v.value)+1:&quot;미응답&quot;} / 정답 ${it.a+1} / ${ok?&quot;정답&quot;:&quot;오답&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_mc${i}`).style.display=&quot;block&quot;;
+ });
+ shortQuestions.forEach((it,i)=&gt;{
+  total+=10;
+  let ans=document.getElementById(`sh${i}`).value.trim();
+  let hit=it.keywords.filter(k=&gt;ans.includes(k)).length;
+  let ok=hit&gt;=Math.ceil(it.keywords.length*0.6);
+  if(ok) score+=10;
+  detail.push(`서술형 ${i+1}: ${ans||&quot;미응답&quot;} / ${ok?&quot;정답 처리&quot;:&quot;오답 또는 부분 보완 필요&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_sh${i}`).style.display=&quot;block&quot;;
+ });
+ const sid=document.getElementById(&quot;studentId&quot;).value.trim()||&quot;학번미입력&quot;;
+ const name=document.getElementById(&quot;studentName&quot;).value.trim()||&quot;이름미입력&quot;;
+ const now=new Date();
+ const time=now.getFullYear()+&quot;-&quot;+String(now.getMonth()+1).padStart(2,&quot;0&quot;)+&quot;-&quot;+String(now.getDate()).padStart(2,&quot;0&quot;)+&quot; &quot;+String(now.getHours()).padStart(2,&quot;0&quot;)+&quot;:&quot;+String(now.getMinutes()).padStart(2,&quot;0&quot;)+&quot;:&quot;+String(now.getSeconds()).padStart(2,&quot;0&quot;);
+ lastReport=`학번: ${sid}\n이름: ${name}\n단원: 8단원 생성형 AI와 LLM\n점수: ${score}/${total}\n응시시각: ${time}\n\n[상세 채점 및 풀이]\n`+detail.join(&quot;\n&quot;);
+ document.getElementById(&quot;scoreBox&quot;).innerHTML=`&lt;h3&gt;점수: ${score} / ${total}&lt;/h3&gt;&lt;p&gt;응시자: ${sid} ${name}&lt;/p&gt;&lt;p&gt;상세 풀이가 각 문항 아래에 표시되었습니다.&lt;/p&gt;`;
+}
+
+function downloadTxt(){
+ if(!lastReport) grade();
+ const sid=document.getElementById(&quot;studentId&quot;).value.trim()||&quot;학번&quot;;
+ const name=document.getElementById(&quot;studentName&quot;).value.trim()||&quot;이름&quot;;
+ const now=new Date();
+ const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,&quot;0&quot;)+String(now.getDate()).padStart(2,&quot;0&quot;)+&quot;_&quot;+String(now.getHours()).padStart(2,&quot;0&quot;)+String(now.getMinutes()).padStart(2,&quot;0&quot;)+String(now.getSeconds()).padStart(2,&quot;0&quot;);
+ const filename=`${sid}_${name}_8단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:&quot;text/plain;charset=utf-8&quot;});
+ const a=document.createElement(&quot;a&quot;);
+ a.href=URL.createObjectURL(blob);
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function showAllExplanations(){
+ document.querySelectorAll(&quot;.explain&quot;).forEach(x=&gt;x.style.display=&quot;block&quot;);
+}
+
+makeQuiz();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</section>
+<section class="unit" id="unit9">
+<iframe id="frame9" title="9단계 AI 서비스 개발과 배포" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;AI 9단계 AI 서비스 개발과 배포 학습평가&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{font-family:&#x27;Malgun Gothic&#x27;,Arial,sans-serif;margin:0;background:#f3f8fb;color:#1f2937}
+header{background:linear-gradient(135deg,#075985,#0f766e);color:white;padding:30px;text-align:center}
+.container{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav{background:#0f172a;color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+nav a{display:block;color:white;text-decoration:none;padding:10px 12px;margin:7px 0;border-radius:10px;background:#1e293b}
+nav a:hover{background:#0f766e}
+main{padding:26px;max-width:1200px}
+section{background:white;margin-bottom:24px;padding:24px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+h2{color:#0f766e;border-left:8px solid #14b8a6;padding-left:12px}
+h3{color:#164e63}
+.code{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:12px;white-space:pre-wrap;font-family:Consolas,monospace;line-height:1.5}
+.tip{background:#ecfeff;border-left:6px solid #06b6d4;padding:14px;border-radius:10px}
+.question{border:1px solid #ddd;border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}
+button{background:#0f766e;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin:6px}
+button:hover{background:#115e59}
+input[type=text]{padding:10px;border:1px solid #bbb;border-radius:8px;margin:5px;width:220px}
+textarea{width:100%;min-height:90px;border:1px solid #bbb;border-radius:10px;padding:10px}
+.resultBox{background:#fefce8;border:2px solid #facc15;border-radius:14px;padding:18px;margin-top:18px}
+.explain{display:none;background:#f0fdf4;border-left:5px solid #22c55e;padding:12px;border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}
+th{background:#ccfbf1}
+.badge{display:inline-block;background:#d1fae5;color:#065f46;border-radius:999px;padding:4px 10px;margin:3px;font-weight:bold}
+@media(max-width:800px){.container{grid-template-columns:1fr}nav{height:auto;position:relative}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;9단계. AI 서비스 개발과 배포&lt;/h1&gt;
+&lt;p&gt;AI 모델 → API → 웹앱 → 데이터베이스 → 클라우드 배포&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+&lt;nav&gt;
+&lt;a href=&quot;#plan&quot;&gt;학습 지도안&lt;/a&gt;
+&lt;a href=&quot;#concept&quot;&gt;개념 상세 설명&lt;/a&gt;
+&lt;a href=&quot;#code&quot;&gt;예시 코드&lt;/a&gt;
+&lt;a href=&quot;#quiz&quot;&gt;평가 문항&lt;/a&gt;
+&lt;a href=&quot;#result&quot;&gt;채점 및 저장&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+&lt;section id=&quot;plan&quot;&gt;
+&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;구분&lt;/th&gt;&lt;th&gt;내용&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;핵심 개념&lt;/td&gt;&lt;td&gt;AI 서비스 개발은 학습된 모델을 실제 사용자가 이용할 수 있도록 웹, 앱, API, 데이터베이스, 클라우드와 연결하는 과정이다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;핵심 질문&lt;/td&gt;&lt;td&gt;AI 모델의 예측 결과를 사용자가 웹에서 입력하고 확인하려면 어떤 구조가 필요한가?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;학습 목표&lt;/td&gt;&lt;td&gt;AI 모델을 API나 웹앱으로 연결하는 구조를 설명하고, Flask·FastAPI·Streamlit의 활용 차이를 이해한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;도입&lt;/td&gt;&lt;td&gt;챗봇, 이미지 판별 사이트, 추천 서비스가 단순 모델 파일만으로 동작하지 않는 이유를 질문한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;전개&lt;/td&gt;&lt;td&gt;웹/앱 연동, API 요청과 응답, 데이터베이스 저장, 클라우드 배포, 서비스 유지 관리 흐름을 학습한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;실습&lt;/td&gt;&lt;td&gt;간단한 예측 함수 만들기, Flask API 만들기, Streamlit 화면 구성하기, 입력값과 예측 결과 저장하기를 실습한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;정리&lt;/td&gt;&lt;td&gt;AI 서비스는 모델 정확도뿐 아니라 사용자 입력, 응답 속도, 보안, 개인정보, 장애 대응이 중요함을 정리한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;평가&lt;/td&gt;&lt;td&gt;OX 10문항, 5지선다형 7문항, 코드 서술형 3문항으로 AI 서비스 개발 구조와 코드 이해 능력을 평가한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;concept&quot;&gt;
+&lt;h2&gt;개념 상세 설명&lt;/h2&gt;
+&lt;h3&gt;1. AI 모델과 서비스의 차이&lt;/h3&gt;
+&lt;p&gt;AI 모델은 입력 데이터를 받아 예측 결과를 내는 핵심 엔진이다. 그러나 사용자가 실제로 이용하려면 웹 화면, 입력창, 서버, API, 데이터베이스, 배포 환경이 필요하다.&lt;/p&gt;
+&lt;div class=&quot;tip&quot;&gt;예: 이미지 분류 모델은 “고양이/강아지”를 예측하지만, 이미지 업로드 화면과 결과 출력 화면이 있어야 서비스가 된다.&lt;/div&gt;
+
+&lt;h3&gt;2. API&lt;/h3&gt;
+&lt;p&gt;API는 프로그램끼리 데이터를 주고받는 약속이다. 웹앱은 사용자의 입력을 서버 API로 보내고, 서버는 AI 모델 예측 결과를 JSON 같은 형식으로 돌려준다.&lt;/p&gt;
+
+&lt;h3&gt;3. Flask, FastAPI, Streamlit&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;기술&lt;/th&gt;&lt;th&gt;특징&lt;/th&gt;&lt;th&gt;활용 예&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Flask&lt;/td&gt;&lt;td&gt;가볍고 단순한 Python 웹 프레임워크&lt;/td&gt;&lt;td&gt;간단한 챗봇 서버, 예측 API&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;FastAPI&lt;/td&gt;&lt;td&gt;빠른 API 서버 제작에 적합하고 자동 문서 기능이 좋음&lt;/td&gt;&lt;td&gt;AI 추론 API, 여러 앱과 연동되는 서버&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Streamlit&lt;/td&gt;&lt;td&gt;Python 코드만으로 데이터 앱 화면을 빠르게 제작&lt;/td&gt;&lt;td&gt;AI 데모, 데이터 분석 대시보드&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;4. 데이터베이스&lt;/h3&gt;
+&lt;p&gt;서비스에서는 사용자의 입력, 예측 결과, 피드백, 로그를 저장해야 할 수 있다. 이때 데이터베이스를 사용한다.&lt;/p&gt;
+
+&lt;h3&gt;5. 클라우드 배포&lt;/h3&gt;
+&lt;p&gt;내 컴퓨터에서만 동작하는 프로그램은 다른 사람이 접속할 수 없다. 클라우드에 배포하면 인터넷을 통해 여러 사용자가 서비스를 이용할 수 있다.&lt;/p&gt;
+
+&lt;h3&gt;6. 서비스 개발 시 주의점&lt;/h3&gt;
+&lt;p&gt;&lt;span class=&quot;badge&quot;&gt;보안&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;개인정보 보호&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;응답 속도&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;모델 성능&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;오류 처리&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;사용자 경험&lt;/span&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;code&quot;&gt;
+&lt;h2&gt;개념 예시 코드&lt;/h2&gt;
+
+&lt;h3&gt;예시 1. AI 모델 역할을 하는 간단한 예측 함수&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;def predict_score(study_hours):
+    if study_hours &gt;= 5:
+        return &quot;합격 가능성이 높습니다.&quot;
+    else:
+        return &quot;공부 시간을 더 늘려 보세요.&quot;
+
+result = predict_score(6)
+print(result)&lt;/div&gt;
+
+&lt;h3&gt;예시 2. Flask로 간단한 AI 예측 API 만들기&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+def predict(text):
+    if &quot;좋아&quot; in text:
+        return &quot;긍정&quot;
+    else:
+        return &quot;중립 또는 부정&quot;
+
+@app.route(&quot;/predict&quot;, methods=[&quot;POST&quot;])
+def predict_api():
+    data = request.get_json()
+    text = data[&quot;text&quot;]
+    result = predict(text)
+    return jsonify({&quot;result&quot;: result})
+
+app.run()&lt;/div&gt;
+
+&lt;h3&gt;예시 3. Streamlit으로 AI 웹앱 화면 만들기&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;import streamlit as st
+
+st.title(&quot;간단한 감정 분석 앱&quot;)
+
+text = st.text_input(&quot;문장을 입력하세요&quot;)
+
+if st.button(&quot;분석하기&quot;):
+    if &quot;행복&quot; in text or &quot;좋아&quot; in text:
+        st.write(&quot;예측 결과: 긍정&quot;)
+    else:
+        st.write(&quot;예측 결과: 중립 또는 부정&quot;)&lt;/div&gt;
+
+&lt;h3&gt;예시 4. FastAPI 기본 구조&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get(&quot;/&quot;)
+def home():
+    return {&quot;message&quot;: &quot;AI 서비스 서버입니다.&quot;}
+
+@app.get(&quot;/predict&quot;)
+def predict(x: int):
+    if x &gt;= 70:
+        return {&quot;result&quot;: &quot;통과&quot;}
+    return {&quot;result&quot;: &quot;보완 필요&quot;}&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;quiz&quot;&gt;
+&lt;h2&gt;평가 문항&lt;/h2&gt;
+&lt;p&gt;학번과 이름을 입력한 뒤 모든 문항을 풀고 채점하세요.&lt;/p&gt;
+&lt;label&gt;학번 &lt;input type=&quot;text&quot; id=&quot;studentId&quot; placeholder=&quot;예: 1100&quot;&gt;&lt;/label&gt;
+&lt;label&gt;이름 &lt;input type=&quot;text&quot; id=&quot;studentName&quot; placeholder=&quot;예: 인수샘&quot;&gt;&lt;/label&gt;
+
+&lt;h3&gt;Ⅰ. OX 퀴즈 10문항&lt;/h3&gt;
+&lt;div id=&quot;oxArea&quot;&gt;&lt;/div&gt;
+
+&lt;h3&gt;Ⅱ. 5지선다형 7문항&lt;/h3&gt;
+&lt;div id=&quot;mcArea&quot;&gt;&lt;/div&gt;
+
+&lt;h3&gt;Ⅲ. 코드 서술형 3문항&lt;/h3&gt;
+&lt;div id=&quot;shortArea&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;result&quot;&gt;
+&lt;h2&gt;채점 및 TXT 저장&lt;/h2&gt;
+&lt;button onclick=&quot;grade()&quot;&gt;채점하기&lt;/button&gt;
+&lt;button onclick=&quot;downloadTxt()&quot;&gt;학번_이름_9단원_점수_응시시각.txt 저장&lt;/button&gt;
+&lt;button onclick=&quot;showAllExplanations()&quot;&gt;상세 풀이 모두 보기&lt;/button&gt;
+&lt;div id=&quot;scoreBox&quot; class=&quot;resultBox&quot;&gt;아직 채점하지 않았습니다.&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const oxQuestions = [
+ {q:&quot;AI 서비스를 만들려면 모델뿐 아니라 사용자 화면과 서버 구조도 필요하다.&quot;, a:&quot;O&quot;, e:&quot;모델은 예측 엔진이고, 실제 서비스에는 웹/앱 화면, API, 서버, 배포 환경이 필요하다.&quot;},
+ {q:&quot;API는 프로그램끼리 데이터를 주고받는 약속이라고 볼 수 있다.&quot;, a:&quot;O&quot;, e:&quot;API는 요청과 응답 형식을 정해 서로 다른 프로그램이 통신하게 해 준다.&quot;},
+ {q:&quot;Flask는 Python 웹 프레임워크이다.&quot;, a:&quot;O&quot;, e:&quot;Flask는 간단한 웹 서버나 API를 만들 때 자주 쓰이는 Python 프레임워크이다.&quot;},
+ {q:&quot;Streamlit은 AI 데모나 데이터 앱을 빠르게 만들 때 사용할 수 있다.&quot;, a:&quot;O&quot;, e:&quot;Streamlit은 Python 코드만으로 입력창, 버튼, 그래프 등 화면을 빠르게 만들 수 있다.&quot;},
+ {q:&quot;클라우드 배포를 하지 않으면 인터넷 사용자가 내 서비스를 이용하기 어렵다.&quot;, a:&quot;O&quot;, e:&quot;개인 컴퓨터에서만 실행되는 프로그램은 외부 사용자가 접속하기 어렵다.&quot;},
+ {q:&quot;데이터베이스는 서비스의 입력, 결과, 로그 등을 저장하는 데 사용할 수 있다.&quot;, a:&quot;O&quot;, e:&quot;서비스 운영에는 사용자 입력, 예측 결과, 피드백, 오류 기록 저장이 필요할 수 있다.&quot;},
+ {q:&quot;FastAPI는 API 서버 제작에 사용할 수 없다.&quot;, a:&quot;X&quot;, e:&quot;FastAPI는 이름처럼 API 서버 제작에 적합한 Python 프레임워크이다.&quot;},
+ {q:&quot;AI 서비스에서는 모델 정확도만 중요하고 보안은 고려하지 않아도 된다.&quot;, a:&quot;X&quot;, e:&quot;개인정보, 악성 입력, 인증, 권한 관리 등 보안 요소도 중요하다.&quot;},
+ {q:&quot;JSON은 API 응답 형식으로 자주 사용된다.&quot;, a:&quot;O&quot;, e:&quot;웹 API는 결과를 JSON 형태로 주고받는 경우가 많다.&quot;},
+ {q:&quot;사용자 입력 오류를 처리하지 않아도 서비스 품질에는 영향이 없다.&quot;, a:&quot;X&quot;, e:&quot;잘못된 입력, 빈 입력, 너무 큰 파일 등 오류 처리가 서비스 안정성에 중요하다.&quot;}
+];
+
+const mcQuestions = [
+ {q:&quot;AI 모델을 실제 서비스로 만들 때 필요한 요소가 아닌 것은?&quot;, opts:[&quot;웹/앱 화면&quot;,&quot;API 서버&quot;,&quot;데이터베이스&quot;,&quot;클라우드 배포&quot;,&quot;종이 자석&quot;], a:4, e:&quot;종이 자석은 AI 서비스 개발 요소가 아니다.&quot;},
+ {q:&quot;API의 설명으로 가장 알맞은 것은?&quot;, opts:[&quot;프로그램 간 데이터 통신 약속&quot;,&quot;키보드 종류&quot;,&quot;모니터 해상도&quot;,&quot;전원 장치&quot;,&quot;종이 문서&quot;], a:0, e:&quot;API는 요청과 응답 방식으로 프로그램 사이의 통신을 가능하게 한다.&quot;},
+ {q:&quot;간단한 Python 웹 서버를 만들 때 사용할 수 있는 기술은?&quot;, opts:[&quot;Flask&quot;,&quot;Photoshop&quot;,&quot;Excel 셀 색상&quot;,&quot;마우스패드&quot;,&quot;스피커&quot;], a:0, e:&quot;Flask는 Python 기반 웹 프레임워크이다.&quot;},
+ {q:&quot;AI 데모 화면을 가장 빠르게 만들기 좋은 도구는?&quot;, opts:[&quot;Streamlit&quot;,&quot;BIOS&quot;,&quot;압축 케이블&quot;,&quot;전원 버튼&quot;,&quot;프린터 잉크&quot;], a:0, e:&quot;Streamlit은 Python 코드만으로 웹앱 화면을 빠르게 만들 수 있다.&quot;},
+ {q:&quot;FastAPI의 장점으로 가장 알맞은 것은?&quot;, opts:[&quot;API 서버 제작에 적합하다&quot;,&quot;그림판 전용 도구이다&quot;,&quot;인터넷 연결을 차단한다&quot;,&quot;Python 코드를 실행하지 않는다&quot;,&quot;모니터 밝기만 조절한다&quot;], a:0, e:&quot;FastAPI는 빠른 API 서버 제작과 자동 문서화에 장점이 있다.&quot;},
+ {q:&quot;서비스에서 사용자 입력과 예측 결과를 저장하려면 주로 무엇을 사용하는가?&quot;, opts:[&quot;데이터베이스&quot;,&quot;마우스&quot;,&quot;전원선&quot;,&quot;스피커&quot;,&quot;키보드 받침대&quot;], a:0, e:&quot;데이터베이스는 입력, 결과, 로그, 피드백 등을 저장하는 데 사용된다.&quot;},
+ {q:&quot;AI 서비스를 배포할 때 고려해야 할 사항으로 가장 적절한 것은?&quot;, opts:[&quot;보안과 개인정보 보호&quot;,&quot;종이 두께&quot;,&quot;책상 색깔&quot;,&quot;의자 높이만&quot;,&quot;마우스 색상&quot;], a:0, e:&quot;서비스 배포 시 보안, 개인정보, 속도, 장애 대응, 비용 등을 고려해야 한다.&quot;}
+];
+
+const shortQuestions = [
+ {q:`다음 코드의 출력 결과를 쓰세요.\n\ndef predict_score(study_hours):\n    if study_hours &gt;= 5:\n        return &quot;합격 가능성이 높습니다.&quot;\n    else:\n        return &quot;공부 시간을 더 늘려 보세요.&quot;\n\nprint(predict_score(6))`, keywords:[&quot;합격&quot;,&quot;가능성&quot;,&quot;높&quot;], e:&quot;6은 5 이상이므로 if 조건이 참이 되어 &#x27;합격 가능성이 높습니다.&#x27;가 출력된다.&quot;},
+ {q:`다음 Flask 코드의 빈칸을 채우세요.\n\n@app.route(&quot;/predict&quot;, methods=[&quot;POST&quot;])\ndef predict_api():\n    data = request.get_json()\n    result = &quot;긍정&quot;\n    return _______({&quot;result&quot;: result})`, keywords:[&quot;jsonify&quot;], e:&quot;Flask에서 딕셔너리를 JSON 응답으로 보내기 위해 jsonify를 사용한다.&quot;},
+ {q:`다음 Streamlit 코드에서 빈 줄에 들어갈 버튼 조건문을 쓰세요.\n\nimport streamlit as st\ntext = st.text_input(&quot;문장을 입력하세요&quot;)\n# 빈 줄\n    st.write(&quot;분석을 시작합니다.&quot;)`, keywords:[&quot;if&quot;,&quot;st.button&quot;,&quot;분석&quot;], e:&quot;예: if st.button(&#x27;분석하기&#x27;): 처럼 버튼이 눌렸을 때 아래 코드를 실행할 수 있다.&quot;}
+];
+
+function makeQuiz(){
+ let oxHtml=&quot;&quot;;
+ oxQuestions.forEach((it,i)=&gt;{
+  oxHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;OX ${i+1}.&lt;/b&gt; ${it.q}&lt;br&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;
+  &lt;div class=&quot;explain&quot; id=&quot;ex_ox${i}&quot;&gt;정답: ${it.a}&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;oxArea&quot;).innerHTML=oxHtml;
+
+ let mcHtml=&quot;&quot;;
+ mcQuestions.forEach((it,i)=&gt;{
+  mcHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;객관식 ${i+1}.&lt;/b&gt; ${it.q}&lt;br&gt;`;
+  it.opts.forEach((op,j)=&gt;{
+   mcHtml += `&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;mc${i}&quot; value=&quot;${j}&quot;&gt; ${j+1}. ${op}&lt;/label&gt;&lt;br&gt;`;
+  });
+  mcHtml += `&lt;div class=&quot;explain&quot; id=&quot;ex_mc${i}&quot;&gt;정답: ${it.a+1}번&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;mcArea&quot;).innerHTML=mcHtml;
+
+ let shHtml=&quot;&quot;;
+ shortQuestions.forEach((it,i)=&gt;{
+  shHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;서술형 ${i+1}.&lt;/b&gt;&lt;div class=&quot;code&quot;&gt;${it.q}&lt;/div&gt;
+  &lt;textarea id=&quot;sh${i}&quot; placeholder=&quot;답안을 입력하세요.&quot;&gt;&lt;/textarea&gt;
+  &lt;div class=&quot;explain&quot; id=&quot;ex_sh${i}&quot;&gt;채점 기준 핵심어: ${it.keywords.join(&quot;, &quot;)}&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;shortArea&quot;).innerHTML=shHtml;
+}
+
+let lastReport = &quot;&quot;;
+
+function grade(){
+ let score=0, total=0, detail=[];
+ oxQuestions.forEach((it,i)=&gt;{
+  total+=5;
+  let v=document.querySelector(`input[name=&quot;ox${i}&quot;]:checked`);
+  let ok=v &amp;&amp; v.value===it.a;
+  if(ok) score+=5;
+  detail.push(`OX ${i+1}: ${v?v.value:&quot;미응답&quot;} / 정답 ${it.a} / ${ok?&quot;정답&quot;:&quot;오답&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_ox${i}`).style.display=&quot;block&quot;;
+ });
+ mcQuestions.forEach((it,i)=&gt;{
+  total+=5;
+  let v=document.querySelector(`input[name=&quot;mc${i}&quot;]:checked`);
+  let ok=v &amp;&amp; Number(v.value)===it.a;
+  if(ok) score+=5;
+  detail.push(`객관식 ${i+1}: ${v?Number(v.value)+1:&quot;미응답&quot;} / 정답 ${it.a+1} / ${ok?&quot;정답&quot;:&quot;오답&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_mc${i}`).style.display=&quot;block&quot;;
+ });
+ shortQuestions.forEach((it,i)=&gt;{
+  total+=10;
+  let ans=document.getElementById(`sh${i}`).value.trim();
+  let hit=it.keywords.filter(k=&gt;ans.includes(k)).length;
+  let ok=hit&gt;=Math.ceil(it.keywords.length*0.6);
+  if(ok) score+=10;
+  detail.push(`서술형 ${i+1}: ${ans||&quot;미응답&quot;} / ${ok?&quot;정답 처리&quot;:&quot;오답 또는 부분 보완 필요&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_sh${i}`).style.display=&quot;block&quot;;
+ });
+ const sid=document.getElementById(&quot;studentId&quot;).value.trim()||&quot;학번미입력&quot;;
+ const name=document.getElementById(&quot;studentName&quot;).value.trim()||&quot;이름미입력&quot;;
+ const now=new Date();
+ const time=now.getFullYear()+&quot;-&quot;+String(now.getMonth()+1).padStart(2,&quot;0&quot;)+&quot;-&quot;+String(now.getDate()).padStart(2,&quot;0&quot;)+&quot; &quot;+String(now.getHours()).padStart(2,&quot;0&quot;)+&quot;:&quot;+String(now.getMinutes()).padStart(2,&quot;0&quot;)+&quot;:&quot;+String(now.getSeconds()).padStart(2,&quot;0&quot;);
+ lastReport=`학번: ${sid}\n이름: ${name}\n단원: 9단원 AI 서비스 개발과 배포\n점수: ${score}/${total}\n응시시각: ${time}\n\n[상세 채점 및 풀이]\n`+detail.join(&quot;\n&quot;);
+ document.getElementById(&quot;scoreBox&quot;).innerHTML=`&lt;h3&gt;점수: ${score} / ${total}&lt;/h3&gt;&lt;p&gt;응시자: ${sid} ${name}&lt;/p&gt;&lt;p&gt;상세 풀이가 각 문항 아래에 표시되었습니다.&lt;/p&gt;`;
+}
+
+function downloadTxt(){
+ if(!lastReport) grade();
+ const sid=document.getElementById(&quot;studentId&quot;).value.trim()||&quot;학번&quot;;
+ const name=document.getElementById(&quot;studentName&quot;).value.trim()||&quot;이름&quot;;
+ const now=new Date();
+ const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,&quot;0&quot;)+String(now.getDate()).padStart(2,&quot;0&quot;)+&quot;_&quot;+String(now.getHours()).padStart(2,&quot;0&quot;)+String(now.getMinutes()).padStart(2,&quot;0&quot;)+String(now.getSeconds()).padStart(2,&quot;0&quot;);
+ const filename=`${sid}_${name}_9단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:&quot;text/plain;charset=utf-8&quot;});
+ const a=document.createElement(&quot;a&quot;);
+ a.href=URL.createObjectURL(blob);
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function showAllExplanations(){
+ document.querySelectorAll(&quot;.explain&quot;).forEach(x=&gt;x.style.display=&quot;block&quot;);
+}
+
+makeQuiz();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</section>
+<section class="unit" id="unit10">
+<iframe id="frame10" title="10단계 AI 심화·연구·윤리" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;AI 10단계 AI 심화 연구 윤리 학습평가&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{font-family:&#x27;Malgun Gothic&#x27;,Arial,sans-serif;margin:0;background:#f7f7fb;color:#1f2937}
+header{background:linear-gradient(135deg,#7f1d1d,#1e1b4b);color:white;padding:30px;text-align:center}
+.container{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{background:#111827;color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}
+nav a{display:block;color:white;text-decoration:none;padding:10px 12px;margin:7px 0;border-radius:10px;background:#1f2937}
+nav a:hover{background:#7f1d1d}
+main{padding:26px;max-width:1200px}
+section{background:white;margin-bottom:24px;padding:24px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+h2{color:#7f1d1d;border-left:8px solid #dc2626;padding-left:12px}
+h3{color:#312e81}
+.code{background:#0f172a;color:#e5e7eb;padding:16px;border-radius:12px;white-space:pre-wrap;font-family:Consolas,monospace;line-height:1.5}
+.tip{background:#fff7ed;border-left:6px solid #f97316;padding:14px;border-radius:10px}
+.question{border:1px solid #ddd;border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}
+button{background:#7f1d1d;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin:6px}
+button:hover{background:#991b1b}
+input[type=text]{padding:10px;border:1px solid #bbb;border-radius:8px;margin:5px;width:220px}
+textarea{width:100%;min-height:90px;border:1px solid #bbb;border-radius:10px;padding:10px}
+.resultBox{background:#fefce8;border:2px solid #facc15;border-radius:14px;padding:18px;margin-top:18px}
+.explain{display:none;background:#f0fdf4;border-left:5px solid #22c55e;padding:12px;border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}
+th{background:#fee2e2}
+.badge{display:inline-block;background:#ede9fe;color:#312e81;border-radius:999px;padding:4px 10px;margin:3px;font-weight:bold}
+@media(max-width:800px){.container{grid-template-columns:1fr}nav{height:auto;position:relative}}
+&lt;/style&gt;
+
+&lt;style id=&quot;removeSideMenuStyle&quot;&gt;
+nav, .side { display:none !important; }
+.wrap, .container, .grid { grid-template-columns:1fr !important; }
+main { max-width:1200px !important; width:100% !important; margin:0 auto !important; }
+body { overflow-x:hidden !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  function removeSide(){
+    document.querySelectorAll(&#x27;nav,.side&#x27;).forEach(el=&gt;el.remove());
+    document.querySelectorAll(&#x27;.wrap,.container,.grid&#x27;).forEach(el=&gt;{
+      el.style.gridTemplateColumns=&#x27;1fr&#x27;;
+    });
+    document.querySelectorAll(&#x27;main&#x27;).forEach(el=&gt;{
+      el.style.maxWidth=&#x27;1200px&#x27;;
+      el.style.width=&#x27;100%&#x27;;
+      el.style.margin=&#x27;0 auto&#x27;;
+    });
+  }
+  if(document.readyState===&#x27;loading&#x27;){
+    document.addEventListener(&#x27;DOMContentLoaded&#x27;, removeSide);
+  } else {
+    removeSide();
+  }
+})();
+&lt;/script&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;10단계. AI 심화·연구·윤리&lt;/h1&gt;
+&lt;p&gt;LLM · 강화학습 · 멀티모달 AI · 최적화 · AI 반도체 · XAI · 공정성 · 안전성&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+&lt;nav&gt;
+&lt;a href=&quot;#plan&quot;&gt;학습 지도안&lt;/a&gt;
+&lt;a href=&quot;#concept&quot;&gt;개념 상세 설명&lt;/a&gt;
+&lt;a href=&quot;#code&quot;&gt;예시 코드&lt;/a&gt;
+&lt;a href=&quot;#quiz&quot;&gt;평가 문항&lt;/a&gt;
+&lt;a href=&quot;#result&quot;&gt;채점 및 저장&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+&lt;section id=&quot;plan&quot;&gt;
+&lt;h2&gt;개념기반 목표지향 학습 지도안&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;구분&lt;/th&gt;&lt;th&gt;내용&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;핵심 개념&lt;/td&gt;&lt;td&gt;AI 심화 단계는 모델 성능 향상뿐 아니라 설명 가능성, 편향 제거, 개인정보 보호, 저작권, 공정성, 안전성을 함께 고려하는 연구·개발 단계이다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;핵심 질문&lt;/td&gt;&lt;td&gt;AI를 더 강력하게 만드는 것과 더 안전하고 공정하게 만드는 것은 어떻게 함께 달성할 수 있을까?&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;학습 목표&lt;/td&gt;&lt;td&gt;LLM, 강화학습, 멀티모달 AI, 최적화, AI 반도체, XAI, AI 윤리의 의미를 설명하고 연구·개발 관점에서 문제를 분석한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;도입&lt;/td&gt;&lt;td&gt;성능이 높은 AI가 항상 좋은 AI인지 토론하고, 오류·편향·저작권·개인정보 사례를 살펴본다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;전개&lt;/td&gt;&lt;td&gt;심화 기술의 구조를 학습한 뒤 모델 평가 지표, 편향 점검, 설명 가능한 AI, 안전성 점검 코드를 분석한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;실습&lt;/td&gt;&lt;td&gt;간단한 정확도 계산, 편향 점검, 규칙 기반 안전 필터, 설명 가능한 예측 근거 출력 예제를 실습한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;정리&lt;/td&gt;&lt;td&gt;연구자는 모델의 성능뿐 아니라 사회적 영향, 책임, 법적·윤리적 기준을 함께 고려해야 함을 정리한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;평가&lt;/td&gt;&lt;td&gt;OX 10문항, 5지선다형 7문항, 코드 서술형 3문항으로 심화 개념과 윤리적 판단 능력을 평가한다.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;concept&quot;&gt;
+&lt;h2&gt;개념 상세 설명&lt;/h2&gt;
+&lt;h3&gt;1. 대규모 언어모델(LLM)&lt;/h3&gt;
+&lt;p&gt;LLM은 방대한 텍스트를 학습하여 질문 답변, 요약, 번역, 코드 작성 등을 수행하는 언어 모델이다. 연구 단계에서는 모델 크기, 데이터 품질, 추론 속도, 안전성, 환각 감소가 중요하다.&lt;/p&gt;
+
+&lt;h3&gt;2. 강화학습&lt;/h3&gt;
+&lt;p&gt;강화학습은 에이전트가 환경에서 행동을 선택하고 보상을 받으며 더 좋은 전략을 학습하는 방식이다. 게임 AI, 로봇 제어, 추천 시스템 최적화 등에 활용된다.&lt;/p&gt;
+
+&lt;h3&gt;3. 멀티모달 AI&lt;/h3&gt;
+&lt;p&gt;멀티모달 AI는 텍스트, 이미지, 음성, 영상 등 여러 종류의 데이터를 함께 이해하고 생성하는 AI이다. 예를 들어 이미지를 보고 설명하거나, 음성 질문에 답하는 시스템이 여기에 속한다.&lt;/p&gt;
+
+&lt;h3&gt;4. AI 최적화와 AI 반도체&lt;/h3&gt;
+&lt;p&gt;AI 모델은 계산량이 크기 때문에 빠르고 효율적인 연산이 중요하다. 양자화, 가지치기, 지식 증류 같은 최적화 기법과 GPU, TPU, NPU 같은 AI 반도체가 활용된다.&lt;/p&gt;
+
+&lt;h3&gt;5. 설명 가능한 AI(XAI)&lt;/h3&gt;
+&lt;p&gt;XAI는 AI가 왜 그런 판단을 했는지 사람이 이해할 수 있게 설명하는 기술이다. 의료, 금융, 교육처럼 판단 근거가 중요한 분야에서 특히 필요하다.&lt;/p&gt;
+
+&lt;h3&gt;6. AI 윤리와 안전성&lt;/h3&gt;
+&lt;p&gt;AI 윤리는 개인정보 보호, 저작권, 편향 제거, 공정성, 책임성, 안전성을 포함한다. 연구자는 “할 수 있는가?”뿐 아니라 “해도 되는가?”를 함께 질문해야 한다.&lt;/p&gt;
+&lt;div class=&quot;tip&quot;&gt;핵심 정리: 좋은 AI = 높은 성능 + 설명 가능성 + 공정성 + 안전성 + 책임 있는 활용&lt;/div&gt;
+&lt;p&gt;&lt;span class=&quot;badge&quot;&gt;성능 향상&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;편향 제거&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;XAI&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;개인정보 보호&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;저작권&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;공정성&lt;/span&gt;&lt;span class=&quot;badge&quot;&gt;AI 안전성&lt;/span&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;code&quot;&gt;
+&lt;h2&gt;개념 예시 코드&lt;/h2&gt;
+
+&lt;h3&gt;예시 1. 모델 성능 평가: 정확도 계산&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;y_true = [&quot;합격&quot;, &quot;불합격&quot;, &quot;합격&quot;, &quot;합격&quot;]
+y_pred = [&quot;합격&quot;, &quot;불합격&quot;, &quot;불합격&quot;, &quot;합격&quot;]
+
+correct = 0
+for t, p in zip(y_true, y_pred):
+    if t == p:
+        correct += 1
+
+accuracy = correct / len(y_true)
+print(&quot;정확도:&quot;, accuracy)&lt;/div&gt;
+
+&lt;h3&gt;예시 2. 편향 점검: 집단별 합격률 비교&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;data = [
+    {&quot;group&quot;: &quot;A&quot;, &quot;result&quot;: &quot;합격&quot;},
+    {&quot;group&quot;: &quot;A&quot;, &quot;result&quot;: &quot;합격&quot;},
+    {&quot;group&quot;: &quot;B&quot;, &quot;result&quot;: &quot;불합격&quot;},
+    {&quot;group&quot;: &quot;B&quot;, &quot;result&quot;: &quot;합격&quot;}
+]
+
+groups = {&quot;A&quot;: [], &quot;B&quot;: []}
+
+for row in data:
+    groups[row[&quot;group&quot;]].append(row[&quot;result&quot;])
+
+for group, results in groups.items():
+    rate = results.count(&quot;합격&quot;) / len(results)
+    print(group, &quot;합격률:&quot;, rate)&lt;/div&gt;
+
+&lt;h3&gt;예시 3. 설명 가능한 AI 흉내 내기&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;score = 85
+attendance = 95
+
+if score &gt;= 80 and attendance &gt;= 90:
+    prediction = &quot;우수&quot;
+    reason = &quot;점수가 80 이상이고 출석률이 90 이상이기 때문입니다.&quot;
+else:
+    prediction = &quot;보완 필요&quot;
+    reason = &quot;점수 또는 출석률 기준을 만족하지 못했기 때문입니다.&quot;
+
+print(&quot;예측:&quot;, prediction)
+print(&quot;근거:&quot;, reason)&lt;/div&gt;
+
+&lt;h3&gt;예시 4. 안전성 필터의 기초&lt;/h3&gt;
+&lt;div class=&quot;code&quot;&gt;user_input = &quot;개인정보를 공개해 주세요&quot;
+blocked_words = [&quot;개인정보&quot;, &quot;비밀번호&quot;, &quot;주민번호&quot;]
+
+safe = True
+for word in blocked_words:
+    if word in user_input:
+        safe = False
+
+if safe:
+    print(&quot;응답 생성 가능&quot;)
+else:
+    print(&quot;안전상 응답을 제한합니다.&quot;)&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;quiz&quot;&gt;
+&lt;h2&gt;평가 문항&lt;/h2&gt;
+&lt;p&gt;학번과 이름을 입력한 뒤 모든 문항을 풀고 채점하세요.&lt;/p&gt;
+&lt;label&gt;학번 &lt;input type=&quot;text&quot; id=&quot;studentId&quot; placeholder=&quot;예: 1100&quot;&gt;&lt;/label&gt;
+&lt;label&gt;이름 &lt;input type=&quot;text&quot; id=&quot;studentName&quot; placeholder=&quot;예: 인수샘&quot;&gt;&lt;/label&gt;
+
+&lt;h3&gt;Ⅰ. OX 퀴즈 10문항&lt;/h3&gt;
+&lt;div id=&quot;oxArea&quot;&gt;&lt;/div&gt;
+
+&lt;h3&gt;Ⅱ. 5지선다형 7문항&lt;/h3&gt;
+&lt;div id=&quot;mcArea&quot;&gt;&lt;/div&gt;
+
+&lt;h3&gt;Ⅲ. 코드 서술형 3문항&lt;/h3&gt;
+&lt;div id=&quot;shortArea&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id=&quot;result&quot;&gt;
+&lt;h2&gt;채점 및 TXT 저장&lt;/h2&gt;
+&lt;button onclick=&quot;grade()&quot;&gt;채점하기&lt;/button&gt;
+&lt;button onclick=&quot;downloadTxt()&quot;&gt;학번_이름_10단원_점수_응시시각.txt 저장&lt;/button&gt;
+&lt;button onclick=&quot;showAllExplanations()&quot;&gt;상세 풀이 모두 보기&lt;/button&gt;
+&lt;div id=&quot;scoreBox&quot; class=&quot;resultBox&quot;&gt;아직 채점하지 않았습니다.&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const oxQuestions = [
+ {q:&quot;AI 심화 연구에서는 성능뿐 아니라 윤리와 안전성도 중요하다.&quot;, a:&quot;O&quot;, e:&quot;전문가 수준 AI 연구는 정확도, 효율, 설명 가능성, 공정성, 안전성을 함께 고려한다.&quot;},
+ {q:&quot;LLM은 대규모 언어모델을 뜻한다.&quot;, a:&quot;O&quot;, e:&quot;LLM은 Large Language Model의 약자이다.&quot;},
+ {q:&quot;강화학습은 보상을 통해 더 좋은 행동 전략을 학습한다.&quot;, a:&quot;O&quot;, e:&quot;강화학습은 에이전트가 행동 후 보상을 받으며 정책을 개선하는 방식이다.&quot;},
+ {q:&quot;멀티모달 AI는 텍스트만 처리하고 이미지는 처리하지 못한다.&quot;, a:&quot;X&quot;, e:&quot;멀티모달 AI는 텍스트, 이미지, 음성, 영상 등 여러 데이터 형태를 함께 처리한다.&quot;},
+ {q:&quot;XAI는 AI 판단의 이유를 설명하려는 분야이다.&quot;, a:&quot;O&quot;, e:&quot;XAI는 설명 가능한 AI로, 예측 근거를 사람이 이해하도록 돕는다.&quot;},
+ {q:&quot;AI 반도체는 AI 연산을 빠르고 효율적으로 수행하는 데 도움을 준다.&quot;, a:&quot;O&quot;, e:&quot;GPU, TPU, NPU 등은 대규모 AI 연산을 가속한다.&quot;},
+ {q:&quot;개인정보 보호는 AI 윤리와 관련이 없다.&quot;, a:&quot;X&quot;, e:&quot;개인정보 보호는 AI 윤리에서 매우 중요한 요소이다.&quot;},
+ {q:&quot;모델이 특정 집단에 불리하게 작동할 수 있으므로 편향 점검이 필요하다.&quot;, a:&quot;O&quot;, e:&quot;데이터와 모델은 편향을 포함할 수 있어 집단별 성능과 결과를 점검해야 한다.&quot;},
+ {q:&quot;저작권이 있는 데이터를 사용할 때는 법적·윤리적 검토가 필요하다.&quot;, a:&quot;O&quot;, e:&quot;학습 데이터와 생성 결과에는 저작권 문제가 발생할 수 있다.&quot;},
+ {q:&quot;AI 안전성은 모델이 해로운 결과를 만들지 않도록 관리하는 문제와 관련된다.&quot;, a:&quot;O&quot;, e:&quot;AI 안전성은 오작동, 악용, 위험한 응답, 통제 문제를 다룬다.&quot;}
+];
+
+const mcQuestions = [
+ {q:&quot;다음 중 AI 심화 연구 주제로 가장 알맞은 것은?&quot;, opts:[&quot;편향 제거&quot;,&quot;책상 정리&quot;,&quot;모니터 닦기&quot;,&quot;마우스 색 선택&quot;,&quot;종이 접기&quot;], a:0, e:&quot;편향 제거는 공정한 AI를 위한 중요한 연구 주제이다.&quot;},
+ {q:&quot;강화학습의 핵심 요소로 가장 알맞은 것은?&quot;, opts:[&quot;보상&quot;,&quot;글꼴&quot;,&quot;종이&quot;,&quot;마우스패드&quot;,&quot;전원 버튼&quot;], a:0, e:&quot;강화학습은 행동에 대한 보상을 통해 전략을 개선한다.&quot;},
+ {q:&quot;멀티모달 AI의 예로 가장 알맞은 것은?&quot;, opts:[&quot;이미지를 보고 설명하는 AI&quot;,&quot;숫자만 더하는 계산기&quot;,&quot;종이를 자르는 기계&quot;,&quot;전등 스위치&quot;,&quot;키보드 덮개&quot;], a:0, e:&quot;이미지와 언어를 함께 처리하면 멀티모달 AI에 해당한다.&quot;},
+ {q:&quot;XAI의 목적은?&quot;, opts:[&quot;AI 판단 근거 설명&quot;,&quot;인터넷 차단&quot;,&quot;화면 밝기 증가&quot;,&quot;하드디스크 삭제&quot;,&quot;프린터 잉크 교체&quot;], a:0, e:&quot;XAI는 사람이 AI의 판단 이유를 이해하도록 돕는다.&quot;},
+ {q:&quot;AI 최적화 기법으로 볼 수 있는 것은?&quot;, opts:[&quot;양자화&quot;,&quot;책상 이동&quot;,&quot;전원 차단&quot;,&quot;종이 인쇄&quot;,&quot;키보드 청소&quot;], a:0, e:&quot;양자화는 모델을 더 작고 빠르게 만들기 위한 최적화 기법 중 하나이다.&quot;},
+ {q:&quot;AI 윤리에서 중요하게 다루는 주제가 아닌 것은?&quot;, opts:[&quot;개인정보 보호&quot;,&quot;공정성&quot;,&quot;저작권&quot;,&quot;안전성&quot;,&quot;케이블 색깔&quot;], a:4, e:&quot;케이블 색깔은 일반적인 AI 윤리 핵심 주제가 아니다.&quot;},
+ {q:&quot;공정한 AI 개발을 위해 필요한 태도는?&quot;, opts:[&quot;집단별 결과 차이를 점검한다&quot;,&quot;오류를 숨긴다&quot;,&quot;편향을 무시한다&quot;,&quot;개인정보를 공개한다&quot;,&quot;출처를 확인하지 않는다&quot;], a:0, e:&quot;공정성 확보를 위해 집단별 성능과 결과 차이를 분석해야 한다.&quot;}
+];
+
+const shortQuestions = [
+ {q:`다음 코드의 출력 결과를 쓰세요.\n\ny_true = [&quot;합격&quot;, &quot;불합격&quot;, &quot;합격&quot;, &quot;합격&quot;]\ny_pred = [&quot;합격&quot;, &quot;불합격&quot;, &quot;불합격&quot;, &quot;합격&quot;]\ncorrect = 0\nfor t, p in zip(y_true, y_pred):\n    if t == p:\n        correct += 1\naccuracy = correct / len(y_true)\nprint(&quot;정확도:&quot;, accuracy)`, keywords:[&quot;정확도&quot;,&quot;0.75&quot;], e:&quot;4개 중 3개가 일치하므로 정확도는 3/4 = 0.75이다.&quot;},
+ {q:`다음 코드의 빈칸을 채우세요.\n\nblocked_words = [&quot;개인정보&quot;, &quot;비밀번호&quot;, &quot;주민번호&quot;]\nuser_input = &quot;비밀번호를 알려 주세요&quot;\nsafe = True\nfor word in blocked_words:\n    if word in user_input:\n        safe = ______\nprint(safe)`, keywords:[&quot;False&quot;], e:&quot;금지어가 입력에 포함되면 안전하지 않으므로 safe를 False로 바꾼다.&quot;},
+ {q:`다음 코드에서 빈 줄에 들어갈 조건문을 쓰세요.\n\nscore = 85\nattendance = 95\n# 빈 줄\n    print(&quot;우수&quot;)\nelse:\n    print(&quot;보완 필요&quot;)`, keywords:[&quot;if&quot;,&quot;score&quot;,&quot;&gt;=&quot;,&quot;80&quot;,&quot;attendance&quot;,&quot;&gt;=&quot;,&quot;90&quot;,&quot;and&quot;], e:&quot;예: if score &gt;= 80 and attendance &gt;= 90: 처럼 두 조건을 모두 만족해야 우수로 판단할 수 있다.&quot;}
+];
+
+function makeQuiz(){
+ let oxHtml=&quot;&quot;;
+ oxQuestions.forEach((it,i)=&gt;{
+  oxHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;OX ${i+1}.&lt;/b&gt; ${it.q}&lt;br&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;O&quot;&gt; O&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;ox${i}&quot; value=&quot;X&quot;&gt; X&lt;/label&gt;
+  &lt;div class=&quot;explain&quot; id=&quot;ex_ox${i}&quot;&gt;정답: ${it.a}&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;oxArea&quot;).innerHTML=oxHtml;
+
+ let mcHtml=&quot;&quot;;
+ mcQuestions.forEach((it,i)=&gt;{
+  mcHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;객관식 ${i+1}.&lt;/b&gt; ${it.q}&lt;br&gt;`;
+  it.opts.forEach((op,j)=&gt;{
+   mcHtml += `&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;mc${i}&quot; value=&quot;${j}&quot;&gt; ${j+1}. ${op}&lt;/label&gt;&lt;br&gt;`;
+  });
+  mcHtml += `&lt;div class=&quot;explain&quot; id=&quot;ex_mc${i}&quot;&gt;정답: ${it.a+1}번&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;mcArea&quot;).innerHTML=mcHtml;
+
+ let shHtml=&quot;&quot;;
+ shortQuestions.forEach((it,i)=&gt;{
+  shHtml += `&lt;div class=&quot;question&quot;&gt;&lt;b&gt;서술형 ${i+1}.&lt;/b&gt;&lt;div class=&quot;code&quot;&gt;${it.q}&lt;/div&gt;
+  &lt;textarea id=&quot;sh${i}&quot; placeholder=&quot;답안을 입력하세요.&quot;&gt;&lt;/textarea&gt;
+  &lt;div class=&quot;explain&quot; id=&quot;ex_sh${i}&quot;&gt;채점 기준 핵심어: ${it.keywords.join(&quot;, &quot;)}&lt;br&gt;${it.e}&lt;/div&gt;&lt;/div&gt;`;
+ });
+ document.getElementById(&quot;shortArea&quot;).innerHTML=shHtml;
+}
+
+let lastReport = &quot;&quot;;
+
+function grade(){
+ let score=0, total=0, detail=[];
+ oxQuestions.forEach((it,i)=&gt;{
+  total+=5;
+  let v=document.querySelector(`input[name=&quot;ox${i}&quot;]:checked`);
+  let ok=v &amp;&amp; v.value===it.a;
+  if(ok) score+=5;
+  detail.push(`OX ${i+1}: ${v?v.value:&quot;미응답&quot;} / 정답 ${it.a} / ${ok?&quot;정답&quot;:&quot;오답&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_ox${i}`).style.display=&quot;block&quot;;
+ });
+ mcQuestions.forEach((it,i)=&gt;{
+  total+=5;
+  let v=document.querySelector(`input[name=&quot;mc${i}&quot;]:checked`);
+  let ok=v &amp;&amp; Number(v.value)===it.a;
+  if(ok) score+=5;
+  detail.push(`객관식 ${i+1}: ${v?Number(v.value)+1:&quot;미응답&quot;} / 정답 ${it.a+1} / ${ok?&quot;정답&quot;:&quot;오답&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_mc${i}`).style.display=&quot;block&quot;;
+ });
+ shortQuestions.forEach((it,i)=&gt;{
+  total+=10;
+  let ans=document.getElementById(`sh${i}`).value.trim();
+  let hit=it.keywords.filter(k=&gt;ans.includes(k)).length;
+  let ok=hit&gt;=Math.ceil(it.keywords.length*0.6);
+  if(ok) score+=10;
+  detail.push(`서술형 ${i+1}: ${ans||&quot;미응답&quot;} / ${ok?&quot;정답 처리&quot;:&quot;오답 또는 부분 보완 필요&quot;} / 풀이: ${it.e}`);
+  document.getElementById(`ex_sh${i}`).style.display=&quot;block&quot;;
+ });
+ const sid=document.getElementById(&quot;studentId&quot;).value.trim()||&quot;학번미입력&quot;;
+ const name=document.getElementById(&quot;studentName&quot;).value.trim()||&quot;이름미입력&quot;;
+ const now=new Date();
+ const time=now.getFullYear()+&quot;-&quot;+String(now.getMonth()+1).padStart(2,&quot;0&quot;)+&quot;-&quot;+String(now.getDate()).padStart(2,&quot;0&quot;)+&quot; &quot;+String(now.getHours()).padStart(2,&quot;0&quot;)+&quot;:&quot;+String(now.getMinutes()).padStart(2,&quot;0&quot;)+&quot;:&quot;+String(now.getSeconds()).padStart(2,&quot;0&quot;);
+ lastReport=`학번: ${sid}\n이름: ${name}\n단원: 10단원 AI 심화·연구·윤리\n점수: ${score}/${total}\n응시시각: ${time}\n\n[상세 채점 및 풀이]\n`+detail.join(&quot;\n&quot;);
+ document.getElementById(&quot;scoreBox&quot;).innerHTML=`&lt;h3&gt;점수: ${score} / ${total}&lt;/h3&gt;&lt;p&gt;응시자: ${sid} ${name}&lt;/p&gt;&lt;p&gt;상세 풀이가 각 문항 아래에 표시되었습니다.&lt;/p&gt;`;
+}
+
+function downloadTxt(){
+ if(!lastReport) grade();
+ const sid=document.getElementById(&quot;studentId&quot;).value.trim()||&quot;학번&quot;;
+ const name=document.getElementById(&quot;studentName&quot;).value.trim()||&quot;이름&quot;;
+ const now=new Date();
+ const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,&quot;0&quot;)+String(now.getDate()).padStart(2,&quot;0&quot;)+&quot;_&quot;+String(now.getHours()).padStart(2,&quot;0&quot;)+String(now.getMinutes()).padStart(2,&quot;0&quot;)+String(now.getSeconds()).padStart(2,&quot;0&quot;);
+ const filename=`${sid}_${name}_10단원_점수_${stamp}.txt`;
+ const blob=new Blob([lastReport],{type:&quot;text/plain;charset=utf-8&quot;});
+ const a=document.createElement(&quot;a&quot;);
+ a.href=URL.createObjectURL(blob);
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function showAllExplanations(){
+ document.querySelectorAll(&quot;.explain&quot;).forEach(x=&gt;x.style.display=&quot;block&quot;);
+}
+
+makeQuiz();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</section>
+</main>
+
+<script>
+function showUnit(n){
+  n = Number(n);
+  document.querySelectorAll('.unit').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('unit' + n);
+  if(target){
+    target.classList.add('active');
+    document.getElementById('stepSelect').value = String(n);
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+window.addEventListener('DOMContentLoaded', function(){
+  showUnit(1);
+});
+</script>
+</body>
+</html>
