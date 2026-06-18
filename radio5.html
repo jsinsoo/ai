@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>MakeCode Multi Editor 마이크로비트 라디오 통신 예제 5개</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Malgun Gothic", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+    line-height: 1.7;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #111827;
+    color: white;
+    padding: 14px 24px;
+  }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 4px 0 0; font-size: 14px; color: #d1d5db; }
+  nav {
+    background: white;
+    border-bottom: 1px solid #d7dee8;
+    padding: 10px 24px;
+    position: sticky;
+    top: 70px;
+    z-index: 9;
+  }
+  nav a {
+    display: inline-block;
+    margin: 4px 6px 4px 0;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #e8eef8;
+    color: #1f4f8f;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  main {
+    width: min(1280px, 96%);
+    margin: 24px auto 60px;
+  }
+  .intro, .card {
+    background: white;
+    border: 1px solid #dbe3ef;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  h2 { margin-top: 0; color: #0f3f72; }
+  h3 { margin-bottom: 8px; color: #374151; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  pre {
+    background: #0b1020;
+    color: #e5e7eb;
+    padding: 16px;
+    border-radius: 14px;
+    overflow-x: auto;
+    min-height: 230px;
+    font-size: 14px;
+  }
+  code { font-family: Consolas, Monaco, monospace; }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  button:hover { background: #1d4ed8; }
+  .badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .goal {
+    background: #eff6ff;
+    border-left: 5px solid #3b82f6;
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+  .test {
+    background: #fff7ed;
+    border-left: 5px solid #f97316;
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  th, td {
+    border: 1px solid #d8dee9;
+    padding: 10px;
+    text-align: left;
+  }
+  th { background: #edf2f7; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    nav { top: 92px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>MakeCode Multi Editor를 활용한 마이크로비트 라디오 통신 예제 5개</h1>
+  <p>Python 모드 기준 · 송신/수신 코드 · 상세 설명 · 실행 확인 방법 포함</p>
+</header>
+
+<nav>
+  <a href="#ex1">1 인사 메시지</a>
+  <a href="#ex2">2 방향 명령</a>
+  <a href="#ex3">3 랜덤 숫자</a>
+  <a href="#ex4">4 온도 전송</a>
+  <a href="#ex5">5 가위바위보</a>
+</nav>
+
+<main>
+<section class="intro">
+  <h2>사용 방법</h2>
+  <ol>
+    <li>MakeCode Multi Editor를 열고 마이크로비트 2개를 준비합니다.</li>
+    <li>왼쪽 마이크로비트에는 송신 코드, 오른쪽 마이크로비트에는 수신 코드를 넣습니다.</li>
+    <li>두 코드의 <b>radio.set_group()</b> 번호가 같아야 통신됩니다.</li>
+    <li>라디오 그룹 번호가 다르면 메시지를 받을 수 없습니다.</li>
+  </ol>
+  <table>
+    <tr><th>핵심 명령</th><th>의미</th></tr>
+    <tr><td>radio.set_group(번호)</td><td>무선 통신 그룹을 설정합니다.</td></tr>
+    <tr><td>radio.send_string("문자")</td><td>문자열 메시지를 보냅니다.</td></tr>
+    <tr><td>radio.send_number(숫자)</td><td>숫자 데이터를 보냅니다.</td></tr>
+    <tr><td>radio.send_value("이름", 값)</td><td>이름과 값을 함께 보냅니다.</td></tr>
+    <tr><td>radio.on_received_string()</td><td>문자열을 받았을 때 실행됩니다.</td></tr>
+    <tr><td>radio.on_received_number()</td><td>숫자를 받았을 때 실행됩니다.</td></tr>
+  </table>
+</section>
+
+
+<section class="card" id="ex1">
+  <div class="badge">기초</div>
+  <h2>예제 1. 버튼 A로 인사 메시지 보내기</h2>
+  <p class="goal"><b>목표:</b> 한 마이크로비트에서 A 버튼을 누르면 같은 라디오 그룹의 다른 마이크로비트로 Hello 메시지를 보냅니다.</p>
+  <div class="grid">
+    <div>
+      <h3>송신 마이크로비트 코드</h3>
+      <button onclick="copyCode('s1')">송신 코드 복사</button>
+      <pre><code id="s1">radio.set_group(7)
+
+def on_button_pressed_a():
+    radio.send_string(&quot;Hello&quot;)
+    basic.show_icon(IconNames.YES)
+
+input.on_button_pressed(Button.A, on_button_pressed_a)</code></pre>
+    </div>
+    <div>
+      <h3>수신 마이크로비트 코드</h3>
+      <button onclick="copyCode('r1')">수신 코드 복사</button>
+      <pre><code id="r1">radio.set_group(7)
+
+def on_received_string(receivedString):
+    basic.show_string(receivedString)
+
+radio.on_received_string(on_received_string)</code></pre>
+    </div>
+  </div>
+  <h3>상세 설명</h3>
+  <ul><li>radio.set_group(7)은 통신 채널을 7번으로 맞추는 코드입니다.</li>
+<li>송신기는 A 버튼을 누르면 radio.send_string(&#x27;Hello&#x27;)로 문자열을 보냅니다.</li>
+<li>수신기는 radio.on_received_string 이벤트가 실행되어 받은 문자열을 LED에 출력합니다.</li>
+<li>MakeCode Multi Editor에서 두 장치를 같은 group 번호로 설정해야 통신됩니다.</li></ul>
+  <p class="test"><b>실행 확인:</b> 왼쪽 마이크로비트의 A 버튼을 누르면 오른쪽 마이크로비트 화면에 Hello가 흐르듯 출력됩니다.</p>
+</section>
+
+<section class="card" id="ex2">
+  <div class="badge">기초</div>
+  <h2>예제 2. 버튼 A/B로 방향 명령 보내기</h2>
+  <p class="goal"><b>목표:</b> A 버튼은 LEFT, B 버튼은 RIGHT 명령을 보내고 수신기는 방향 화살표를 표시합니다.</p>
+  <div class="grid">
+    <div>
+      <h3>송신 마이크로비트 코드</h3>
+      <button onclick="copyCode('s2')">송신 코드 복사</button>
+      <pre><code id="s2">radio.set_group(10)
+
+def on_button_pressed_a():
+    radio.send_string(&quot;LEFT&quot;)
+    basic.show_arrow(ArrowNames.WEST)
+
+def on_button_pressed_b():
+    radio.send_string(&quot;RIGHT&quot;)
+    basic.show_arrow(ArrowNames.EAST)
+
+input.on_button_pressed(Button.A, on_button_pressed_a)
+input.on_button_pressed(Button.B, on_button_pressed_b)</code></pre>
+    </div>
+    <div>
+      <h3>수신 마이크로비트 코드</h3>
+      <button onclick="copyCode('r2')">수신 코드 복사</button>
+      <pre><code id="r2">radio.set_group(10)
+
+def on_received_string(msg):
+    if msg == &quot;LEFT&quot;:
+        basic.show_arrow(ArrowNames.WEST)
+    elif msg == &quot;RIGHT&quot;:
+        basic.show_arrow(ArrowNames.EAST)
+    else:
+        basic.show_icon(IconNames.NO)
+
+radio.on_received_string(on_received_string)</code></pre>
+    </div>
+  </div>
+  <h3>상세 설명</h3>
+  <ul><li>문자열 명령을 약속해 두면 원격 조종처럼 사용할 수 있습니다.</li>
+<li>수신기는 if, elif 조건문으로 받은 메시지를 구분합니다.</li>
+<li>LEFT를 받으면 왼쪽 화살표, RIGHT를 받으면 오른쪽 화살표를 표시합니다.</li>
+<li>명령어 철자가 송신 코드와 수신 코드에서 완전히 같아야 합니다.</li></ul>
+  <p class="test"><b>실행 확인:</b> 송신기 A 버튼을 누르면 수신기에 왼쪽 화살표, B 버튼을 누르면 오른쪽 화살표가 표시됩니다.</p>
+</section>
+
+<section class="card" id="ex3">
+  <div class="badge">응용</div>
+  <h2>예제 3. 흔들면 랜덤 숫자 보내기</h2>
+  <p class="goal"><b>목표:</b> 마이크로비트를 흔들면 1부터 6까지의 난수를 보내고 수신기는 숫자를 표시합니다.</p>
+  <div class="grid">
+    <div>
+      <h3>송신 마이크로비트 코드</h3>
+      <button onclick="copyCode('s3')">송신 코드 복사</button>
+      <pre><code id="s3">radio.set_group(15)
+
+def on_gesture_shake():
+    n = randint(1, 6)
+    radio.send_number(n)
+    basic.show_number(n)
+
+input.on_gesture(Gesture.SHAKE, on_gesture_shake)</code></pre>
+    </div>
+    <div>
+      <h3>수신 마이크로비트 코드</h3>
+      <button onclick="copyCode('r3')">수신 코드 복사</button>
+      <pre><code id="r3">radio.set_group(15)
+
+def on_received_number(receivedNumber):
+    basic.show_number(receivedNumber)
+
+radio.on_received_number(on_received_number)</code></pre>
+    </div>
+  </div>
+  <h3>상세 설명</h3>
+  <ul><li>randint(1, 6)은 1 이상 6 이하의 임의의 정수를 만듭니다.</li>
+<li>radio.send_number(n)은 숫자 데이터를 전송합니다.</li>
+<li>문자열은 send_string, 숫자는 send_number를 사용하는 것이 좋습니다.</li>
+<li>주사위, 게임 점수, 센서값 전송 활동으로 확장할 수 있습니다.</li></ul>
+  <p class="test"><b>실행 확인:</b> 송신 마이크로비트를 흔들면 송신기와 수신기 모두 같은 숫자를 표시합니다.</p>
+</section>
+
+<section class="card" id="ex4">
+  <div class="badge">응용</div>
+  <h2>예제 4. 온도 센서값 무선 전송하기</h2>
+  <p class="goal"><b>목표:</b> 송신 마이크로비트가 현재 온도를 주기적으로 보내고 수신 마이크로비트가 온도를 표시합니다.</p>
+  <div class="grid">
+    <div>
+      <h3>송신 마이크로비트 코드</h3>
+      <button onclick="copyCode('s4')">송신 코드 복사</button>
+      <pre><code id="s4">radio.set_group(20)
+
+def on_forever():
+    t = input.temperature()
+    radio.send_value(&quot;temp&quot;, t)
+    basic.show_number(t)
+    basic.pause(3000)
+
+basic.forever(on_forever)</code></pre>
+    </div>
+    <div>
+      <h3>수신 마이크로비트 코드</h3>
+      <button onclick="copyCode('r4')">수신 코드 복사</button>
+      <pre><code id="r4">radio.set_group(20)
+
+def on_received_value(name, value):
+    if name == &quot;temp&quot;:
+        basic.show_string(&quot;T&quot;)
+        basic.show_number(value)
+
+radio.on_received_value(on_received_value)</code></pre>
+    </div>
+  </div>
+  <h3>상세 설명</h3>
+  <ul><li>input.temperature()는 마이크로비트가 측정한 온도값을 가져옵니다.</li>
+<li>radio.send_value(&#x27;temp&#x27;, t)는 이름과 값을 함께 전송합니다.</li>
+<li>수신기는 name이 temp인지 확인한 뒤 value를 출력합니다.</li>
+<li>3초마다 보내므로 너무 빠르게 화면이 바뀌는 문제를 줄일 수 있습니다.</li></ul>
+  <p class="test"><b>실행 확인:</b> 송신기가 3초마다 온도를 보내면 수신기에 T와 온도 숫자가 차례로 표시됩니다.</p>
+</section>
+
+<section class="card" id="ex5">
+  <div class="badge">심화</div>
+  <h2>예제 5. 무선 가위바위보 게임</h2>
+  <p class="goal"><b>목표:</b> 각 마이크로비트가 A 버튼으로 선택을 바꾸고 B 버튼으로 선택값을 전송합니다.</p>
+  <div class="grid">
+    <div>
+      <h3>송신 마이크로비트 코드</h3>
+      <button onclick="copyCode('s5')">송신 코드 복사</button>
+      <pre><code id="s5">radio.set_group(30)
+
+choice = 0
+names = [&quot;R&quot;, &quot;S&quot;, &quot;P&quot;]
+
+def show_choice():
+    basic.show_string(names[choice])
+
+def on_button_pressed_a():
+    global choice
+    choice = (choice + 1) % 3
+    show_choice()
+
+def on_button_pressed_b():
+    radio.send_number(choice)
+    basic.show_string(&quot;SEND&quot;)
+
+input.on_button_pressed(Button.A, on_button_pressed_a)
+input.on_button_pressed(Button.B, on_button_pressed_b)
+
+show_choice()</code></pre>
+    </div>
+    <div>
+      <h3>수신 마이크로비트 코드</h3>
+      <button onclick="copyCode('r5')">수신 코드 복사</button>
+      <pre><code id="r5">radio.set_group(30)
+
+def on_received_number(other):
+    if other == 0:
+        basic.show_string(&quot;R&quot;)
+    elif other == 1:
+        basic.show_string(&quot;S&quot;)
+    elif other == 2:
+        basic.show_string(&quot;P&quot;)
+
+radio.on_received_number(on_received_number)</code></pre>
+    </div>
+  </div>
+  <h3>상세 설명</h3>
+  <ul><li>choice는 현재 선택을 저장하는 변수입니다. 0은 바위, 1은 가위, 2는 보입니다.</li>
+<li>A 버튼을 누를 때마다 (choice + 1) % 3으로 선택이 순환합니다.</li>
+<li>B 버튼을 누르면 현재 선택 숫자를 라디오로 보냅니다.</li>
+<li>두 마이크로비트에 같은 코드를 넣으면 서로 선택값을 주고받는 게임으로 확장할 수 있습니다.</li></ul>
+  <p class="test"><b>실행 확인:</b> A 버튼으로 R, S, P를 고르고 B 버튼을 누르면 상대 마이크로비트에 선택 문자가 표시됩니다.</p>
+</section>
+
+</main>
+
+<script>
+function copyCode(id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("코드가 복사되었습니다.");
+  });
+}
+</script>
+</body>
+</html>
